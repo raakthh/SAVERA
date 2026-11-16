@@ -1,0 +1,7 @@
+$kind: http-request
+description: ""
+url: http://127.0.0.1:8000/api/v1/analytics/ops/
+method: GET
+headers:
+  Authorization: Token c434da9cb27411a3817535fd1bf449b2985d21bb
+order: 3000

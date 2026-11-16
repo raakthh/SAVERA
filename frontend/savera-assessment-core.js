@@ -187,11 +187,44 @@
     /* foto untuk viewer: deteksi aktif (hasil edit) + bukti duplikat */
     const byPhoto = {};
     active.forEach((f) => {
-      (byPhoto[f.photo_id] = byPhoto[f.photo_id] || []).push({ id: f.id, part: f.current.part || (f.current.cv_label && f.current.cv_label.part), damage_type: f.current.damage_type, severity: f.current.severity,
-        damage_pct: f.current.damage_pct ?? null, confidence: f.source === "ai" ? f.current.part_confidence ?? null : null, source: f.source, bbox: f.bbox, bbox_source: f.bbox_source, service_type: f.service_type, repair_action: f.current.repair_action });
-      f.evidence.forEach((e) => { const src = photos.find((p) => p.id === e.photo_id), d0 = src && src.detections.find((x) => x.id === e.detection_id);
-        (byPhoto[e.photo_id] = byPhoto[e.photo_id] || []).push({ id: e.detection_id, same_as: f.id, part: f.current.part, damage_type: f.current.damage_type, severity: f.current.severity, damage_pct: null,
-          confidence: d0 ? d0.part_confidence ?? null : null, source: "ai", bbox: d0 ? d0.bbox || null : null, bbox_source: d0 && d0.bbox ? "ai" : null, service_type: f.service_type, repair_action: f.current.repair_action }); });
+      (byPhoto[f.photo_id] = byPhoto[f.photo_id] || []).push({
+        id: f.id,
+        part: f.current.part || (f.current.cv_label && f.current.cv_label.part),
+        damage_type: f.current.damage_type,
+        severity: f.current.severity,
+        damage_pct: f.current.damage_pct ?? null,
+        confidence: f.source === "ai" ? f.current.part_confidence ?? null : null,
+        part_confidence: f.source === "ai" ? f.current.part_confidence ?? null : null,
+        damage_type_confidence: f.source === "ai" ? f.current.damage_type_confidence ?? null : null,
+        severity_confidence: f.source === "ai" ? f.current.severity_confidence ?? null : null,
+        source: f.source,
+        bbox: f.bbox,
+        bbox_source: f.bbox_source,
+        service_type: f.service_type,
+        repair_action: f.current.repair_action
+      });
+      f.evidence.forEach((e) => {
+        const src = photos.find((p) => p.id === e.photo_id);
+        const d0 = src && src.detections.find((x) => x.id === e.detection_id);
+
+        (byPhoto[e.photo_id] = byPhoto[e.photo_id] || []).push({
+          id: e.detection_id,
+          same_as: f.id,
+          part: f.current.part,
+          damage_type: f.current.damage_type,
+          severity: f.current.severity,
+          damage_pct: null,
+          confidence: d0 ? d0.part_confidence ?? null : null,
+          part_confidence: d0 ? d0.part_confidence ?? null : null,
+          damage_type_confidence: d0 ? d0.damage_type_confidence ?? null : null,
+          severity_confidence: d0 ? d0.severity_confidence ?? null : null,
+          source: "ai",
+          bbox: d0 ? d0.bbox || null : null,
+          bbox_source: d0 && d0.bbox ? "ai" : null,
+          service_type: f.service_type,
+          repair_action: f.current.repair_action
+        });
+      });
     });
     const vPhotos = photos.map((p) => ({ ...p, detections: byPhoto[p.id] || [] }));
     const inc = active.filter((f) => f.line.include);

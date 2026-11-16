@@ -6,8 +6,14 @@ from .models import (
     Customer,
     Vehicle,
     CustomerAccount,
+    Inventory,
+    InventoryTransaction,
+    SparePart,
+    PurchaseOrder,
+    Supplier,
+    RepairOrder,
+    RepairQueue,
 )
-
 
 
 from django.contrib.auth import authenticate, get_user_model
@@ -55,6 +61,11 @@ class EmailAuthTokenSerializer(serializers.Serializer):
 
 
 class ServiceRequestSerializer(serializers.ModelSerializer):
+    customer_name = serializers.CharField(
+        source="customer.customer_name",
+        read_only=True,
+    )
+
     customer_id = serializers.PrimaryKeyRelatedField(
         source="customer",
         queryset=Customer.objects.all(),
@@ -70,6 +81,7 @@ class ServiceRequestSerializer(serializers.ModelSerializer):
         fields = [
             "service_request_id",
             "request_date",
+            "customer_name",
             "customer_id",
             "vehicle_id",
             "brand",
@@ -226,3 +238,203 @@ class CustomerProfileSerializer(serializers.ModelSerializer):
             "status",
             "vehicles",
         ]
+
+
+class InventorySerializer(serializers.ModelSerializer):
+    part_id = serializers.CharField(read_only=True)
+
+    class Meta:
+        model = Inventory
+        fields = [
+            "inventory_id",
+            "part_id",
+            "part_name",
+            "brand",
+            "model",
+            "vehicle_part",
+            "current_stock",
+            "reorder_point",
+            "safety_stock",
+            "unit",
+            "location",
+            "last_updated",
+            "max_stock",
+            "lead_time_days",
+            "unit_cost",
+            "data_label",
+        ]
+
+
+class InventoryTransactionSerializer(serializers.ModelSerializer):
+    part_id = serializers.PrimaryKeyRelatedField(
+        source="part",
+        queryset=SparePart.objects.all(),
+    )
+
+    class Meta:
+        model = InventoryTransaction
+        fields = [
+            "transaction_id",
+            "part_id",
+            "transaction_date",
+            "part_name",
+            "transaction_type",
+            "quantity",
+            "unit",
+            "reference_type",
+            "reference_id",
+            "balance_after",
+            "unit_cost",
+            "total_cost",
+            "notes",
+            "data_label",
+        ]
+
+        read_only_fields = [
+            "transaction_id",
+            "transaction_date",
+            "part_name",
+            "unit",
+            "balance_after",
+            "total_cost",
+            "data_label",
+        ]
+
+    def validate_transaction_type(self, value):
+        if value not in ["STOCK_IN", "STOCK_OUT"]:
+            raise serializers.ValidationError(
+                "Tipe transaksi harus STOCK_IN atau STOCK_OUT."
+            )
+        return value
+
+    def validate_quantity(self, value):
+        if value <= 0:
+            raise serializers.ValidationError(
+                "Jumlah transaksi harus lebih dari 0."
+            )
+        return value
+
+    def validate_unit_cost(self, value):
+        if value is not None and value < 0:
+            raise serializers.ValidationError(
+                "Harga satuan tidak boleh negatif."
+            )
+        return value
+
+
+class PurchaseOrderSerializer(serializers.ModelSerializer):
+    supplier_id = serializers.PrimaryKeyRelatedField(
+        source="supplier",
+        queryset=Supplier.objects.all(),
+    )
+
+    supplier_name = serializers.CharField(
+        source="supplier.supplier_name",
+        read_only=True,
+    )
+
+    part_id = serializers.PrimaryKeyRelatedField(
+        source="part",
+        queryset=SparePart.objects.all(),
+    )
+
+    class Meta:
+        model = PurchaseOrder
+        fields = [
+            "po_id",
+            "supplier_id",
+            "supplier_name",
+            "part_id",
+            "po_date",
+            "part_name",
+            "brand",
+            "model",
+            "vehicle_part",
+            "quantity",
+            "unit",
+            "unit_cost",
+            "total_cost",
+            "po_type",
+            "expected_date",
+            "status",
+            "received_date",
+            "received_quantity",
+            "reference_repair_order",
+            "notes",
+            "data_label",
+        ]
+
+        read_only_fields = [
+            "po_id",
+            "supplier_name",
+            "po_date",
+            "part_name",
+            "brand",
+            "model",
+            "vehicle_part",
+            "unit",
+            "total_cost",
+            "status",
+            "received_date",
+            "received_quantity",
+            "data_label",
+        ]
+
+    def validate_quantity(self, value):
+        if value <= 0:
+            raise serializers.ValidationError(
+                "Jumlah pemesanan harus lebih dari 0."
+            )
+        return value
+
+    def validate_unit_cost(self, value):
+        if value < 0:
+            raise serializers.ValidationError(
+                "Harga satuan tidak boleh negatif."
+            )
+        return value
+
+
+class RepairQueueSerializer(serializers.ModelSerializer):
+    repair_order_id = serializers.CharField(
+        source="repair_order.repair_order_id",
+        read_only=True,
+    )
+
+    service_request_id = serializers.CharField(
+        source="service_request.service_request_id",
+        read_only=True,
+    )
+
+    vehicle_id = serializers.CharField(
+        source="vehicle.vehicle_id",
+        read_only=True,
+    )
+
+    class Meta:
+        model = RepairQueue
+        fields = [
+            "queue_id",
+            "repair_order_id",
+            "service_request_id",
+            "vehicle_id",
+            "plate_number",
+            "brand",
+            "model",
+            "vehicle_part",
+            "damage_type",
+            "severity",
+            "repair_action",
+            "priority",
+            "queue_number",
+            "estimated_repair_days",
+            "estimated_waiting_days",
+            "scheduled_date",
+            "actual_start_date",
+            "actual_completion_date",
+            "queue_status",
+            "technician_status",
+            "data_label",
+        ]
+
+        read_only_fields = fields

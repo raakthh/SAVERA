@@ -193,6 +193,55 @@ class ServiceRequestPhoto(models.Model):
             f"{self.service_request.service_request_id}"
         )
 
+
+
+# =========================================================
+# 2. AI PHOTO ASSESSMENTS
+# =========================================================
+
+class AIPhotoAssessment(models.Model):
+    assessment_id = models.BigAutoField(primary_key=True)
+
+    photo = models.ForeignKey(
+        ServiceRequestPhoto,
+        on_delete=models.CASCADE,
+        db_column="photo_id",
+        related_name="ai_assessments",
+    )
+
+    image_width = models.PositiveIntegerField()
+    image_height = models.PositiveIntegerField()
+
+    # Hasil YOLO dan klasifikasi bagian dari DINOv2
+    detections = models.JSONField(default=list)
+
+    # Hasil DINOv2 severity
+    severity = models.JSONField(
+        blank=True,
+        null=True,
+    )
+
+    description = models.TextField(
+        blank=True,
+        null=True,
+    )
+
+    # Informasi checkpoint yang digunakan
+    model_versions = models.JSONField(default=dict)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "ai_photo_assessments"
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return (
+            f"AI Assessment {self.assessment_id} - "
+            f"Photo {self.photo_id}"
+        )
+
+
     
 # =========================================================
 # 3. REPAIR ORDERS

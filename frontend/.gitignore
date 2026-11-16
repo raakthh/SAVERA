@@ -1,7 +1,93 @@
+
+# ==================================
+# ENVIRONMENT & SECRET
+# ==================================
+.env
+.env.*
+!.env.example
+!.env.example.*
+
+# Credentials
+*.pem
+*.key
+secrets/
+credentials/
+
+# ==================================
+# PYTHON & DJANGO
+# ==================================
 __pycache__/
-*.pyc
+*.py[cod]
+*.sqlite3
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual Environment (semua folder)
+venv/
+.venv/
+env/
+ENV/
+*-venv/
+
+# Django generated files
+staticfiles/
+media/
+logs/
+*.log
+
+# ==================================
+# NODE JS
+# ==================================
+node_modules/
+.npm/
+.cache/
+dist/
+build/
+coverage/
+
+# ==================================
+# MACHINE LEARNING
+# ==================================
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+*.keras
+*.safetensors
+
+ml_models/
+checkpoints/
+runs/
+wandb/
+outputs/
+
+# ==================================
+# DATASETS
+# ==================================
+datasets/raw/
+datasets/processed/
+datasets/generated/
+
+*.parquet
+*.feather
+
+# ==================================
+# EDITOR & OS
+# ==================================
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db
-node_modules/
-.vscode/
-*.log
+desktop.ini
+
+# ==================================
+# BACKUP
+# ==================================
+*.bak
+*.backup
+*.old
+*~

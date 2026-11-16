@@ -3,6 +3,10 @@
    statCard, fmtIDR, toast, ICONS, Chart.js, modal CSS). Data: SAVERA_DEMO_DATA.json (savera-data.js). */
 (function () {
   const D = window.SAVERA_DEMO, $ = (i) => document.getElementById(i);
+
+  let repairCostReferences = null;
+  let repairCostReferencesPromise = null;
+
   const N = (n) => (+n || 0).toLocaleString("id-ID"), today = () => new Date().toISOString().slice(0, 10);
   const cnt = (a, f) => a.reduce((m, x) => ((m[f(x)] = (m[f(x)] || 0) + 1), m), {});
   const W = { sr: D.service_requests.map((x) => ({ ...x })), ro: D.repair_orders.map((x) => ({ ...x })), q: D.repair_queue.map((x) => ({ ...x })),
@@ -85,48 +89,266 @@
   /* ---------- state helpers ---------- */
   const roOf = (id) => W.ro.find((r) => r.service_request_id === id), qOf = (roid) => W.q.find((q) => q.repair_order_id === roid);
   const me = () => state.user.cid;
-  const mySR = () => W.sr.filter((s) => s.customer_id === me());
-  const active = (s) => !["Completed", "Cancelled"].includes(s.request_status);
+
+  const mySR = () =>
+    Array.isArray(state.customerServiceRequests)
+      ? state.customerServiceRequests
+      : [];
+
+  const active = (s) =>
+    !["Completed", "Cancelled"].includes(s.request_status);
 
   /* ================= CUSTOMER PAGES ================= */
   const stepper = (st) => { const S = ["Submitted", "Under Assessment", "Approved", "In Repair", "Completed"], i = S.indexOf(st); return `<div style="display:flex;gap:4px;margin:10px 0 2px;">${S.map((s, k) => `<div style="flex:1;"><div style="height:6px;border-radius:4px;background:${st === "Cancelled" ? "#e2e8f0" : k <= i ? "var(--cyan-500)" : "#e2e8f0"};"></div><div style="font-size:10.5px;color:var(--ink-500);margin-top:4px;">${s}</div></div>`).join("")}</div>`; };
   function c_dashboard() {
     const s = mySR(), a = s.filter(active);
-    return grid(200, sc("My Vehicles", D.vehicles.filter((v) => v.customer_id === me()).length, "car") + sc("Active Requests", a.length, "clock") + sc("In Repair", s.filter((x) => x.request_status === "In Repair").length, "wrench") + sc("Completed", s.filter((x) => x.request_status === "Completed").length, "check")) +
+    return grid(200, sc("My Vehicles", (state.customerVehicles || []).length, "car") + sc("Active Requests", a.length, "clock") + sc("In Repair", s.filter((x) => x.request_status === "In Repair").length, "wrench") + sc("Completed", s.filter((x) => x.request_status === "Completed").length, "check")) +
       `<div class="card"><div class="card-title">Active Repairs</div>${a.length ? a.map((x) => { const r = roOf(x.service_request_id), q = r && qOf(r.repair_order_id); return `<div style="padding:12px 0;border-bottom:1px solid #eef2f7;"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><b style="color:var(--navy-900);">${x.brand} ${x.model} · ${x.plate_number}</b>${bs(x.request_status)}</div><div style="font-size:12px;color:var(--ink-500);">${x.service_request_id} · ${x.customer_complaint}${q ? ` · Queue #${q.queue_number}` : ""}</div>${stepper(x.request_status)}</div>`; }).join("") : `<div class="empty-state">${ICONS.check}<div>No active requests.</div></div>`}<div style="margin-top:14px;"><button class="btn btn-primary btn-sm" data-nav="c-request">${ICONS.plus} New Service Request</button></div></div>`;
   }
   function c_vehicles() {
-    return lv("cv", { title: "My Vehicles", desc: "Registered vehicles linked to your account", fk: "brand", fl: "brands", sk: "brand",
-      cols: [{ k: "plate", l: "Plate", m: 1 }, { k: "brand", l: "Brand" }, { k: "model", l: "Model" }, { k: "year", l: "Year" }, { k: "type", l: "Type" }, { k: "trans", l: "Transmission" }, { k: "fuel", l: "Fuel" }, { k: "reqs", l: "Requests" }],
-      rows: () => D.vehicles.filter((v) => v.customer_id === me()).map((v) => ({ id: v.vehicle_id, plate: v.plate_number, brand: v.brand, model: v.model, year: v.year, type: v.vehicle_type, trans: v.transmission, fuel: v.fuel_type, reqs: W.sr.filter((s) => s.vehicle_id === v.vehicle_id).length })),
-      act: (r) => btn("newreq", r.id, "New request", "btn-primary") });
+      const vehicles = state.customerVehicles || [];
+      const requests = mySR();
+
+      return lv("cv", {
+        title: "My Vehicles",
+        desc: "Registered vehicles linked to your account",
+        fk: "brand",
+        fl: "brands",
+        sk: "brand",
+
+        cols: [
+          { k: "plate", l: "Plate", m: 1 },
+          { k: "brand", l: "Brand" },
+          { k: "model", l: "Model" },
+          { k: "year", l: "Year" },
+          { k: "type", l: "Type" },
+          { k: "trans", l: "Transmission" },
+          { k: "fuel", l: "Fuel" },
+          { k: "reqs", l: "Requests" }
+        ],
+
+        rows: () => vehicles.map((v) => ({
+          id: v.vehicle_id,
+          plate: v.plate_number,
+          brand: v.brand,
+          model: v.model,
+          year: v.year,
+          type: v.vehicle_type,
+          trans: v.transmission,
+          fuel: v.fuel_type,
+          reqs: requests.filter(
+            (s) => String(s.vehicle_id) === String(v.vehicle_id)
+          ).length
+        })),
+
+        act: (r) => btn("newreq", r.id, "New request", "btn-primary")
+      });
   }
   ACT.newreq = (id) => { state.rq = { vid: id }; state.view = "c-request"; renderShell(); };
   function c_request() {
-    const rq = state.rq || (state.rq = {}), vs = D.vehicles.filter((v) => v.customer_id === me()), v = vs.find((x) => x.vehicle_id === rq.vid), types = [...new Set(D.service_requests.map((s) => s.service_type))];
-    const areas = [...new Set(D.repair_costs.map((r) => r.vehicle_part))].sort(), dts = [...new Set(D.repair_costs.map((r) => r.damage_type))].sort();
+    const rq = state.rq || (state.rq = {});
+    const vs = state.customerVehicles || [];
+    const v = vs.find(
+      (x) => String(x.vehicle_id) === String(rq.vid)
+    );
+    const types = [...new Set(
+      D.service_requests.map((s) => s.service_type)
+    )];
+    const areas = repairCostReferences?.vehicle_parts || [];
+    const dts = repairCostReferences?.damage_types || [];
+    
     if (rq.done) return `<div class="card" style="text-align:center;padding:40px;">${ICONS.check}<h3 style="color:var(--navy-900);">Request ${rq.done} submitted</h3><p style="color:var(--ink-500);">The workshop will assess it shortly.</p><button class="btn btn-primary" data-nav="c-status">Track Repair Status</button></div>`;
     const cv = rq.cv;
     return `<div class="card"><div class="card-title">Service Request</div><div class="card-desc">Vehicle → Request → Upload Photo → Computer Vision Analysis → Submit</div>
     <div class="row-2" style="margin-top:14px;"><div class="field"><label>1. Vehicle</label><select class="select" id="rqV"><option value="">Select vehicle…</option>${vs.map((x) => `<option value="${x.vehicle_id}" ${x.vehicle_id === rq.vid ? "selected" : ""}>${x.brand} ${x.model} · ${x.plate_number}</option>`).join("")}</select></div>
     <div class="field"><label>Service type</label><select class="select" id="rqT">${types.map((t) => `<option ${rq.type === t ? "selected" : ""}>${t}</option>`).join("")}</select></div></div>
-    <div class="row-2"><div class="field"><label>Damaged area</label><select class="select" id="rqA">${areas.map((t) => `<option ${rq.area === t ? "selected" : ""}>${t}</option>`).join("")}</select></div>
-    <div class="field"><label>Damage type</label><select class="select" id="rqD">${dts.map((t) => `<option ${rq.dt === t ? "selected" : ""}>${t}</option>`).join("")}</select></div></div>
+    <div class="row-2"><div class="field"><label>Damaged area</label><select class="select" id="rqA" ${!repairCostReferences ? "disabled" : ""}>
+  ${repairCostReferences
+    ? areas.map((t) => `<option ${rq.area === t ? "selected" : ""}>${t}</option>`).join("")
+    : `<option value="">Memuat pilihan...</option>`}
+</select></div>
+    <div class="field"><label>Damage type</label><select class="select" id="rqD" ${!repairCostReferences ? "disabled" : ""}>
+  ${repairCostReferences
+    ? dts.map((t) => `<option ${rq.dt === t ? "selected" : ""}>${t}</option>`).join("")
+    : `<option value="">Memuat pilihan...</option>`}
+</select></div></div>
     <div class="field"><label>Complaint</label><textarea class="input" id="rqC" placeholder="Describe the damage…">${rq.note || ""}</textarea></div>
     <div class="field"><label>2. Upload photos (${(rq.photos || []).length} selected)</label><input type="file" id="rqF" accept="image/*" multiple class="input"></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;"><button class="btn btn-accent" id="rqRun">${ICONS.spark} 3. Run Computer Vision Analysis</button></div>
     ${cv ? `<div class="banner" style="margin:16px 0;"><div><b>CV result:</b> ${cv.type} on ${cv.part} · ${bsev(cv.severity)} · ${cv.pct}% damage · confidence ${(cv.conf * 100).toFixed(0)}% · suggested action <b>${cv.action}</b><br>Estimated cost <b>${fmtIDR(cv.rc.estimated_total_cost)}</b> (range ${fmtIDR(cv.rc.cost_min)} – ${fmtIDR(cv.rc.cost_max)})</div></div><button class="btn btn-primary" id="rqSubmit">${ICONS.check} 4. Submit Request</button>` : ""}</div>`;
   }
+
+
   function after_c_request() {
-    const rq = state.rq, g = (i) => $(i) && $(i).value, save = () => Object.assign(rq, { vid: g("rqV"), type: g("rqT"), area: g("rqA"), dt: g("rqD"), note: g("rqC") });
+    const api = window.SAVERA_API;
+    const rq = state.rq || (state.rq = {});
+    // Muat referensi area dan jenis kerusakan dari backend.
+    if (!repairCostReferences && !repairCostReferencesPromise) {
+      repairCostReferencesPromise = (async () => {
+        try {
+          if (!api || typeof api.fetchRepairCostReferences !== "function") {
+            throw new Error("Fungsi API referensi kerusakan belum tersedia.");
+          }
+
+          const result = await api.fetchRepairCostReferences();
+
+          if (
+            !result ||
+            !Array.isArray(result.vehicle_parts) ||
+            !Array.isArray(result.damage_types)
+          ) {
+            throw new Error("Format referensi kerusakan dari backend tidak sesuai.");
+          }
+
+          repairCostReferences = result;
+
+          if (state.view === "c-request") {
+            renderContent();
+          }
+        } catch (error) {
+          console.error("Gagal memuat referensi kerusakan:", error);
+          toast(error.message || "Gagal memuat pilihan kerusakan.");
+        } finally {
+          repairCostReferencesPromise = null;
+        }
+      })();
+    }
+    const g = (i) => $(i) && $(i).value;
+
+    const save = () => Object.assign(rq, {
+      vid: g("rqV"),
+      type: g("rqT"),
+      area: g("rqA"),
+      dt: g("rqD"),
+      note: g("rqC")
+    });
+
     if (!$("rqV")) return;
-    $("rqF").onchange = (e) => { save(); rq.photos = [...e.target.files]; renderContent(); };
-    const mk = () => { save(); const v = D.vehicles.find((x) => x.vehicle_id === rq.vid); return v && { v, s: { brand: v.brand, model: v.model, initial_damage_area: rq.area, initial_damage_type: rq.dt, initial_severity: "Moderate" } }; };
-    $("rqRun").onclick = () => { const m = mk(); if (!m) return toast("Select a vehicle first."); if (!(rq.photos || []).length) return toast("Upload at least one photo."); rq.cv = cvAnalyze(m.s); renderContent(); };
-    if ($("rqSubmit")) $("rqSubmit").onclick = () => { const m = mk(), c = rq.cv, id = "SR" + String(W.sr.length + 1).padStart(4, "0");
-      W.sr.push({ service_request_id: id, request_date: today(), customer_id: me(), vehicle_id: m.v.vehicle_id, brand: m.v.brand, model: m.v.model, year: m.v.year, plate_number: m.v.plate_number, customer_complaint: rq.note || `${rq.dt} on ${rq.area}`, service_type: rq.type, photo_count: rq.photos.length, initial_damage_area: rq.area, initial_damage_type: rq.dt, initial_severity: c.severity, initial_estimated_cost: c.rc.estimated_total_cost, request_status: "Submitted", workshop_notes: "" });
-      state.rq = { done: id }; renderContent(); };
+
+    $("rqF").onchange = (e) => {
+      save();
+      rq.photos = [...e.target.files];
+      renderContent();
+    };
+
+    const mk = () => {
+      save();
+
+      const v = (state.customerVehicles || []).find(
+        (x) => String(x.vehicle_id) === String(rq.vid)
+      );
+
+      return v ? { v } : null;
+    };
+
+    $("rqRun").onclick = () => {
+      const m = mk();
+
+      if (!m) return toast("Select a vehicle first.");
+      if (!(rq.photos || []).length) {
+        return toast("Upload at least one photo.");
+      }
+      if (rq.photos.length > 6) {
+        return toast("Maximum 6 photos per request.");
+      }
+
+      const analysisInput = {
+        brand: m.v.brand,
+        model: m.v.model,
+        initial_damage_area: rq.area,
+        initial_damage_type: rq.dt,
+        initial_severity: "Moderate"
+      };
+
+      rq.cv = cvAnalyze(analysisInput);
+      renderContent();
+    };
+
+    if ($("rqSubmit")) {
+      $("rqSubmit").onclick = async () => {
+        const m = mk();
+
+        if (!m) return toast("Select a vehicle first.");
+
+        if (!(rq.photos || []).length) {
+          return toast("Upload at least one photo.");
+        }
+
+        if (rq.photos.length > 6) {
+          return toast("Maximum 6 photos per request.");
+        }
+
+        const button = $("rqSubmit");
+        button.disabled = true;
+
+        try {
+          // Buat Service Request hanya jika belum pernah dibuat.
+          if (!rq.createdServiceRequestId) {
+            const payload = {
+              customer_id: me(),
+              vehicle_id: m.v.vehicle_id,
+              customer_complaint:
+                rq.note || `${rq.dt} on ${rq.area}`,
+              service_type: rq.type,
+              initial_damage_area: rq.area,
+              initial_damage_type: rq.dt,
+              initial_severity: null
+            };
+
+            const created = await api.createServiceRequest(payload);
+
+            if (!created || !created.service_request_id) {
+              throw new Error(
+                "Backend tidak mengembalikan Service Request ID."
+              );
+            }
+
+            rq.createdServiceRequestId = created.service_request_id;
+            rq.uploadIndex = 0;
+          }
+
+          // Upload foto satu per satu.
+          while (rq.uploadIndex < rq.photos.length) {
+            const photo = rq.photos[rq.uploadIndex];
+
+            await api.uploadServiceRequestPhoto(
+              rq.createdServiceRequestId,
+              photo
+            );
+
+            rq.uploadIndex++;
+          }
+
+          // Ambil ulang data terbaru dari backend.
+          state.customerServiceRequests =
+            await api.fetchServiceRequests();
+
+          const completedId = rq.createdServiceRequestId;
+
+          state.rq = { done: completedId };
+          renderContent();
+
+          toast("Service Request berhasil dikirim.");
+
+        } catch (error) {
+          console.error("Service Request submission error:", error);
+
+          toast(
+            rq.createdServiceRequestId
+              ? `Request ${rq.createdServiceRequestId} sudah dibuat. Upload gagal: ${error.message}. Tekan Submit Request lagi untuk melanjutkan upload.`
+              : `Gagal membuat Service Request: ${error.message}`
+          );
+
+        } finally {
+          if ($("rqSubmit")) {
+            $("rqSubmit").disabled = false;
+          }
+        }
+      };
+    }
   }
+
+
   function c_status() {
     return lv("cs", { title: "Repair Status", desc: "Live progress of your active requests (Request → Repair Order → Queue)", fk: "status", fl: "statuses", sk: "date", sd: "desc",
       cols: [{ k: "id", l: "Request", m: 1 }, { k: "vehicle", l: "Vehicle" }, { k: "part", l: "Part / Damage" }, { k: "status", l: "Status", f: (r) => bs(r.status) }, { k: "queue", l: "Queue #" }, { k: "days", l: "Repair days" }, { k: "wait", l: "Waiting days" }, { k: "sched", l: "Scheduled" }],
@@ -153,7 +375,7 @@
   function w_requests() {
     return lv("wr", { title: "Service Requests", desc: "Incoming requests from customers", fk: "status", fl: "statuses", sk: "date", sd: "desc",
       cols: [{ k: "id", l: "Request", m: 1 }, { k: "date", l: "Date" }, { k: "customer", l: "Customer" }, { k: "vehicle", l: "Vehicle" }, { k: "area", l: "Area" }, { k: "dmg", l: "Damage" }, { k: "sev", l: "Severity", f: (r) => bsev(r.sev) }, { k: "photos", l: "Photos" }, { k: "status", l: "Status", f: (r) => bs(r.status) }],
-      rows: () => W.sr.map((s) => ({ id: s.service_request_id, date: s.request_date, customer: (CUST[s.customer_id] || {}).customer_name || s.customer_id, vehicle: `${s.brand} ${s.model} · ${s.plate_number}`, area: s.initial_damage_area, dmg: s.initial_damage_type, sev: s.initial_severity, photos: s.photo_count, status: s.request_status })),
+      rows: () => W.sr.map((s) => ({ id: s.service_request_id, date: s.request_date, customer: s.customer_name || (CUST[s.customer_id] || {}).customer_name || s.customer_id, vehicle: `${s.brand} ${s.model} · ${s.plate_number}`, area: s.initial_damage_area, dmg: s.initial_damage_type, sev: s.initial_severity, photos: s.photo_count, status: s.request_status })),
       act: (r) => btn("assess", r.id, "Assess", ["Submitted", "Under Assessment", "Approved"].includes(r.status) && !roOf(r.id) ? "btn-primary" : "btn-ghost") });
   }
   ACT.assess = (id) => { const s = W.sr.find((x) => x.service_request_id === id); if (s.request_status === "Submitted") s.request_status = "Under Assessment"; state.aid = id; state.av = null; state.view = "w-assessment"; renderShell(); };
@@ -177,7 +399,7 @@
     <div style="font-size:12px;color:var(--ink-500);margin:8px 0;">Reference range from repair_costs: ${fmtIDR(rc.cost_min)} – ${fmtIDR(rc.cost_max)}</div>
     ${part ? `<div class="banner ${ok ? "" : "banner-warn"}" style="margin:10px 0;"><div>Part: <b>${part.part_name}</b> (${part.part_id}) · stock ${it ? it.current_stock : 0} · ${ok ? "available — will be reserved on repair start" : "insufficient stock — order goes to Procurement, repair waits for part"}</div></div>` : ""}
     <div style="display:flex;gap:8px;"><button class="btn btn-primary" id="avOk">${ICONS.check} Verify & Create Repair Order</button><button class="btn btn-danger" id="avNo">Reject</button></div>`}
-    <div style="margin-top:14px;"><button class="btn btn-ghost btn-sm" data-nav="w-requests">← Back to requests</button></div></div>`;
+    <div style="margin-top:14px;"><button class="btn btn-ghost btn-sm" data-nav="w-requests">â† Back to requests</button></div></div>`;
   }
   function after_w_assessment() {
     const s = W.sr.find((x) => x.service_request_id === state.aid); if (!s || !$("avOk")) return;
@@ -200,11 +422,66 @@
       rows: () => W.q.map((q) => ({ id: q.queue_id, no: q.queue_number, vehicle: `${q.brand} ${q.model} · ${q.plate_number}`, part: `${q.vehicle_part} (${q.repair_action})`, sev: q.severity, prio: q.priority, wait: q.estimated_waiting_days, days: q.estimated_repair_days, status: q.queue_status })),
       act: (r) => (r.status === "Completed" || r.status === "Cancelled" ? "" : r.status === "In Progress" ? btn("qdone", r.id, "Complete", "btn-primary") : btn("qstart", r.id, "Start")) });
   }
-  const upd = (q, st) => { q.queue_status = st; const r = W.ro.find((x) => x.repair_order_id === q.repair_order_id), s = W.sr.find((x) => x.service_request_id === q.service_request_id); if (r) r.status = st; return [r, s]; };
-  ACT.qstart = (id) => { const q = W.q.find((x) => x.queue_id === id), r = W.ro.find((x) => x.repair_order_id === q.repair_order_id);
-    if (r && r.part_id !== "NOT_REQUIRED" && !addTx(r.part_id, "OUT", r.quantity_required, "Repair Order", r.repair_order_id, (PART[r.part_id] || {}).standard_price || 0, "Part issued to repair")) { q.queue_status = "Waiting"; r.status = "Waiting"; return toast("Insufficient stock — receive a Purchase Order first."), renderContent(); }
-    const [, s] = upd(q, "In Progress"); q.actual_start_date = today(); if (s) s.request_status = "In Repair"; toast("Repair started" + (r && r.part_id !== "NOT_REQUIRED" ? " · stock issued" : "")); renderContent(); };
-  ACT.qdone = (id) => { const q = W.q.find((x) => x.queue_id === id), [r, s] = upd(q, "Completed"); q.actual_completion_date = today(); if (r) r.completed_date = today(); if (s) s.request_status = "Completed"; toast("Repair completed"); renderContent(); };
+
+  ACT.qstart = async (id) => {
+    const api = window.SAVERA_API;
+
+    try {
+      if (!api || typeof api.startRepairQueue !== "function") {
+        throw new Error("Fungsi API Start Repair Queue belum tersedia.");
+      }
+
+      await api.startRepairQueue(id);
+
+      // Ambil ulang status Repair Queue dari backend.
+      await window.SAVERA_V2.refreshRepairQueueData();
+
+      // Backend sudah menangani pengurangan stok dan transaksi.
+      // Sinkronkan tampilan Inventory dari database.
+      try {
+        await window.SAVERA_V2.refreshInventoryData();
+      } catch (inventoryError) {
+        console.error(
+          "Repair berhasil dimulai, tetapi Inventory gagal diperbarui:",
+          inventoryError
+        );
+
+        toast("Repair dimulai, tetapi data Inventory gagal diperbarui.");
+        renderContent();
+        return;
+      }
+
+      toast("Repair started · stock updated");
+      renderContent();
+
+    } catch (e) {
+      console.error("Gagal memulai repair:", e);
+      toast(e.message || "Gagal memulai repair.");
+    }
+  };
+
+
+  ACT.qdone = async (id) => {
+    const api = window.SAVERA_API;
+
+    try {
+      if (!api || typeof api.completeRepairQueue !== "function") {
+        throw new Error("Fungsi API Complete Repair Queue belum tersedia.");
+      }
+
+      await api.completeRepairQueue(id);
+
+      // Ambil ulang status terbaru dari backend.
+      await window.SAVERA_V2.refreshRepairQueueData();
+
+      toast("Repair completed");
+      renderContent();
+
+    } catch (e) {
+      console.error("Gagal menyelesaikan repair:", e);
+      toast(e.message || "Gagal menyelesaikan repair.");
+    }
+  };
   function w_orders() {
     return lv("wo", { title: "Repair Orders", desc: "Created from verified assessments", fk: "status", fl: "statuses", sk: "id", sd: "desc",
       cols: [{ k: "id", l: "Order", m: 1 }, { k: "sr", l: "Request", m: 1 }, { k: "vehicle", l: "Vehicle" }, { k: "part", l: "Part" }, { k: "action", l: "Action" }, { k: "sev", l: "Severity", f: (r) => bsev(r.sev) }, { k: "pct", l: "Damage %" }, { k: "cost", l: "Est. cost", m: 1, f: (r) => fmtIDR(r.cost) }, { k: "prio", l: "Priority", f: (r) => badgePriority(r.prio) }, { k: "status", l: "Status", f: (r) => bs(r.status) }],
@@ -214,7 +491,7 @@
     const rows = () => W.inv.map((i) => ({ id: i.part_id, part: i.part_name, veh: `${i.brand} ${i.model}`, stock: i.current_stock, rop: i.reorder_point, ss: i.safety_stock, loc: i.location, status: stStatus(i), upd: i.last_updated }));
     return lv("wi", { title: "Inventory", desc: "Current stock, reorder point and safety stock", fk: "status", fl: "stock status", sk: "part", head: `<button class="btn btn-primary btn-sm" data-act="sin" data-id="">${ICONS.plus} Stock In</button><button class="btn btn-danger btn-sm" data-act="sout" data-id="">${ICONS.minus} Stock Out</button>`,
       cols: [{ k: "part", l: "Part", f: (r) => `<b style="color:var(--navy-900);">${r.part}</b><div style="font-size:11px;color:var(--ink-500);">${r.id} · ${r.veh}</div>` }, { k: "stock", l: "Current", m: 1 }, { k: "rop", l: "Reorder pt", m: 1 }, { k: "ss", l: "Safety", m: 1 }, { k: "loc", l: "Location" }, { k: "status", l: "Status", f: (r) => badgeStockStatus(r.status) }], rows,
-      act: (r) => btn("sin", r.id, "+ In") + " " + btn("sout", r.id, "− Out") }) +
+      act: (r) => btn("sin", r.id, "+ In") + " " + btn("sout", r.id, "- Out") }) +
       lv("wt", { title: "Transaction History", fk: "type", fl: "types", sk: "date", sd: "desc",
         cols: [{ k: "id", l: "ID", m: 1 }, { k: "date", l: "Date" }, { k: "part", l: "Part" }, { k: "type", l: "Type", f: (r) => badgeTxType(r.type) }, { k: "qty", l: "Qty", m: 1 }, { k: "ref", l: "Reference" }, { k: "cost", l: "Total", m: 1, f: (r) => fmtIDR(r.cost) }],
         rows: () => W.tx.map((t) => ({ id: t.transaction_id, date: t.transaction_date, part: t.part_name, type: t.transaction_type, qty: t.quantity, ref: `${t.reference_type} ${t.reference_id}`, cost: t.total_cost })) });
@@ -229,21 +506,125 @@
     <div class="modal-foot"><button class="btn btn-ghost" id="modalCancel">Cancel</button><button class="btn btn-primary" id="mOk">Save</button></div></div></div>`;
   }
   function wireModal() {
-    const m = state.modal; if (!m || m.type !== "wm") return;
-    const cl = () => { state.modal = null; renderContent(); };
-    $("modalBackdrop").onclick = (e) => e.target.id === "modalBackdrop" && cl(); $("modalClose").onclick = cl; $("modalCancel").onclick = cl;
-    $("mOk").onclick = () => { const pid = $("mP").value, q = parseInt($("mQ").value, 10); if (!(q > 0)) return toast("Quantity must be > 0");
-      if (!addTx(pid, m.dir, q, "Manual", "ADJ", (PART[pid] || {}).standard_price || 0, $("mN").value || "Manual entry")) return toast("Insufficient stock for this Stock Out.");
-      state.modal = null; toast("Stock " + (m.dir === "IN" ? "in" : "out") + " saved"); renderContent(); };
+    const m = state.modal;
+    if (!m || m.type !== "wm") return;
+
+    const cl = () => {
+      state.modal = null;
+      renderContent();
+    };
+
+    $("modalBackdrop").onclick = (e) =>
+      e.target.id === "modalBackdrop" && cl();
+
+    $("modalClose").onclick = cl;
+    $("modalCancel").onclick = cl;
+
+
+    $("mOk").onclick = async () => {
+      const pid = $("mP").value;
+      const q = parseInt($("mQ").value, 10);
+
+      if (!(q > 0)) {
+        return toast("Quantity must be > 0");
+      }
+
+      const saveButton = $("mOk");
+      saveButton.disabled = true;
+      saveButton.textContent = "Saving...";
+
+      const v2 = window.SAVERA_V2;
+      const api = window.SAVERA_API;
+
+      let result;
+
+      // Tahap 1: Simpan transaksi ke backend.
+      try {
+        if (!api || !v2) {
+          throw new Error("SAVERA API belum tersedia.");
+        }
+
+        const inventory = v2.W.inv.find(
+          (item) => item.part_id === pid
+        );
+
+        if (!inventory) {
+          throw new Error("Data Inventory tidak ditemukan.");
+        }
+
+        result = await api.createInventoryTransaction({
+          part_id: pid,
+          transaction_type: m.dir === "IN" ? "STOCK_IN" : "STOCK_OUT",
+          quantity: q,
+          reference_type: "MANUAL",
+          reference_id: "MANUAL",
+          unit_cost: inventory.unit_cost ?? 0,
+          notes: $("mN").value || "Manual entry",
+        });
+
+      } catch (error) {
+        console.error("Inventory transaction error:", error);
+        toast(error.message || "Transaksi Inventory gagal disimpan.");
+
+        const currentButton = $("mOk");
+        if (currentButton) {
+          currentButton.disabled = false;
+          currentButton.textContent = "Save";
+        }
+
+        return;
+      }
+
+      // Backend sudah mengonfirmasi transaksi berhasil.
+      state.modal = null;
+
+      toast(
+        result.message ||
+        "Stock " + (m.dir === "IN" ? "in" : "out") + " saved"
+      );
+
+      // Tahap 2: Refresh Inventory.
+      let refreshWarning = false;
+
+      try {
+        await v2.refreshInventoryData();
+      } catch (error) {
+        console.error("Inventory refresh error:", error);
+        refreshWarning = true;
+      }
+
+      // Tahap 3: Refresh rekomendasi PPIC.
+      try {
+        if (typeof window.refreshPPICRecommendations === "function") {
+          await window.refreshPPICRecommendations();
+        }
+
+        if (window.SAVERA_PPIC_ERROR) {
+          refreshWarning = true;
+        }
+      } catch (error) {
+        console.error("PPIC refresh error:", error);
+        refreshWarning = true;
+      }
+
+      renderContent();
+
+      if (refreshWarning) {
+        toast(
+          "Transaksi berhasil disimpan, tetapi sebagian data gagal diperbarui. Silakan muat ulang halaman."
+        );
+      }
+    };
+
   }
   const ppicRows = () => W.inv.map((i) => { const rec = D.ppic_recommendations.find((r) => r.part_id === i.part_id) || {}, fc = rec.forecast_demand || 0, p = pend(i.part_id), need = Math.max(0, fc + i.safety_stock - i.current_stock - p), st = need > 0 ? "Recommended To Order" : "Stock Sufficient";
     return { id: i.part_id, part: i.part_name, veh: `${i.brand} ${i.model}`, stock: i.current_stock, fc, pend: p, rec: need, prio: need > 0 ? (i.current_stock <= i.safety_stock ? "High" : "Medium") : "Low", status: st }; });
   function w_ppic() {
-    const r = ppicRows(); chart("pF", "bar", r.slice(0, 12).map((x) => x.id), [{ label: "Current stock", data: r.slice(0, 12).map((x) => x.stock) }, { label: "Forecast demand", data: r.slice(0, 12).map((x) => x.fc) }], "", 1);
+    const r = window.SAVERA_PPIC_DATA || ppicRows(); chart("pF", "bar", r.slice(0, 12).map((x) => x.id), [{ label: "Current stock", data: r.slice(0, 12).map((x) => x.stock) }, { label: "Forecast demand", data: r.slice(0, 12).map((x) => x.fc) }], "", 1);
     return grid(200, sc("Parts tracked", r.length, "box") + sc("Recommended to order", r.filter((x) => x.rec > 0).length, "warn") + sc("Pending PO qty", r.reduce((a, x) => a + x.pend, 0), "truck")) +
       lv("wp", { title: "PPIC — Planning & Recommendation", desc: "Recommended = forecast demand + safety stock − current stock − pending PO (live from inventory & procurement)", fk: "status", fl: "recommendations", sk: "rec", sd: "desc",
         cols: [{ k: "part", l: "Part", f: (x) => `<b style="color:var(--navy-900);">${x.part}</b><div style="font-size:11px;color:var(--ink-500);">${x.id} · ${x.veh}</div>` }, { k: "stock", l: "Stock", m: 1 }, { k: "fc", l: "Forecast", m: 1 }, { k: "pend", l: "Pending PO", m: 1 }, { k: "rec", l: "Recommended", m: 1 }, { k: "prio", l: "Priority", f: (x) => badgePriority(x.prio) }, { k: "status", l: "Status", f: (x) => `<span class="badge badge-${x.rec ? "pending" : "ok"}">${x.status}</span>` }],
-        rows: ppicRows, act: (x) => (x.rec ? btn("mkpo", x.id, "Create PO", "btn-primary") : "") }) + cbox("pF", "Current stock vs forecast demand (first 12 parts)");
+        rows: () => window.SAVERA_PPIC_DATA || ppicRows(), act: (x) => (!window.SAVERA_PPIC_DATA && x.rec ? btn("mkpo", x.id, "Create PO", "btn-primary") : "") }) + cbox("pF", "Current stock vs forecast demand (first 12 parts)");
   }
   ACT.mkpo = (pid) => { const r = ppicRows().find((x) => x.id === pid), h = W.po.find((p) => p.part_id === pid), sup = (h && SUP[h.supplier_id]) || D.suppliers.filter((s) => s.status === "Active").sort((a, b) => a.lead_time_days - b.lead_time_days)[0], p = PART[pid] || {}, uc = (h && h.unit_cost) || p.standard_price || 0;
     W.po.push({ po_id: "PO" + String(W.po.length + 1).padStart(4, "0"), po_date: today(), supplier_id: sup.supplier_id, part_id: pid, part_name: p.part_name, brand: p.brand, model: p.model, vehicle_part: p.vehicle_part, quantity: r.rec, unit: p.unit || "pcs", unit_cost: uc, total_cost: uc * r.rec, expected_date: new Date(Date.now() + sup.lead_time_days * 864e5).toISOString().slice(0, 10), status: "Draft", received_date: "", reference_repair_order: "PPIC_RECOMMENDATION", notes: "Created from PPIC" });
@@ -286,9 +667,43 @@
   /* ================= shell / login / routing overrides ================= */
   const VIEWS = { "c-dashboard": c_dashboard, "c-vehicles": c_vehicles, "c-request": c_request, "c-status": c_status, "c-history": c_history, "c-profile": c_profile, "w-dashboard": w_dashboard, "w-requests": w_requests, "w-assessment": w_assessment, "w-queue": w_queue, "w-orders": w_orders, "w-inventory": w_inventory, "w-ppic": w_ppic, "w-procurement": w_procurement, "w-paint": w_paint, "w-analytics": w_analytics, "w-settings": w_settings };
   window.after_c_request = after_c_request; window.after_w_assessment = after_w_assessment;
-  const NAV = { customer: [["c-dashboard", "Dashboard", "dashboard"], ["c-vehicles", "My Vehicles", "car"], ["c-request", "Service Request", "plus"], ["c-status", "Repair Status", "wrench"], ["c-history", "Service History", "history"], ["c-profile", "Profile", "settings"]],
+
+  window.after_w_inventory = async function () {
+    try {
+      await window.SAVERA_V2.refreshInventoryData();
+
+      if (state.view !== "w-inventory") return;
+
+      $("content").innerHTML = VIEWS[state.view]() + modalHTML();
+      wire();
+      wireModal();
+      drawCharts();
+    } catch (e) {
+      console.error("Gagal memuat data Inventory dari backend:", e);
+    }
+  };
+
+  window.after_w_queue = async function () {
+    if (repairQueueLoaded) return;
+
+    try {
+      await window.SAVERA_V2.refreshRepairQueueData();
+
+      if (state.view !== "w-queue") return;
+
+      $("content").innerHTML = VIEWS[state.view]() + modalHTML();
+      wire();
+      wireModal();
+      drawCharts();
+    } catch (e) {
+      console.error("Gagal memuat data Repair Queue dari backend:", e);
+      toast(e.message || "Gagal memuat Repair Queue.");
+    }
+  };
+
+  const NAV = { customer: [["c-dashboard", "Dashboard", "dashboard"], ["c-vehicles", "My Vehicles", "car"], ["c-request", "Service Request", "plus"], ["c-status", "Repair Status", "wrench"], ["c-history", "Service History", "history"], ["c-profile", "Profile", "settings"], ["w-an-model-performance", "Model Performance", "chart"], ],
     workshop: [["w-dashboard", "Dashboard", "dashboard"], ["w-requests", "Service Requests", "report"], ["w-assessment", "Assessment", "shield"], ["w-queue", "Repair Queue", "clock"], ["w-orders", "Repair Orders", "wrench"], ["w-inventory", "Inventory", "box"], ["w-ppic", "PPIC", "chart"], ["w-procurement", "Procurement", "truck"], ["w-paint", "Paint & Material", "droplet"], ["w-analytics", "Analytics", "chart"], ["w-settings", "Settings", "settings"]] };
-  const TITLES = { "c-dashboard": ["Dashboard", "Your vehicles and active repairs"], "c-vehicles": ["My Vehicles", "Vehicles registered to your account"], "c-request": ["Service Request", "Create a request with photo analysis"], "c-status": ["Repair Status", "Track your repairs in real time"], "c-history": ["Service History", "Past services"], "c-profile": ["Profile", "Your account"], "w-dashboard": ["Workshop Dashboard", "Operations overview"], "w-requests": ["Service Requests", "Incoming customer requests"], "w-assessment": ["Assessment", "Verify damage, choose action, estimate cost"], "w-queue": ["Repair Queue", "Scheduling and progress"], "w-orders": ["Repair Orders", "Verified work orders"], "w-inventory": ["Inventory", "Stock, transactions and thresholds"], "w-ppic": ["PPIC", "Production planning & inventory control"], "w-procurement": ["Procurement", "Purchase orders and receiving"], "w-paint": ["Paint & Material", "Paint and consumables"], "w-analytics": ["Analytics", "Operational insight"], "w-settings": ["Settings", "Workshop configuration"] };
+  const TITLES = { "c-dashboard": ["Dashboard", "Your vehicles and active repairs"], "c-vehicles": ["My Vehicles", "Vehicles registered to your account"], "c-request": ["Service Request", "Create a request with photo analysis"], "c-status": ["Repair Status", "Track your repairs in real time"], "c-history": ["Service History", "Past services"], "c-profile": ["Profile", "Your account"], "w-dashboard": ["Workshop Dashboard", "Operations overview"], "w-requests": ["Service Requests", "Incoming customer requests"], "w-assessment": ["Assessment", "Verify damage, choose action, estimate cost"], "w-queue": ["Repair Queue", "Scheduling and progress"], "w-orders": ["Repair Orders", "Verified work orders"], "w-inventory": ["Inventory", "Stock, transactions and thresholds"], "w-ppic": ["PPIC", "Production planning & inventory control"], "w-procurement": ["Procurement", "Purchase orders and receiving"], "w-paint": ["Paint & Material", "Paint and consumables"], "w-analytics": ["Analytics", "Operational insight"], "w-settings": ["Settings", "Workshop configuration"], "w-an-model-performance": ["Model Performance", "Model evaluation metrics and configuration"], };
   Object.assign(PAGE_META, TITLES);
   const _shell = renderShell, _rc = renderContent, _att = attachLoginEvents;
   renderShell = function () {
@@ -306,18 +721,303 @@
     $("content").innerHTML = VIEWS[state.view]() + modalHTML();
     wire(); wireModal(); drawCharts(); const a = window["after_" + state.view.replace(/-/g, "_")]; if (a) a();
   };
-  handleNav = function (id) { if (id === "logout") { state.user = null; state.role = null; state.view = "login"; return renderShell(); } if (id === "c-request" && state.view !== "c-request") state.rq = {}; if (id !== "w-assessment") state.aid = null; if (id === "w-assessment") state.av = null; state.view = id; renderShell(); };
+
+  handleNav = function (id) {
+      if (id === "logout") {
+        repairQueueLoaded = false;
+
+        if (window.SAVERA_API) {
+          window.SAVERA_API.logout();
+        }
+
+      state.user = null;
+      state.role = null;
+      state.view = "login";
+      return renderShell();
+    }
+
+    if (id === "c-request" && state.view !== "c-request") {
+      state.rq = {};
+    }
+
+    if (id !== "w-assessment") state.aid = null;
+    if (id === "w-assessment") state.av = null;
+
+    if (state.view === "w-queue" && id !== "w-queue") {
+      repairQueueLoaded = false;
+    }
+    state.view = id;
+    renderShell();
+  };
+
   attachLoginEvents = function () {
     _att();
-    const email = $("loginEmail"), fld = email.closest(".field"), custs = [...new Set(D.service_requests.map((s) => s.customer_id))].filter((c) => CUST[c]);
-    fld.insertAdjacentHTML("beforebegin", `<div class="field"><label>Sign in as</label><select class="select" id="roleSel"><option value="customer">Customer</option><option value="workshop">Workshop</option></select></div><div class="field" id="custF"><label>Customer account</label><select class="select" id="custSel">${custs.map((c) => `<option value="${c}">${CUST[c].customer_name} (${c})</option>`).join("")}</select></div>`);
-    const sync = () => { const w = $("roleSel").value === "workshop"; $("custF").style.display = w ? "none" : ""; email.value = w ? "admin@savera-workshop.co.id" : (CUST[$("custSel").value] || {}).email || ""; };
-    $("roleSel").onchange = sync; $("custSel").onchange = sync; sync();
-    const go = () => { const w = $("roleSel").value === "workshop", cid = $("custSel").value; state.role = w ? "workshop" : "customer"; state.user = w ? { name: "Workshop Admin", role: "Workshop Manager", email: email.value } : { name: CUST[cid].customer_name, role: "Customer", cid, email: CUST[cid].email }; state.view = w ? "w-dashboard" : "c-dashboard"; state.rq = {}; renderShell(); };
-    const c = (id) => { const el = $(id), n = el.cloneNode(true); el.replaceWith(n); return n; };
-    c("loginBtn").onclick = go; c("demoBtn").onclick = go; c("loginPass").addEventListener("keydown", (e) => e.key === "Enter" && go());
+
+    const email = $("loginEmail");
+    const password = $("loginPass");
+    const error = $("loginErr");
+    const emailField = email.closest(".field");
+    const emailLabel = emailField.querySelector("label");
+
+    password.value = "";
+
+    // Pilihan role login
+    emailField.insertAdjacentHTML(
+      "beforebegin",
+      `
+        <div class="field">
+          <label>Sign in as</label>
+          <select class="select" id="roleSel">
+            <option value="customer">Customer</option>
+            <option value="workshop">Workshop</option>
+          </select>
+        </div>
+      `
+    );
+
+    const roleSelect = $("roleSel");
+
+    // Quick demo tidak boleh melewati autentikasi backend.
+    const demoButton = $("demoBtn");
+    if (demoButton) {
+      demoButton.style.display = "none";
+    }
+
+    const syncRole = () => {
+      const isWorkshop = roleSelect.value === "workshop";
+
+      emailLabel.textContent = isWorkshop
+        ? "Work email"
+        : "Customer email";
+
+      email.placeholder = isWorkshop
+        ? "admin@savera-workshop.co.id"
+        : "customer.test@savera.local";
+
+      email.value = isWorkshop
+        ? "admin@savera-workshop.co.id"
+        : "customer.test@savera.local";
+
+      password.value = "";
+      error.textContent = "";
+      error.style.display = "none";
+    };
+
+    roleSelect.addEventListener("change", syncRole);
+    syncRole();
+
+    const go = async () => {
+      const api = window.SAVERA_API;
+      const isWorkshop = roleSelect.value === "workshop";
+      const loginEmail = email.value.trim();
+      const loginPassword = password.value;
+
+      error.textContent = "";
+      error.style.display = "none";
+
+      if (
+        !api ||
+        typeof api.login !== "function" ||
+        typeof api.fetchMe !== "function"
+      ) {
+        error.textContent = "Layanan autentikasi backend belum tersedia.";
+        error.style.display = "block";
+        return;
+      }
+
+      if (!loginEmail || !loginPassword) {
+        error.textContent = "Email dan password wajib diisi.";
+        error.style.display = "block";
+        return;
+      }
+
+      try {
+        // 1. Autentikasi sesuai role
+        const result = await api.login(
+          loginEmail,
+          loginPassword,
+          isWorkshop ? "workshop" : "customer"
+        );
+
+        const user = result.user || {};
+
+        // 2. Login Workshop
+        if (isWorkshop) {
+          // Atur identitas Workshop
+          state.role = "workshop";
+          state.user = {
+            name: user.username || user.email || loginEmail,
+            role: user.is_superuser
+              ? "Workshop Admin"
+              : "Workshop Staff",
+            email: user.email || loginEmail
+          };
+
+          state.view = "w-dashboard";
+          state.rq = {};
+
+          // Refresh Inventory
+          try {
+            await window.SAVERA_V2.refreshInventoryData();
+          } catch (err) {
+            console.warn("[SAVERA SYNC] Gagal refresh Inventory:", err);
+          }
+
+          // Sinkronisasi Service Request backend
+          try {
+            const backendSR = await api.fetchServiceRequests();
+
+            const mergedSR = new Map(
+              window.SAVERA_V2.W.sr.map((s) => [
+                s.service_request_id,
+                s
+              ])
+            );
+
+            backendSR.forEach((s) => {
+              if (!s.service_request_id) return;
+
+              mergedSR.set(s.service_request_id, {
+                ...(mergedSR.get(s.service_request_id) || {}),
+                ...s
+              });
+            });
+
+            const mergedRows = Array.from(mergedSR.values());
+
+            window.SAVERA_V2.W.sr.splice(
+              0,
+              window.SAVERA_V2.W.sr.length,
+              ...mergedRows
+            );
+
+            console.log("[SAVERA SYNC] Backend SR:", backendSR.length);
+            console.log("[SAVERA SYNC] Total merged:", mergedRows.length);
+            console.log(
+              "[SAVERA SYNC] SR-2026-2503:",
+              window.SAVERA_V2.W.sr.find(
+                (s) => s.service_request_id === "SR-2026-2503"
+              )
+            );
+          } catch (err) {
+            console.error("[SAVERA SYNC] Gagal mengambil Service Request:", err);
+            toast("Login berhasil, tetapi Service Request backend gagal dimuat.");
+          }
+
+          renderShell();
+          return;
+        }
+
+        // 3. Login Customer
+        const profileResult = await api.fetchMe();
+        const customer = profileResult.customer;
+
+        if (!customer || !customer.customer_id) {
+          throw new Error(
+            "Profil Customer tidak ditemukan atau belum terhubung."
+          );
+        }
+
+        // 4. Ambil Service Request milik Customer
+        const serviceRequests = await api.fetchServiceRequests();
+
+        state.customerServiceRequests = serviceRequests;
+
+        // 5. Simpan profil dan kendaraan Customer
+        state.customerProfile = customer;
+        state.customerVehicles = customer.vehicles || [];
+
+        state.role = "customer";
+        state.user = {
+          name: customer.customer_name,
+          role: "Customer",
+          cid: customer.customer_id,
+          email: customer.email || user.email || loginEmail
+        };
+
+        state.view = "c-dashboard";
+        state.rq = {};
+
+        renderShell();
+
+      } catch (e) {
+        if (typeof api.logout === "function") {
+          api.logout();
+        }
+
+        error.textContent =
+          e.message || "Login gagal. Periksa email dan password.";
+
+        error.style.display = "block";
+      }
+    };
+
+
+    // Hindari event handler ganda
+    const replaceHandler = (id, eventName, handler) => {
+      const element = $(id);
+      const clone = element.cloneNode(true);
+      element.replaceWith(clone);
+      clone.addEventListener(eventName, handler);
+    };
+
+    replaceHandler("loginBtn", "click", go);
+
+    replaceHandler("loginPass", "keydown", (e) => {
+      if (e.key === "Enter") {
+        go();
+      }
+    });
   };
+
+  async function refreshInventoryData() {
+    const api = window.SAVERA_API;
+
+    if (
+      !api ||
+      typeof api.fetchInventory !== "function" ||
+      typeof api.fetchInventoryTransactions !== "function"
+    ) {
+      throw new Error("Fungsi API Inventory belum tersedia.");
+    }
+
+    const [inventoryResult, transactionResult] = await Promise.all([
+      api.fetchInventory(),
+      api.fetchInventoryTransactions(),
+    ]);
+
+    // Perbarui array tanpa mengganti referensi aslinya.
+    W.inv.splice(0, W.inv.length, ...inventoryResult.data);
+    W.tx.splice(0, W.tx.length, ...transactionResult.data);
+
+    return true;
+  }
+
+  let repairQueueLoaded = false;
+
+  async function refreshRepairQueueData() {
+    const api = window.SAVERA_API;
+
+    if (!api || typeof api.fetchRepairQueue !== "function") {
+      throw new Error("Fungsi API Repair Queue belum tersedia.");
+    }
+
+    const result = await api.fetchRepairQueue();
+
+    if (!Array.isArray(result.data)) {
+      throw new Error("Format data Repair Queue dari backend tidak sesuai.");
+    }
+
+    W.q.splice(0, W.q.length, ...result.data);
+    repairQueueLoaded = true;
+
+    return true;
+  }
+
   /* Shared handles for savera-customer.js (customer flow). Objects are mutated in place; workshop code is unchanged. */
-  window.SAVERA_V2 = { D, W, CUST, NAV, VIEWS, ACT, lv, btn, bs, bsev, costFor, cvAnalyze, roOf, qOf, mySR, active, stepper, sc, grid };
+  window.SAVERA_V2 = { D, W, CUST, NAV, VIEWS, ACT, lv, btn, bs, bsev, costFor, cvAnalyze, roOf, qOf, mySR, active, stepper, sc, grid, refreshInventoryData, refreshRepairQueueData, renderContent: () => renderContent() };
   state.view = "login"; state.role = null; renderShell();
 })();
+
+
+

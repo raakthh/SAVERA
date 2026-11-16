@@ -168,7 +168,16 @@
 
   /* ---------------- DETAIL ---------------- */
   function detailView(s) {
-    if (V.findings && V.findings.has(s)) return headCard(s) + V.findings.html(s, "workshop") + (V.costing ? V.costing.html(s, "workshop") : "") + (V.decision ? V.decision.html(s) : ""); /* Tahap 3–5 */
+    if (
+      V.findings &&
+      V.findings.has(s) &&
+      !(V.review && V.review.isBackendAssessment(s))
+    ) {
+      return headCard(s) +
+        V.findings.html(s, "workshop") +
+        (V.costing ? V.costing.html(s, "workshop") : "") +
+        (V.decision ? V.decision.html(s) : "");
+    }
     const ro = V.roOf(s.service_request_id), editable = !ro && PENDING.includes(s.request_status);
     if (!editable) return headCard(s) + readOnlyCard(s, ro);
     const av = state.av || (state.av = initAv(s)), c = calc(s, av), total = sum(av.cost), it = c.part && invOf(c.part.part_id), ok = !c.part || (it && it.current_stock >= 1), msg = rangeMsg(total, c.rc);
@@ -225,9 +234,51 @@
     d.onclick = close; document.addEventListener("keydown", esc2); document.body.appendChild(d);
   }
   window.after_w_assessment = function () {
-    const s = W.sr.find((x) => x.service_request_id === state.aid); if (!s) return;
+    const s = W.sr.find((x) => x.service_request_id === state.aid);
+    if (!s) return;
+
     if (V.photoViewer) V.photoViewer.wire(s);
-    if (V.findings && V.findings.has(s)) { V.findings.wire(s, "workshop"); if (V.costing) V.costing.wire(s, "workshop"); if (V.decision) V.decision.wire(s); return; }
+
+    // Ambil foto dan AI assessment dari backend satu kali.
+    if (
+      V.review &&
+      V.review.loadBackendAssessment &&
+      !V.review.isBackendAssessment(s) &&
+      !s._backendAssessmentLoading &&
+      !s._backendAssessmentLoaded
+    ) {
+      s._backendAssessmentLoading = true;
+
+      V.review.loadBackendAssessment(s)
+        .then(() => {
+          s._backendAssessmentLoaded = true;
+
+          // Render ulang hanya jika masih membuka SR yang sama.
+          if (
+            state.view === "w-assessment" &&
+            state.aid === s.service_request_id
+          ) {
+            renderContent();
+          }
+        })
+        .catch((err) => {
+          console.error("Gagal memuat backend assessment:", err);
+          toast("Gagal memuat foto dan hasil AI dari backend.");
+        })
+        .finally(() => {
+          s._backendAssessmentLoading = false;
+        });
+    }
+    if (
+      V.findings &&
+      V.findings.has(s) &&
+      !(V.review && V.review.isBackendAssessment(s))
+    ) {
+      V.findings.wire(s, "workshop");
+      if (V.costing) V.costing.wire(s, "workshop");
+      if (V.decision) V.decision.wire(s);
+      return;
+    }
     document.querySelectorAll("[data-wg]").forEach((b) => (b.onclick = () => { G.wa = +b.dataset.wg; renderContent(); }));
     const vw = $("waViewer"); if (vw) vw.onclick = () => lightbox(vw.querySelector("img").src);
     if (!$("avOk")) return;

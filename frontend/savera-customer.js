@@ -118,25 +118,268 @@
     ["rgName", "rgPhone", "rgEmail", "rgPass"].forEach((id) => $(id).addEventListener("keydown", (e) => e.key === "Enter" && go()));
     $("rgName").focus();
   }
+  
   function wireLogin() {
-    const role = $("roleSel"), email = $("loginEmail"), err = (m) => { const e = $("loginErr"); e.style.display = m ? "block" : "none"; e.textContent = m || ""; };
-    const enter = (cid) => { const c = CUST[cid]; state.role = "customer"; state.user = { name: c.customer_name, role: "Customer", cid, email: c.email }; state.view = "c-profile"; state.rq = {}; state.authNote = ""; state.prefill = ""; renderShell(); };
-    const sync = () => { const w = role.value === "workshop"; $("custF").style.display = w ? "none" : ""; $("regRow").style.display = w ? "none" : ""; email.value = w ? "admin@savera-workshop.co.id" : state.prefill || ""; email.placeholder = w ? "admin@savera-workshop.co.id" : "nama@email.com"; };
-    role.onchange = () => { state.prefill = ""; sync(); err(""); }; sync();
-    $("toReg").onclick = (e) => { e.preventDefault(); state.authMode = "register"; state.authNote = ""; paintAuth(); };
-    const login = () => {
-      err("");
-      if (role.value === "workshop") { if (!email.value.trim()) return err("Masukkan email workshop."); state.role = "workshop"; state.user = { name: "Workshop Admin", role: "Workshop Manager", email: email.value.trim() }; state.view = "w-dashboard"; return renderShell(); }
-      const em = email.value.trim(), pw = $("loginPass").value;
-      if (!em || !pw) return err("Email dan password wajib diisi.");
-      const u = store.users.find((x) => lc(x.email) === lc(em));
-      if (!u || u.pass !== hash(pw)) return err("Email atau password salah.");
-      enter(u.customer_id);
+    const role = $("roleSel");
+    const email = $("loginEmail");
+    const password = $("loginPass");
+    const loginBtn = $("loginBtn");
+
+    const err = (message) => {
+      const el = $("loginErr");
+      el.style.display = message ? "block" : "none";
+      el.textContent = message || "";
     };
-    $("loginBtn").onclick = login;
-    ["loginEmail", "loginPass"].forEach((id) => $(id).addEventListener("keydown", (e) => e.key === "Enter" && login()));
-    $("demoBtn").onclick = () => { if (role.value === "workshop") { state.role = "workshop"; state.user = { name: "Workshop Admin", role: "Workshop Manager", email: "admin@savera-workshop.co.id" }; state.view = "w-dashboard"; return renderShell(); } enter($("custSel").value); };
-  }
+
+    const enter = (cid) => {
+      const c = CUST[cid];
+
+      state.role = "customer";
+      state.user = {
+        name: c.customer_name,
+        role: "Customer",
+        cid,
+        email: c.email
+      };
+
+      state.view = "c-profile";
+      state.rq = {};
+      state.authNote = "";
+      state.prefill = "";
+      renderShell();
+    };
+
+  const sync = () => {
+    const isWorkshop = role.value === "workshop";
+
+    $("custF").style.display = isWorkshop ? "none" : "";
+    $("regRow").style.display = isWorkshop ? "none" : "";
+
+    email.value = isWorkshop ? "" : (state.prefill || "");
+    email.placeholder = isWorkshop
+      ? "Email akun Workshop"
+      : "nama@email.com";
+  };
+
+  role.onchange = () => {
+    state.prefill = "";
+    sync();
+    err("");
+  };
+
+  sync();
+
+  $("toReg").onclick = (e) => {
+    e.preventDefault();
+    state.authMode = "register";
+    state.authNote = "";
+    paintAuth();
+  };
+
+  const login = async () => {
+    err("");
+
+    const em = email.value.trim();
+    const pw = password.value;
+
+    if (!em || !pw) {
+      return err("Email dan password wajib diisi.");
+    }
+
+    // Login Workshop melalui backend Django
+    if (role.value === "workshop") {
+      const api = window.SAVERA_API;
+
+      if (!api || typeof api.login !== "function") {
+        return err("Modul autentikasi backend belum tersedia.");
+      }
+
+      loginBtn.disabled = true;
+      loginBtn.textContent = "Menghubungkan...";
+
+      try {
+        const result = await api.login(em, pw);
+        const user = result.user;
+
+        state.role = "workshop";
+        state.user = {
+          name: user.username || user.email,
+          role: user.is_superuser
+            ? "Workshop Admin"
+            : "Workshop Staff",
+          email: user.email
+        };
+
+        state.view = "w-dashboard";
+        state.rq = {};
+
+        // Refresh Inventory dari backend
+        try {
+          if (
+            window.SAVERA_V2 &&
+            typeof window.SAVERA_V2.refreshInventoryData === "function"
+          ) {
+            await window.SAVERA_V2.refreshInventoryData();
+          }
+        } catch (syncError) {
+          console.warn(
+            "[SAVERA SYNC] Gagal refresh Inventory:",
+            syncError
+          );
+        }
+
+        // Sinkronisasi Service Request dari backend
+        try {
+          const backendSR = await api.fetchServiceRequests();
+
+          const mergedSR = new Map(
+            window.SAVERA_V2.W.sr.map((s) => [
+              s.service_request_id,
+              s
+            ])
+          );
+
+          backendSR.forEach((s) => {
+            if (!s.service_request_id) return;
+
+            mergedSR.set(s.service_request_id, {
+              ...(mergedSR.get(s.service_request_id) || {}),
+              ...s
+            });
+          });
+
+          const mergedRows = Array.from(mergedSR.values());
+
+          window.SAVERA_V2.W.sr.splice(
+            0,
+            window.SAVERA_V2.W.sr.length,
+            ...mergedRows
+          );
+
+          console.log("[SAVERA SYNC] Backend SR:", backendSR.length);
+          console.log("[SAVERA SYNC] Total merged:", mergedRows.length);
+          console.log(
+            "[SAVERA SYNC] SR-2026-2503:",
+            window.SAVERA_V2.W.sr.find(
+              (s) => s.service_request_id === "SR-2026-2503"
+            )
+          );
+        } catch (syncError) {
+          console.error(
+            "[SAVERA SYNC] Gagal mengambil Service Request:",
+            syncError
+          );
+
+          err("Login berhasil, tetapi Service Request backend gagal dimuat.");
+        }
+
+        renderShell();
+      } catch (e) {
+        err(e.message || "Login Workshop gagal.");
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Sign in";
+      }
+
+      return;
+    }
+
+
+    // Login Customer melalui backend Django
+    const api = window.SAVERA_API;
+
+    if (
+      !api ||
+      typeof api.login !== "function" ||
+      typeof api.fetchMe !== "function"
+    ) {
+      return err("Layanan autentikasi backend belum tersedia.");
+    }
+
+    loginBtn.disabled = true;
+    loginBtn.textContent = "Menghubungkan...";
+
+    try {
+      // 1. Autentikasi Customer
+      const result = await api.login(em, pw, "customer");
+      const authUser = result.user;
+
+      // 2. Ambil profil Customer dari backend
+      const profileResult = await api.fetchMe();
+      const customer = profileResult.customer;
+
+      if (!customer || !customer.customer_id) {
+        throw new Error(
+          "Profil Customer tidak ditemukan atau belum terhubung."
+        );
+      }
+
+      // 3. Simpan profil dan kendaraan Customer
+      state.customerProfile = customer;
+      state.customerVehicles = customer.vehicles || [];
+
+      // 4. Ambil Service Request milik Customer dari backend
+      const serviceRequests = await api.fetchServiceRequests();
+      state.customerServiceRequests = serviceRequests.filter(
+        (sr) => sr.customer_id === customer.customer_id
+      );
+
+      // 5. Simpan sesi aplikasi
+      state.role = "customer";
+      state.user = {
+        name: customer.customer_name,
+        role: "Customer",
+        cid: customer.customer_id,
+        email: customer.email || authUser.email || em
+      };
+
+      state.view = "c-dashboard";
+      state.rq = {};
+      state.authNote = "";
+      state.prefill = "";
+
+      // 6. Buka dashboard Customer
+      renderShell();
+
+    } catch (e) {
+      if (typeof api.logout === "function") {
+        api.logout();
+      }
+
+      err(e.message || "Login Customer gagal.");
+
+    } finally {
+      loginBtn.disabled = false;
+      loginBtn.textContent = "Sign in";
+    }
+
+  };
+
+  loginBtn.onclick = login;
+
+  ["loginEmail", "loginPass"].forEach((id) => {
+    $(id).addEventListener("keydown", (e) => {
+      if (e.key === "Enter") login();
+    });
+  });
+
+  // Quick Demo tetap dipertahankan
+  $("demoBtn").onclick = () => {
+    if (role.value === "workshop") {
+      state.role = "workshop";
+      state.user = {
+        name: "Workshop Admin",
+        role: "Workshop Manager",
+        email: "admin@savera-workshop.co.id"
+      };
+      state.view = "w-dashboard";
+      return renderShell();
+    }
+
+    enter($("custSel").value);
+  };
+}
+
   const _att = attachLoginEvents;
   attachLoginEvents = function () { _att(); paintAuth(); };
 
@@ -359,7 +602,7 @@
       cols: [{ k: "id", l: "Request", m: 1 }, { k: "date", l: "Date" }, { k: "customer", l: "Customer", f: (r) => `<b style="color:var(--navy-900);">${esc(r.customer)}</b>${r.phone ? `<div style="font-size:11px;color:var(--ink-500);">${esc(r.phone)}</div>` : ""}` }, { k: "vehicle", l: "Vehicle" },
         { k: "photos", l: "Photo", f: (r) => { const s = rec(r.id), p = s && s.photos && s.photos[0]; return p ? `<img class="sv-mini" src="${p}" alt="Foto ${esc(r.id)}"><span style="font-size:11px;color:var(--ink-500);margin-left:6px;">${r.photos}</span>` : r.photos; } },
         { k: "area", l: "Area" }, { k: "dmg", l: "Damage" }, { k: "pct", l: "Damage %", f: (r) => (r.pct == null ? "–" : r.pct + "%") }, { k: "sev", l: "Severity", f: (r) => V.bsev(r.sev) }, { k: "cost", l: "Est. Cost", m: 1, f: (r) => fmtIDR(r.cost) }, { k: "status", l: "Status", f: (r) => V.bs(r.status) }],
-      rows: () => W.sr.map((s) => { const c = CUST[s.customer_id] || {}, a = s.assessment; return { id: s.service_request_id, date: s.request_date, customer: c.customer_name || s.customer_id, phone: s._src ? phoneShow(c.phone) : "", vehicle: `${s.brand} ${s.model} · ${s.plate_number}`, area: s.initial_damage_area, dmg: s.initial_damage_type, pct: a ? a.pct : null, sev: s.initial_severity, cost: s.initial_estimated_cost, photos: (s.photos || []).length || s.photo_count, status: s.request_status }; }),
+      rows: () => W.sr.map((s) => { const c = CUST[s.customer_id] || {}, a = s.assessment; return { id: s.service_request_id, date: s.request_date, customer: s.customer_name || c.customer_name || s.customer_id, phone: s._src ? phoneShow(c.phone) : "", vehicle: `${s.brand} ${s.model} · ${s.plate_number}`, area: s.initial_damage_area, dmg: s.initial_damage_type, pct: a ? a.pct : null, sev: s.initial_severity, cost: s.initial_estimated_cost, photos: (s.photos || []).length || s.photo_count, status: s.request_status }; }),
       act: (r) => V.btn("assess", r.id, "Assess", ["Submitted", "Under Assessment", "Approved"].includes(r.status) && !V.roOf(r.id) ? "btn-primary" : "btn-ghost") });
   };
 

@@ -1,0 +1,14 @@
+$kind: http-request
+description: ""
+url: http://127.0.0.1:8000/api/auth/token/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\": \"tsaraigandhi@gmail.com\",\r
+
+    \    \"password\": \"335123908\"\r
+
+    }"
+order: 2000

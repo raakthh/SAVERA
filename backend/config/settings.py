@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     "drf_spectacular",
 
     "core",
+    "analytics.apps.AnalyticsConfig",
 ]
 
 MIDDLEWARE = [

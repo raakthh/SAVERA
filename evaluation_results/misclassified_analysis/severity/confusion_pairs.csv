@@ -1,0 +1,13 @@
+﻿mode,actual,predicted_as,count
+original,02-moderate,03-severe,18
+original,02-moderate,01-minor,17
+original,03-severe,02-moderate,11
+original,01-minor,02-moderate,10
+original,01-minor,03-severe,3
+original,03-severe,01-minor,3
+tta,02-moderate,01-minor,18
+tta,02-moderate,03-severe,17
+tta,03-severe,02-moderate,11
+tta,01-minor,02-moderate,9
+tta,01-minor,03-severe,2
+tta,03-severe,01-minor,2

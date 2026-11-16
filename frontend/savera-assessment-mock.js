@@ -58,9 +58,17 @@
   const aliases = { part: typeof PART_ALIASES !== "undefined" ? PART_ALIASES : null, damage: typeof DAMAGE_ALIASES !== "undefined" ? DAMAGE_ALIASES : null };
   const list = finalize(core, cv, RAW, aliases);
   core.mock = list;
-  core.byId = (id) => list.find((a) => a.assessment_id === id) || null;
-  core.forSR = (sr) => (sr && sr.assessment_id ? core.byId(sr.assessment_id) : null);
+  core.api = core.api || [];
 
+  core.byId = (id) =>
+    core.api.find((a) => a.assessment_id === id) ||
+    list.find((a) => a.assessment_id === id) ||
+    null;
+
+  core.forSR = (sr) =>
+    sr && sr.assessment_id
+      ? core.byId(sr.assessment_id)
+      : null;
   /* ---------- tautkan ke SAVERA_DEMO supaya muncul di Workshop & Customer ---------- */
   const D = root.SAVERA_DEMO;
   if (!D || !Array.isArray(D.service_requests)) return;

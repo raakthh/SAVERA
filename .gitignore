@@ -1,35 +1,93 @@
-# Environment
+
+# ==================================
+# ENVIRONMENT & SECRET
+# ==================================
 .env
 .env.*
+!.env.example
+!.env.example.*
 
-# Node
-node_modules/
+# Credentials
+*.pem
+*.key
+secrets/
+credentials/
 
-# Python
-.venv/
-venv/
+# ==================================
+# PYTHON & DJANGO
+# ==================================
 __pycache__/
-*.pyc
+*.py[cod]
+*.sqlite3
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
-# IDE
-.vscode/
-.idea/
+# Virtual Environment (semua folder)
+venv/
+.venv/
+env/
+ENV/
+*-venv/
 
-# OS
-.DS_Store
-Thumbs.db
+# Django generated files
+staticfiles/
+media/
+logs/
+*.log
 
-# Large datasets
-*.zip
-*.rar
-*.7z
+# ==================================
+# NODE JS
+# ==================================
+node_modules/
+.npm/
+.cache/
+dist/
+build/
+coverage/
 
-# Model files
+# ==================================
+# MACHINE LEARNING
+# ==================================
+*.pt
+*.pth
+*.ckpt
+*.onnx
 *.h5
 *.keras
-*.pth
-*.pt
-*.onnx
+*.safetensors
 
-# Logs
-*.log
+ml_models/
+checkpoints/
+runs/
+wandb/
+outputs/
+
+# ==================================
+# DATASETS
+# ==================================
+datasets/raw/
+datasets/processed/
+datasets/generated/
+
+*.parquet
+*.feather
+
+# ==================================
+# EDITOR & OS
+# ==================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==================================
+# BACKUP
+# ==================================
+*.bak
+*.backup
+*.old
+*~

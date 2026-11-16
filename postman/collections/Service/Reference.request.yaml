@@ -1,0 +1,7 @@
+$kind: http-request
+description: ""
+url: http://127.0.0.1:8000/api/repair-costs/references/
+method: GET
+headers:
+  Authorization: Token a183e9ec15990a7388075540d9da8ce552e4c4c0
+order: 6000

@@ -5,9 +5,19 @@ from .views import (
     ServiceRequestListView,
     ServiceRequestDetailView,
     ServiceRequestPhotosView,
+    ServiceRequestPhotoPredictView,
+    ServiceRequestAIAssessmentsView,
     MeView,
+    InventoryListView,
+    InventoryTransactionListCreateView,
+    PurchaseOrderListCreateView,
+    PurchaseOrderReceiveView,
+    PPICRecommendationView,
+    RepairQueueListView,
+    RepairQueueStartView,
+    RepairQueueCompleteView,
+    RepairCostReferenceView,
 )
-
 urlpatterns = [
     path(
         "auth/token/",
@@ -31,5 +41,61 @@ urlpatterns = [
     ),
     path("me/", 
          MeView.as_view(), 
-         name="me"),
+         name="me"
+    ),
+    path(
+    "service-requests/<str:service_request_id>/photos/<int:photo_id>/predict/",
+    ServiceRequestPhotoPredictView.as_view(),
+    name="service-request-photo-predict",
+    ),
+        path(
+        "inventory/",
+        InventoryListView.as_view(),
+        name="inventory-list",
+    ),
+    path(
+        "inventory/transactions/",
+        InventoryTransactionListCreateView.as_view(),
+        name="inventory-transactions",
+    ),
+    path(
+    "purchase-orders/",
+    PurchaseOrderListCreateView.as_view(),
+    name="purchase-order-list",
+    ),
+    path(
+    "purchase-orders/<str:po_id>/receive/",
+    PurchaseOrderReceiveView.as_view(),
+    name="purchase-order-receive",
+    ),
+    path(
+    "ppic/recommendations/",
+    PPICRecommendationView.as_view(),
+    name="ppic-recommendations",
+    ),
+    path(
+    "repair-queue/",
+    RepairQueueListView.as_view(),
+    name="repair-queue-list",
+    ),
+    path(
+    "repair-queue/<str:queue_id>/start/",
+    RepairQueueStartView.as_view(),
+    name="repair-queue-start",
+    ),
+    path(
+    "repair-queue/<str:queue_id>/complete/",
+    RepairQueueCompleteView.as_view(),
+    name="repair-queue-complete",
+    ),
+    path(
+        "service-requests/<str:service_request_id>/ai-assessments/",
+        ServiceRequestAIAssessmentsView.as_view(),
+        name="service-request-ai-assessments",
+    ),
+    path(
+    "repair-costs/references/",
+    RepairCostReferenceView.as_view(),
+    name="repair-cost-references",
+    ),
 ]

@@ -17,6 +17,8 @@
       "an.source": "Source: dataset v5 (synthetic demo) + Python model results · built {d}",
       "an.ops_note": "Live operational data", "an.backtest.none": "The modeling team has not exported backtest predictions yet (backtest_*.csv in modeling/).",
       "an.range": "data period {a} – {b}", "an.units": "units", "an.unitShort": "u", "an.per_month": "units / month",
+      "an.tab.model": "Model Performance",
+      "an.sub.model": "Evaluation metrics and model configuration",
     },
     id: {
       "an.tab.summary": "Ringkasan", "an.tab.revenue": "Revenue Forecast", "an.tab.demand": "Demand Forecast", "an.tab.segment": "Customer Segmentation", "an.tabs": "Halaman Analytics",
@@ -28,6 +30,9 @@
       "an.source": "Sumber: dataset v5 (demo sintetis) + hasil model Python · dibuat {d}",
       "an.ops_note": "Data operasional live", "an.backtest.none": "Tim model belum mengekspor prediksi backtest (backtest_*.csv di folder modeling/).",
       "an.range": "periode data {a} – {b}", "an.units": "unit", "an.unitShort": "unit", "an.per_month": "unit / bulan",
+      "an.tab.model": "Model Performance",
+      "an.sub.model": "Metrik evaluasi dan konfigurasi model",
+
     },
   });
 
@@ -64,6 +69,7 @@
 
   /* ---------- komponen kecil ---------- */
   const TABS = [["w-analytics", "an.tab.summary"], ["w-an-revenue", "an.tab.revenue"], ["w-an-demand", "an.tab.demand"], ["w-an-segment", "an.tab.segment"]];
+  TABS.push(["w-an-model-performance", "an.tab.model"]);
   const tabs = (active) => `<nav class="tab-bar an-tabs" aria-label="${esc(t("an.tabs"))}">${TABS.map(([id, k]) => `<button type="button" class="tab-btn ${id === active ? "active" : ""}" data-nav="${id}" ${id === active ? 'aria-current="page"' : ""}>${esc(t(k))}</button>`).join("")}</nav>`;
   const tip = (text, label) => `<span class="an-tip" tabindex="0" role="note" aria-label="${esc(label || t("an.info"))}: ${esc(text)}" data-tip="${esc(text)}">${ICONS.info || "i"}</span>`;
   const missChip = (err) => (err && err.wape_pct != null ? `<span class="an-miss">${esc(t("an.miss", { p: fmtNum(err.wape_pct, 1) + "%" }))}${tip(t("an.miss.tip", { scope: err.scope || "" }))}</span>` : "");
@@ -135,7 +141,7 @@
     if (VIEWS_AN.has(state.view)) { const b = document.querySelector('.sidebar [data-nav="w-analytics"]'); if (b) b.classList.add("active"); }
   };
   /* judul halaman 2 bahasa (dibaca renderShell lewat PAGE_META) */
-  const titles = { "w-analytics": ["an.tab.summary", "an.sub.summary"], "w-an-revenue": ["an.tab.revenue", "an.sub.revenue"], "w-an-demand": ["an.tab.demand", "an.sub.demand"], "w-an-segment": ["an.tab.segment", "an.sub.segment"] };
+  const titles = { "w-analytics": ["an.tab.summary", "an.sub.summary"], "w-an-revenue": ["an.tab.revenue", "an.sub.revenue"], "w-an-demand": ["an.tab.demand", "an.sub.demand"], "w-an-segment": ["an.tab.segment", "an.sub.segment"], "w-an-model-performance": ["an.tab.model", "an.sub.model"] };
   I && I.add({
     en: { "an.title": "Analytics", "an.sub.summary": "Revenue, demand and operations at a glance", "an.sub.revenue": "Revenue forecast from the Python model", "an.sub.demand": "Spare-part demand forecast & reorder recommendation", "an.sub.segment": "Customer segments from the Python model",
       "an.st.ok": "OK", "an.st.reorder": "Reorder", "an.st.out": "Out of stock" },

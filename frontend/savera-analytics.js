@@ -3,7 +3,7 @@
    "Menunggu ACC workshop" & "Status pekerjaan" = data operasional live (state aplikasi), karena dataset v5 hanya berisi
    pekerjaan yang sudah selesai/dibatalkan. Muat PALING AKHIR (setelah savera-demand-forecast.js). */
 (function () {
-  const V = window.SAVERA_V2, U = window.SAVERA_AN_UI, AC = window.SAVERA_ANALYTICS, I = window.SAVERA_I18N, A = window.SAVERA_ASSESSMENT;
+  const V = window.SAVERA_V2, U = window.SAVERA_AN_UI, AC = window.SAVERA_ANALYTICS, I = window.SAVERA_I18N, A = window.SAVERA_ASSESSMENT, API = window.SAVERA_API;
   if (!V || !U || !AC) return;
   const { VIEWS, W } = V, { t, esc, fmtNum, fmtPct, fmtRp, fmtRpShort, jt, monthLabel, dayLabel, keyLabel } = U;
 
@@ -209,4 +209,356 @@
     if (q) { let tm; q.oninput = () => { clearTimeout(tm); tm = setTimeout(() => { f.q = q.value; f.page = 1; renderContent(); const n = document.getElementById("sgQ"); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 250); }; }
     wirePager(document.getElementById("sgPager"), f);
   };
+
+
+  /* ================= Model Performance ================= */
+
+  let modelPerformanceState = {
+    status: "idle",
+    data: null,
+    error: null
+  };
+
+  function loadModelPerformance(force = false) {
+    if (
+      modelPerformanceState.status === "loading" ||
+      (modelPerformanceState.status === "ready" && !force)
+    ) return;
+
+    modelPerformanceState = {
+      status: "loading",
+      data: null,
+      error: null
+    };
+
+    API.fetchModelPerformance()
+      .then((response) => {
+        if (!response || response.success !== true || !response.models) {
+          throw new Error("Format respons Model Performance tidak sesuai.");
+        }
+
+        modelPerformanceState = {
+          status: "ready",
+          data: response,
+          error: null
+        };
+
+        if (state.view === "w-an-model-performance") {
+          renderContent();
+        }
+      })
+      .catch((error) => {
+        modelPerformanceState = {
+          status: "error",
+          data: null,
+          error: error.message || "Gagal memuat Model Performance."
+        };
+
+        if (state.view === "w-an-model-performance") {
+          renderContent();
+        }
+      });
+  }
+
+  function mpValue(value, suffix = "%") {
+    if (value === null || value === undefined || !Number.isFinite(Number(value))) {
+      return "Belum tersedia";
+    }
+    return `${fmtNum(Number(value), 2)}${suffix}`;
+  }
+
+  function mpStatus(status) {
+    const labels = {
+      evaluated: "Sudah dievaluasi",
+      available: "Model tersedia",
+      checkpoint_available: "Checkpoint tersedia",
+      metrics_not_persisted: "Metrik belum tersimpan",
+      not_available: "Metrik belum tersedia",
+      evaluation_not_found: "Evaluasi tidak ditemukan",
+      metadata_not_found: "Metadata tidak ditemukan",
+      model_file_not_found: "File model tidak ditemukan",
+      checkpoint_not_found: "Checkpoint tidak ditemukan"
+    };
+
+    return labels[status] || status || "Status tidak diketahui";
+  }
+
+  function mpMetricTable(title, evaluation) {
+    if (!evaluation || !evaluation.metrics) {
+      return `
+        <div class="card">
+          <div class="card-title">${esc(title)}</div>
+          <p class="an-muted">Metrik evaluasi belum tersedia.</p>
+        </div>`;
+    }
+
+    const metrics = [
+      ["Accuracy", evaluation.metrics.accuracy],
+      ["Macro Precision", evaluation.metrics.macro_precision],
+      ["Macro Recall", evaluation.metrics.macro_recall],
+      ["Macro F1-score", evaluation.metrics.macro_f1],
+      ["Weighted Precision", evaluation.metrics.weighted_precision],
+      ["Weighted Recall", evaluation.metrics.weighted_recall],
+      ["Weighted F1-score", evaluation.metrics.weighted_f1]
+    ];
+
+    return `
+      <div class="card">
+        <div class="card-title">${esc(title)}</div>
+        <p class="an-muted">
+          Jumlah data pengujian: ${fmtNum(evaluation.total_test, 0)}
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Metrik</th>
+                <th class="num">Nilai</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${metrics.map(([name, value]) => `
+                <tr>
+                  <td>${esc(name)}</td>
+                  <td class="num"><b>${mpValue(value)}</b></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  function mpClassTable(title, evaluation) {
+    const classes = evaluation?.no_tta?.per_class;
+
+    if (!classes || !Object.keys(classes).length) {
+      return "";
+    }
+
+    return `
+      <div class="card">
+        <div class="card-title">${esc(title)}</div>
+        <p class="an-muted">
+          Evaluasi per kelas menggunakan konfigurasi produksi no-TTA.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kelas</th>
+                <th class="num">Precision</th>
+                <th class="num">Recall</th>
+                <th class="num">F1-score</th>
+                <th class="num">Support</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${Object.entries(classes).map(([name, m]) => `
+                <tr>
+                  <td><b>${esc(name)}</b></td>
+                  <td class="num">${mpValue(m.precision)}</td>
+                  <td class="num">${mpValue(m.recall)}</td>
+                  <td class="num">${mpValue(m.f1_score)}</td>
+                  <td class="num">${fmtNum(m.support, 0)}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  function mpDinoSection(title, model) {
+    if (!model || model.status !== "evaluated") {
+      return `
+        <div class="card">
+          <div class="card-title">${esc(title)}</div>
+          <p class="an-muted">${esc(mpStatus(model?.status))}</p>
+        </div>`;
+    }
+
+    const prod = model.no_tta;
+    const tta = model.tta;
+    const m = prod?.metrics || {};
+    const improvement = model.tta_improvement || {};
+
+    const cards = V.grid(
+      180,
+      U.kpi("Accuracy", mpValue(m.accuracy), "Konfigurasi produksi no-TTA", { icon: "chart" }) +
+      U.kpi("Macro F1-score", mpValue(m.macro_f1), "Rata-rata F1 antar kelas", { icon: "report" }) +
+      U.kpi("Macro Precision", mpValue(m.macro_precision), "Ketepatan prediksi antar kelas", { icon: "shield" }) +
+      U.kpi("Macro Recall", mpValue(m.macro_recall), "Kemampuan mengenali antar kelas", { icon: "spark" })
+    );
+
+    const comparison = `
+      <div class="card">
+        <div class="card-title">Perbandingan TTA dan no-TTA</div>
+        <p class="an-muted">
+          Model produksi saat ini menggunakan no-TTA.
+          TTA ditampilkan sebagai hasil eksperimen pembanding.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Metrik</th>
+                <th class="num">No-TTA</th>
+                <th class="num">TTA</th>
+                <th class="num">Perubahan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Accuracy</td>
+                <td class="num">${mpValue(prod?.metrics?.accuracy)}</td>
+                <td class="num">${mpValue(tta?.metrics?.accuracy)}</td>
+                <td class="num">${mpValue(improvement.accuracy_percentage_points, " pp")}</td>
+              </tr>
+              <tr>
+                <td>Macro F1-score</td>
+                <td class="num">${mpValue(prod?.metrics?.macro_f1)}</td>
+                <td class="num">${mpValue(tta?.metrics?.macro_f1)}</td>
+                <td class="num">${mpValue(improvement.macro_f1_percentage_points, " pp")}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+
+    return `
+      <section>
+        <div class="card">
+          <div class="card-title">${esc(title)}</div>
+          <p class="an-muted">
+            Status: ${esc(mpStatus(model.status))} ·
+            Produksi: no-TTA ·
+            Data uji: ${fmtNum(prod?.total_test, 0)}
+          </p>
+        </div>
+        ${cards}
+        ${comparison}
+        ${mpClassTable("Evaluasi per kelas — " + title, model)}
+      </section>`;
+  }
+
+  function mpOtherModels(models) {
+    const demand = models.demand_forecast || {};
+    const revenue = models.revenue_forecast || {};
+    const yolo = models.yolo || {};
+
+    const h = demand.holdout_evaluation || {};
+
+    return `
+      <div class="card">
+        <div class="card-title">Demand Forecast</div>
+        <p class="an-muted">
+          Model: ${esc(demand.model_name || "Belum tersedia")} ·
+          Status: ${esc(mpStatus(demand.status))}
+        </p>
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr><td>Training rows</td><td class="num">${demand.training_rows == null ? "Belum tersedia" : fmtNum(demand.training_rows, 0)}</td></tr>
+              <tr><td>Jumlah fitur</td><td class="num">${demand.feature_count == null ? "Belum tersedia" : fmtNum(demand.feature_count, 0)}</td></tr>
+              <tr><td>Jumlah kategori part</td><td class="num">${demand.vehicle_parts_count == null ? "Belum tersedia" : fmtNum(demand.vehicle_parts_count, 0)}</td></tr>
+              <tr><td>Frekuensi forecast</td><td class="num">${esc(demand.frequency || "Belum tersedia")}</td></tr>
+              <tr><td>WAPE model</td><td class="num">${mpValue(h.model_wape)}</td></tr>
+              <tr><td>WAPE baseline</td><td class="num">${mpValue(h.baseline_wape)}</td></tr>
+              <tr><td>Improvement terhadap baseline</td><td class="num">${mpValue(h.relative_improvement_percent)}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="an-muted">
+          ${esc(demand.evaluation_note || "Metrik perlu diverifikasi.")}
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Revenue Forecast</div>
+        <p><b>${esc(revenue.model_name || "Huber Regression")}</b></p>
+        <p class="an-muted">
+          Status: ${esc(mpStatus(revenue.status))}
+        </p>
+        <p>
+          Metode evaluasi:
+          ${esc(revenue.evaluation_method || "Belum tersedia")}
+        </p>
+        <p class="an-muted">
+          ${esc(revenue.note || "Metrik belum tersimpan sebagai artefak evaluasi.")}
+        </p>
+        <p class="an-muted">
+          Metrik dapat dilihat pada halaman Revenue Forecast.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">YOLO CARD-D</div>
+        <p><b>${esc(yolo.name || "YOLO")}</b></p>
+        <p class="an-muted">
+          Status: ${esc(mpStatus(yolo.status))}
+        </p>
+        <p>
+          File model: ${esc(yolo.model_file || "Belum tersedia")}
+        </p>
+        <p class="an-muted">
+          ${esc(yolo.note || "Metrik evaluasi kuantitatif belum tersedia.")}
+        </p>
+      </div>`;
+  }
+
+  VIEWS["w-an-model-performance"] = function () {
+    const head = U.tabs("w-an-model-performance");
+
+    if (modelPerformanceState.status === "idle") {
+      loadModelPerformance();
+    }
+
+    if (modelPerformanceState.status === "loading") {
+      return U.page(head + U.loadingHTML(4));
+    }
+
+    if (modelPerformanceState.status === "error") {
+      return U.page(head + `
+        <div class="card">
+          <div class="card-title">Model Performance tidak dapat dimuat</div>
+          <p class="an-muted">${esc(modelPerformanceState.error)}</p>
+          <button class="btn btn-primary" id="mpRetry">Coba Lagi</button>
+        </div>`);
+    }
+
+    const response = modelPerformanceState.data;
+    const models = response.models;
+
+    const warning = `
+      <div class="card">
+        <div class="card-title">Catatan evaluasi</div>
+        <p class="an-muted">${esc(response.warning || "Metrik berasal dari evaluasi offline.")}</p>
+      </div>`;
+
+    const dino = `
+      ${mpDinoSection("DINOv2 — Klasifikasi Jenis Kerusakan", models.dinov2?.damage_classification)}
+      ${mpDinoSection("DINOv2 — Klasifikasi Tingkat Keparahan", models.dinov2?.severity_classification)}
+    `;
+
+    return U.page(
+      head +
+      warning +
+      dino +
+      mpOtherModels(models)
+    );
+  };
+
+  window.after_w_an_model_performance = function () {
+    U.destroyCharts();
+
+    const retry = document.getElementById("mpRetry");
+    if (retry) {
+      retry.onclick = () => {
+        loadModelPerformance(true);
+        renderContent();
+      };
+    }
+  };
+
 })();

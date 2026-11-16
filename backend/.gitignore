@@ -1,8 +1,93 @@
-.venv/
+
+# =========================
+# ENVIRONMENT & SECRETS
+# =========================
+.env
+.env.*
+!.env.example
+!.env.example.*
+*.pem
+*.key
+secrets/
+credentials/
+
+# =========================
+# PYTHON / DJANGO
+# =========================
 __pycache__/
 *.py[cod]
-.env
+*$py.class
+*.sqlite3
 db.sqlite3
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+*-venv/
+
+# Django generated files
 staticfiles/
 media/
-.pytest_cache/
+logs/
+*.log
+
+# =========================
+# NODE / FRONTEND
+# =========================
+node_modules/
+.npm/
+.cache/
+dist/
+build/
+coverage/
+
+# =========================
+# MACHINE LEARNING
+# =========================
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+*.keras
+*.safetensors
+ml_models/
+checkpoints/
+runs/
+wandb/
+outputs/
+
+# =========================
+# DATASETS / GENERATED DATA
+# =========================
+# Ignore generated or large local datasets.
+# Keep small, intentional sample datasets if needed.
+datasets/raw/
+datasets/processed/
+datasets/generated/
+*.parquet
+*.feather
+
+# =========================
+# EDITOR / OS
+# =========================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# LOCAL BACKUPS
+# =========================
+*.bak
+*.backup
+*.old
+*~
