@@ -145,43 +145,477 @@
       });
   }
   ACT.newreq = (id) => { state.rq = { vid: id }; state.view = "c-request"; renderShell(); };
+
   function c_request() {
     const rq = state.rq || (state.rq = {});
     const vs = state.customerVehicles || [];
     const v = vs.find(
       (x) => String(x.vehicle_id) === String(rq.vid)
     );
+
     const types = [...new Set(
       D.service_requests.map((s) => s.service_type)
     )];
+
     const areas = repairCostReferences?.vehicle_parts || [];
     const dts = repairCostReferences?.damage_types || [];
-    
-    if (rq.done) return `<div class="card" style="text-align:center;padding:40px;">${ICONS.check}<h3 style="color:var(--navy-900);">Request ${rq.done} submitted</h3><p style="color:var(--ink-500);">The workshop will assess it shortly.</p><button class="btn btn-primary" data-nav="c-status">Track Repair Status</button></div>`;
+    const photos = rq.photos || [];
+    const locked = Boolean(rq.createdServiceRequestId);
     const cv = rq.cv;
-    return `<div class="card"><div class="card-title">Service Request</div><div class="card-desc">Vehicle → Request → Upload Photo → Computer Vision Analysis → Submit</div>
-    <div class="row-2" style="margin-top:14px;"><div class="field"><label>1. Vehicle</label><select class="select" id="rqV"><option value="">Select vehicle…</option>${vs.map((x) => `<option value="${x.vehicle_id}" ${x.vehicle_id === rq.vid ? "selected" : ""}>${x.brand} ${x.model} · ${x.plate_number}</option>`).join("")}</select></div>
-    <div class="field"><label>Service type</label><select class="select" id="rqT">${types.map((t) => `<option ${rq.type === t ? "selected" : ""}>${t}</option>`).join("")}</select></div></div>
-    <div class="row-2"><div class="field"><label>Damaged area</label><select class="select" id="rqA" ${!repairCostReferences ? "disabled" : ""}>
-  ${repairCostReferences
-    ? areas.map((t) => `<option ${rq.area === t ? "selected" : ""}>${t}</option>`).join("")
-    : `<option value="">Memuat pilihan...</option>`}
-</select></div>
-    <div class="field"><label>Damage type</label><select class="select" id="rqD" ${!repairCostReferences ? "disabled" : ""}>
-  ${repairCostReferences
-    ? dts.map((t) => `<option ${rq.dt === t ? "selected" : ""}>${t}</option>`).join("")
-    : `<option value="">Memuat pilihan...</option>`}
-</select></div></div>
-    <div class="field"><label>Complaint</label><textarea class="input" id="rqC" placeholder="Describe the damage…">${rq.note || ""}</textarea></div>
-    <div class="field"><label>2. Upload photos (${(rq.photos || []).length} selected)</label><input type="file" id="rqF" accept="image/*" multiple class="input"></div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;"><button class="btn btn-accent" id="rqRun">${ICONS.spark} 3. Run Computer Vision Analysis</button></div>
-    ${cv ? `<div class="banner" style="margin:16px 0;"><div><b>CV result:</b> ${cv.type} on ${cv.part} · ${bsev(cv.severity)} · ${cv.pct}% damage · confidence ${(cv.conf * 100).toFixed(0)}% · suggested action <b>${cv.action}</b><br>Estimated cost <b>${fmtIDR(cv.rc.estimated_total_cost)}</b> (range ${fmtIDR(cv.rc.cost_min)} – ${fmtIDR(cv.rc.cost_max)})</div></div><button class="btn btn-primary" id="rqSubmit">${ICONS.check} 4. Submit Request</button>` : ""}</div>`;
-  }
 
+    const safeFileName = (name) =>
+      String(name ?? "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[c]));
+
+    if (rq.done) {
+      return `<div class="card" style="text-align:center;padding:40px;">
+        ${ICONS.check}
+        <h3 style="color:var(--navy-900);">Request ${safeFileName(rq.done)} submitted</h3>
+        <p style="color:var(--ink-500);">The workshop will assess it shortly.</p>
+        <button class="btn btn-primary" data-nav="c-status">Track Repair Status</button>
+      </div>`;
+    }
+
+    const renderAssessment = (photo) => {
+      const prediction = photo.prediction || {};
+      const detections = Array.isArray(prediction.detections)
+        ? prediction.detections
+        : [];
+      const severity = prediction.severity;
+
+      const imageWidth = Number(prediction.image_size?.width || 0);
+      const imageHeight = Number(prediction.image_size?.height || 0);
+
+      const bboxOverlay =
+        imageWidth > 0 && imageHeight > 0 && detections.length
+          ? `
+            <svg
+              viewBox="0 0 ${imageWidth} ${imageHeight}"
+              preserveAspectRatio="xMidYMid meet"
+              style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"
+              aria-hidden="true"
+            >
+              ${detections.map((d, index) => {
+                if (!Array.isArray(d.bbox) || d.bbox.length !== 4) {
+                  return "";
+                }
+
+                const [x1, y1, x2, y2] = d.bbox.map(Number);
+
+                if (
+                  ![x1, y1, x2, y2].every(Number.isFinite) ||
+                  x2 <= x1 ||
+                  y2 <= y1
+                ) {
+                  return "";
+                }
+
+                const label = safeFileName(d.label || "Damage");
+                const confidence = (Number(d.confidence || 0) * 100).toFixed(1);
+
+                return `
+                  <g>
+                    <rect
+                      x="${x1}"
+                      y="${y1}"
+                      width="${x2 - x1}"
+                      height="${y2 - y1}"
+                      fill="none"
+                      stroke="#ef4444"
+                      stroke-width="${Math.max(imageWidth, imageHeight) * 0.003}"
+                    />
+                    <text
+                      x="${x1}"
+                      y="${Math.max(20, y1 - 8)}"
+                      fill="#ffffff"
+                      stroke="#991b1b"
+                      stroke-width="${Math.max(imageWidth, imageHeight) * 0.0015}"
+                      paint-order="stroke"
+                      font-size="${Math.max(imageWidth, imageHeight) * 0.025}"
+                      font-weight="bold"
+                    >${index + 1}. ${label} ${confidence}%</text>
+                  </g>
+                `;
+              }).join("")}
+            </svg>
+          `
+          : "";
+
+      return `
+        <div class="card" style="margin-top:12px;">
+          <div style="font-weight:700;margin-bottom:10px;">
+            ${safeFileName(photo.name)}
+          </div>
+
+          <div style="position:relative;width:100%;height:260px;background:#f3f4f6;border-radius:10px;overflow:hidden;">
+            <img
+              src="${photo.previewUrl}"
+              alt="${safeFileName(photo.name)}"
+              style="display:block;width:100%;height:100%;object-fit:contain;"
+            >
+            ${bboxOverlay}
+          </div>
+
+          <div style="margin-top:12px;">
+            <b>Hasil deteksi kerusakan</b>
+            ${
+              detections.length
+                ? detections.map((d, index) => `
+                  <div style="padding:10px;margin-top:8px;background:var(--surface-2,#f5f7f8);border-radius:8px;">
+                    <div style="font-weight:600;">
+                      ${index + 1}. ${safeFileName(d.label || "Kerusakan terdeteksi")}
+                    </div>
+                    <div style="font-size:13px;color:var(--ink-500);margin-top:4px;">
+                      Komponen: ${safeFileName(d.part || "Tidak teridentifikasi")}
+                    </div>
+                    <div style="font-size:13px;color:var(--ink-500);">
+                      Confidence deteksi:
+                      ${(Number(d.confidence || 0) * 100).toFixed(1)}%
+                    </div>
+                    ${
+                      Array.isArray(d.bbox)
+                        ? `<div style="font-size:12px;color:var(--ink-500);">
+                            Bounding box: ${d.bbox.map((n) => Number(n).toFixed(1)).join(", ")}
+                          </div>`
+                        : ""
+                    }
+                  </div>
+                `).join("")
+                : `<p style="color:var(--ink-500);">Tidak ada kerusakan yang berhasil dideteksi pada foto ini.</p>`
+            }
+          </div>
+
+          <div style="margin-top:12px;padding:12px;background:var(--surface-2,#f5f7f8);border-radius:8px;">
+            <b>Estimasi tingkat keparahan</b>
+            ${
+              severity
+                ? `<div style="margin-top:5px;">
+                    ${safeFileName(severity.level || "Tidak diketahui")}
+                    · Confidence ${(Number(severity.confidence || 0) * 100).toFixed(1)}%
+                  </div>`
+                : `<div style="color:var(--ink-500);margin-top:5px;">Severity tidak tersedia.</div>`
+            }
+          </div>
+
+          ${
+            prediction.description
+              ? `<p style="font-size:13px;margin-top:12px;">
+                  ${safeFileName(prediction.description)}
+                </p>`
+              : ""
+          }
+        </div>
+      `;
+    };
+
+    return `<div class="card">
+      <div class="card-title">Service Request</div>
+      <div class="card-desc">
+        Vehicle → Request → Upload Photo → AI Analysis → Submit
+      </div>
+
+      <div class="row-2" style="margin-top:14px;">
+        <div class="field">
+          <label>1. Vehicle</label>
+          <select class="select" id="rqV" ${locked ? "disabled" : ""}>
+            <option value="">Select vehicle…</option>
+            ${vs.map((x) => `
+              <option value="${x.vehicle_id}" ${String(x.vehicle_id) === String(rq.vid) ? "selected" : ""}>
+                ${safeFileName(x.brand)} ${safeFileName(x.model)} · ${safeFileName(x.plate_number)}
+              </option>
+            `).join("")}
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Service type</label>
+          <select class="select" id="rqT" ${locked ? "disabled" : ""}>
+            ${types.map((t) => `
+              <option ${rq.type === t ? "selected" : ""}>${safeFileName(t)}</option>
+            `).join("")}
+          </select>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label>Damaged area</label>
+          <select class="select" id="rqA" ${!repairCostReferences || locked ? "disabled" : ""}>
+            ${
+              repairCostReferences
+                ? areas.map((t) => `<option ${rq.area === t ? "selected" : ""}>${safeFileName(t)}</option>`).join("")
+                : `<option value="">Memuat pilihan...</option>`
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Damage type</label>
+          <select class="select" id="rqD" ${!repairCostReferences || locked ? "disabled" : ""}>
+            ${
+              repairCostReferences
+                ? dts.map((t) => `<option ${rq.dt === t ? "selected" : ""}>${safeFileName(t)}</option>`).join("")
+                : `<option value="">Memuat pilihan...</option>`
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Complaint</label>
+        <textarea class="input" id="rqC" ${locked ? "disabled" : ""} placeholder="Describe the damage…">${safeFileName(rq.note || "")}</textarea>
+      </div>
+
+      <div class="field">
+        <label>2. Upload photos (${photos.length}/6 selected)</label>
+        <input
+          type="file"
+          id="rqF"
+          accept="image/jpeg,image/png,image/webp"
+          multiple
+          class="input"
+          ${locked ? "disabled" : ""}
+        >
+
+        ${
+          photos.length
+            ? `<div class="sv-thumbs">
+                ${photos.map((photo, index) => `
+                  <div style="width:110px;">
+                    <div class="sv-thumb" style="width:100%;height:76px;position:relative;">
+                      <img src="${photo.previewUrl}" alt="${safeFileName(photo.name)}">
+                      <button
+                        type="button"
+                        class="sv-rm"
+                        data-rq-remove="${index}"
+                        aria-label="Hapus foto"
+                        ${locked ? "disabled" : ""}
+                      >×</button>
+                    </div>
+                    <div style="font-size:10px;margin-top:5px;overflow-wrap:anywhere;color:var(--ink-500);">
+                      ${safeFileName(photo.name)}
+                    </div>
+                  </div>
+                `).join("")}
+              </div>`
+            : ""
+        }
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+
+        <button
+          class="btn btn-accent"
+          id="rqRun"
+          ${cv && rq.costEstimate ? "disabled" : ""}
+        >
+          ${ICONS.spark}
+          ${
+            cv
+              ? rq.costEstimate
+                ? "AI Analysis Completed"
+                : "Retry Cost Estimation"
+              : "3. Run AI Analysis"
+          }
+        </button>
+
+      </div>
+
+      ${
+        cv
+          ? `<div style="margin-top:16px;">
+              <div class="banner">
+                <b>AI Computer Vision Assessment</b>
+                <div style="margin-top:5px;">
+                  ${cv.assessments.length} foto berhasil dianalisis menggunakan backend AI.
+                </div>
+              </div>
+
+              ${photos.map((photo) => renderAssessment(photo)).join("")}
+
+
+${
+  rq.costEstimate
+    ? `
+      <div class="card" style="margin-top:16px;">
+        <div class="card-title">Cost Estimation</div>
+
+        <div class="card-desc">
+          Estimasi biaya berdasarkan hasil AI Assessment dan referensi biaya backend.
+        </div>
+
+        <div class="banner" style="margin-top:12px;">
+          <b>Status: ${rq.costEstimate.status.toUpperCase()}</b>
+          <div style="margin-top:5px;">
+            ${rq.costEstimate.message}
+          </div>
+        </div>
+
+        <div class="row-3" style="margin:14px 0;">
+          <div>
+            <div style="font-size:11px;color:var(--ink-500);">
+              Total Assessment
+            </div>
+            <b>${rq.costEstimate.assessment_summary.total_assessments}</b>
+          </div>
+
+          <div>
+            <div style="font-size:11px;color:var(--ink-500);">
+              Matched Damage
+            </div>
+            <b>${rq.costEstimate.assessment_summary.matched_damage_groups}</b>
+          </div>
+
+          <div>
+            <div style="font-size:11px;color:var(--ink-500);">
+              Need Validation
+            </div>
+            <b>${rq.costEstimate.assessment_summary.unresolved_detections}</b>
+          </div>
+        </div>
+
+        <div style="font-weight:700;margin:16px 0 10px;">
+          Damage Cost Details
+        </div>
+
+        ${
+          rq.costEstimate.damages.length
+            ? rq.costEstimate.damages.map((damage, index) => `
+                <div style="border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px;">
+                  <div style="font-weight:700;margin-bottom:5px;">
+                    ${index + 1}. ${damage.vehicle_part} – ${damage.damage_type}
+                  </div>
+
+                  <div style="font-size:12px;color:var(--ink-500);margin-bottom:10px;">
+                    Severity: ${damage.severity} · Quantity: ${damage.quantity}
+                  </div>
+
+                  ${
+                    damage.available_estimates.length
+                      ? damage.available_estimates.map((estimate) => `
+                          <div style="background:var(--surface-2);border-radius:8px;padding:10px;margin-top:8px;">
+                            <div style="font-weight:700;">
+                              ${estimate.repair_action}
+                            </div>
+
+                            <div style="font-size:20px;font-weight:700;color:var(--navy-900);margin:6px 0;">
+                              ${fmtIDR(estimate.estimated_total_cost)}
+                            </div>
+
+                            <div style="font-size:12px;color:var(--ink-500);margin-bottom:10px;">
+                              Range: ${fmtIDR(estimate.cost_min)} – ${fmtIDR(estimate.cost_max)}
+                            </div>
+
+                            <div class="table-wrap">
+                              <table>
+                                <tbody>
+                                  ${[
+                                    ["Spare Part", estimate.breakdown.spare_part_cost],
+                                    ["Labor", estimate.breakdown.labor_cost],
+                                    ["Painting", estimate.breakdown.painting_cost],
+                                    ["Additional", estimate.breakdown.additional_cost]
+                                  ].map(([label, value]) => `
+                                    <tr>
+                                      <td>${label}</td>
+                                      <td style="text-align:right;font-family:var(--font-mono);">
+                                        ${fmtIDR(value)}
+                                      </td>
+                                    </tr>
+                                  `).join("")}
+                                </tbody>
+                              </table>
+                            </div>
+
+                            <div style="font-size:11px;color:var(--ink-500);margin-top:8px;">
+                              ${estimate.reference_data_label} · Reference year: ${estimate.reference_year}
+                            </div>
+                          </div>
+                        `).join("")
+                      : `
+                          <div class="banner banner-warn">
+                            Belum tersedia referensi biaya untuk kerusakan ini.
+                          </div>
+                        `
+                  }
+
+                  ${
+                    damage.unavailable_actions.length
+                      ? `<div style="font-size:11px;color:var(--ink-500);margin-top:8px;">
+                          Action belum tersedia: ${damage.unavailable_actions.join(", ")}
+                        </div>`
+                      : ""
+                  }
+                </div>
+              `).join("")
+            : `
+                <div class="banner banner-warn">
+                  Belum ada kerusakan yang berhasil dicocokkan dengan referensi biaya.
+                </div>
+              `
+        }
+
+        ${
+          rq.costEstimate.unresolved_detections.length
+            ? `
+              <div style="font-weight:700;margin:16px 0 8px;">
+                Detections Requiring Validation
+              </div>
+
+              ${rq.costEstimate.unresolved_detections.map((item) => `
+                <div class="banner banner-warn" style="margin-bottom:8px;">
+                  <b>${item.label}</b>
+                  <div style="font-size:12px;margin-top:4px;">
+                    Part: ${item.vehicle_part || "Belum teridentifikasi"}
+                    · Damage: ${item.damage_type || "-"}
+                    · Severity: ${item.severity || "-"}
+                  </div>
+                  <div style="font-size:12px;margin-top:4px;">
+                    ${item.unresolved_reasons.join(" ")}
+                  </div>
+                </div>
+              `).join("")}
+            `
+            : ""
+        }
+
+        <p style="font-size:11px;color:var(--ink-500);margin-top:12px;">
+          ${rq.costEstimate.pricing_disclaimer}
+        </p>
+      </div>
+    `
+    : `
+      <div class="banner banner-warn" style="margin-top:16px;">
+        <b>Cost Estimation belum tersedia.</b>
+        <div style="margin-top:5px;">
+          ${rq.costEstimateError || "Estimasi biaya belum berhasil diperoleh dari backend."}
+        </div>
+      </div>
+    `
+}
+
+
+              <p style="font-size:12px;color:var(--ink-500);margin-top:12px;">
+                Hasil prediksi merupakan estimasi awal dan perlu divalidasi oleh mekanik.
+              </p>
+
+              <button class="btn btn-primary" id="rqSubmit">
+                ${ICONS.check} 4. Submit Request
+              </button>
+            </div>`
+          : ""
+      }
+    </div>`;
+  }
 
   function after_c_request() {
     const api = window.SAVERA_API;
     const rq = state.rq || (state.rq = {});
+
     // Muat referensi area dan jenis kerusakan dari backend.
     if (!repairCostReferences && !repairCostReferencesPromise) {
       repairCostReferencesPromise = (async () => {
@@ -213,7 +647,8 @@
         }
       })();
     }
-    const g = (i) => $(i) && $(i).value;
+
+    const g = (id) => $(id) && $(id).value;
 
     const save = () => Object.assign(rq, {
       vid: g("rqV"),
@@ -225,11 +660,66 @@
 
     if (!$("rqV")) return;
 
+    // Foto tidak boleh diubah setelah Service Request dibuat.
     $("rqF").onchange = (e) => {
+      if (rq.createdServiceRequestId) {
+        toast("Foto tidak dapat diubah setelah Service Request dibuat.");
+        return;
+      }
+
       save();
-      rq.photos = [...e.target.files];
+
+      const selectedFiles = [...e.target.files];
+
+      if (selectedFiles.length > 6) {
+        toast("Maximum 6 photos per request.");
+      }
+
+      const files = selectedFiles.slice(0, 6);
+
+      (rq.photos || []).forEach((photo) => {
+        if (photo.previewUrl) {
+          URL.revokeObjectURL(photo.previewUrl);
+        }
+      });
+
+      rq.photos = files.map((file) => ({
+        file,
+        name: file.name,
+        previewUrl: URL.createObjectURL(file),
+        photoId: null,
+        prediction: null
+      }));
+
+      rq.cv = null;
+      rq.costEstimate = null;
+      rq.costEstimateError = null;
       renderContent();
     };
+
+    // Hapus foto sebelum analisis dimulai.
+    document.querySelectorAll("[data-rq-remove]").forEach((button) => {
+      button.onclick = () => {
+        if (rq.createdServiceRequestId) {
+          toast("Foto tidak dapat dihapus setelah Service Request dibuat.");
+          return;
+        }
+
+        const index = Number(button.dataset.rqRemove);
+        const photo = rq.photos[index];
+
+        if (photo?.previewUrl) {
+          URL.revokeObjectURL(photo.previewUrl);
+        }
+
+        rq.photos.splice(index, 1);
+        rq.cv = null;
+        rq.costEstimate = null;
+        rq.costEstimateError = null;
+
+        renderContent();
+      };
+    });
 
     const mk = () => {
       save();
@@ -241,34 +731,19 @@
       return v ? { v } : null;
     };
 
-    $("rqRun").onclick = () => {
-      const m = mk();
+    // =====================================================
+    // RUN AI ANALYSIS: CREATE REQUEST -> UPLOAD -> PREDICT
+    // =====================================================
 
-      if (!m) return toast("Select a vehicle first.");
-      if (!(rq.photos || []).length) {
-        return toast("Upload at least one photo.");
-      }
-      if (rq.photos.length > 6) {
-        return toast("Maximum 6 photos per request.");
-      }
+    if ($("rqRun")) {
+      $("rqRun").onclick = async () => {
+        if (rq.runBusy) return;
 
-      const analysisInput = {
-        brand: m.v.brand,
-        model: m.v.model,
-        initial_damage_area: rq.area,
-        initial_damage_type: rq.dt,
-        initial_severity: "Moderate"
-      };
-
-      rq.cv = cvAnalyze(analysisInput);
-      renderContent();
-    };
-
-    if ($("rqSubmit")) {
-      $("rqSubmit").onclick = async () => {
         const m = mk();
 
-        if (!m) return toast("Select a vehicle first.");
+        if (!m) {
+          return toast("Select a vehicle first.");
+        }
 
         if (!(rq.photos || []).length) {
           return toast("Upload at least one photo.");
@@ -278,11 +753,19 @@
           return toast("Maximum 6 photos per request.");
         }
 
-        const button = $("rqSubmit");
-        button.disabled = true;
+        if (
+          !api ||
+          typeof api.createServiceRequest !== "function" ||
+          typeof api.uploadServiceRequestPhoto !== "function" ||
+          typeof api.predictServiceRequestPhoto !== "function"
+        ) {
+          return toast("Fungsi API Service Request atau AI Prediction belum tersedia.");
+        }
+
+        rq.runBusy = true;
 
         try {
-          // Buat Service Request hanya jika belum pernah dibuat.
+          // 1. Buat Service Request satu kali saja.
           if (!rq.createdServiceRequestId) {
             const payload = {
               customer_id: me(),
@@ -304,49 +787,186 @@
             }
 
             rq.createdServiceRequestId = created.service_request_id;
-            rq.uploadIndex = 0;
           }
 
-          // Upload foto satu per satu.
-          while (rq.uploadIndex < rq.photos.length) {
-            const photo = rq.photos[rq.uploadIndex];
+          const requestId = rq.createdServiceRequestId;
 
-            await api.uploadServiceRequestPhoto(
-              rq.createdServiceRequestId,
-              photo
-            );
+          // 2. Upload dan prediksi setiap foto.
+          for (let index = 0; index < rq.photos.length; index++) {
+            const photo = rq.photos[index];
 
-            rq.uploadIndex++;
+            // Upload hanya jika foto belum memiliki photo_id.
+            if (!photo.photoId) {
+              if (!photo.file) {
+                throw new Error(
+                  `File foto ke-${index + 1} tidak tersedia.`
+                );
+              }
+
+              toast(`Mengunggah foto ${index + 1}/${rq.photos.length}...`);
+
+              const uploaded = await api.uploadServiceRequestPhoto(
+                requestId,
+                photo.file
+              );
+
+              if (!uploaded?.photo?.photo_id) {
+                throw new Error(
+                  `Backend tidak mengembalikan photo_id untuk foto ke-${index + 1}.`
+                );
+              }
+
+              photo.photoId = uploaded.photo.photo_id;
+            }
+
+            // Prediksi hanya jika foto belum memiliki hasil.
+            if (!photo.prediction) {
+              toast(`Menjalankan AI Analysis foto ${index + 1}/${rq.photos.length}...`);
+
+              const result = await api.predictServiceRequestPhoto(
+                requestId,
+                photo.photoId
+              );
+
+              if (!result?.success || !result?.prediction) {
+                throw new Error(
+                  `Prediksi foto ke-${index + 1} gagal menghasilkan hasil AI.`
+                );
+              }
+
+              photo.prediction = result.prediction;
+              photo.assessmentId = result.assessment_id;
+            }
           }
 
-          // Ambil ulang data terbaru dari backend.
+          // 3. Tandai selesai jika seluruh foto berhasil dianalisis.
+          const allCompleted = rq.photos.every(
+            (photo) => photo.photoId && photo.prediction
+          );
+
+          if (!allCompleted) {
+            throw new Error("Belum semua foto berhasil dianalisis.");
+          }
+
+
+          rq.cv = {
+            assessments: rq.photos
+          };
+
+
+          // 4. Ambil estimasi biaya dari backend setelah semua prediksi selesai.
+          rq.costEstimate = null;
+          rq.costEstimateError = null;
+
+          try {
+            if (typeof api.fetchServiceRequestCostEstimate !== "function") {
+              throw new Error("Fungsi API Cost Estimation belum tersedia.");
+            }
+
+            toast("Menghitung estimasi biaya perbaikan...");
+
+            const estimate = await api.fetchServiceRequestCostEstimate(requestId);
+
+            if (!estimate || estimate.success !== true) {
+              throw new Error("Backend gagal menghasilkan estimasi biaya.");
+            }
+
+            rq.costEstimate = estimate;
+
+          } catch (costError) {
+            console.error("Cost Estimation error:", costError);
+            rq.costEstimateError = costError.message;
+          }
+
+          toast(
+            rq.costEstimate
+              ? "AI Analysis dan Cost Estimation berhasil diselesaikan."
+              : "AI Analysis selesai. Estimasi biaya belum tersedia."
+          );
+
+
+        } catch (error) {
+          console.error("AI Analysis error:", error);
+
+          toast(
+            rq.createdServiceRequestId
+              ? `Request ${rq.createdServiceRequestId} sudah dibuat. Proses AI belum selesai: ${error.message}. Tekan Run AI Analysis lagi untuk melanjutkan.`
+              : `Gagal membuat Service Request: ${error.message}`
+          );
+
+        } finally {
+          rq.runBusy = false;
+          renderContent();
+        }
+      };
+    }
+
+    // =====================================================
+    // SUBMIT REQUEST: REFRESH DATA AND OPEN REQUEST STATUS
+    // =====================================================
+
+    if ($("rqSubmit")) {
+      $("rqSubmit").onclick = async () => {
+        if (rq.submitBusy) return;
+
+        if (
+          !rq.createdServiceRequestId ||
+          !rq.photos?.length ||
+          !rq.photos.every((photo) => photo.photoId && photo.prediction)
+        ) {
+          return toast("Selesaikan AI Analysis seluruh foto terlebih dahulu.");
+        }
+
+        if (!api || typeof api.fetchServiceRequests !== "function") {
+          return toast("Fungsi fetchServiceRequests belum tersedia.");
+        }
+
+        rq.submitBusy = true;
+
+        const button = $("rqSubmit");
+        if (button) button.disabled = true;
+
+        try {
           state.customerServiceRequests =
             await api.fetchServiceRequests();
 
           const completedId = rq.createdServiceRequestId;
 
-          state.rq = { done: completedId };
+          // Lepaskan preview URL setelah proses selesai.
+          (rq.photos || []).forEach((photo) => {
+            if (photo.previewUrl) {
+              URL.revokeObjectURL(photo.previewUrl);
+            }
+          });
+
+          state.rq = {
+            done: completedId
+          };
+
           renderContent();
 
           toast("Service Request berhasil dikirim.");
 
         } catch (error) {
-          console.error("Service Request submission error:", error);
+          console.error("Submit Service Request error:", error);
 
           toast(
-            rq.createdServiceRequestId
-              ? `Request ${rq.createdServiceRequestId} sudah dibuat. Upload gagal: ${error.message}. Tekan Submit Request lagi untuk melanjutkan upload.`
-              : `Gagal membuat Service Request: ${error.message}`
+            `AI Analysis sudah selesai, tetapi gagal memuat data Service Request: ${error.message}`
           );
 
         } finally {
-          if ($("rqSubmit")) {
-            $("rqSubmit").disabled = false;
+          if (state.rq === rq) {
+            rq.submitBusy = false;
+
+            if ($("rqSubmit")) {
+              $("rqSubmit").disabled = false;
+            }
           }
         }
       };
     }
   }
+
 
 
   function c_status() {
@@ -378,32 +998,490 @@
       rows: () => W.sr.map((s) => ({ id: s.service_request_id, date: s.request_date, customer: s.customer_name || (CUST[s.customer_id] || {}).customer_name || s.customer_id, vehicle: `${s.brand} ${s.model} · ${s.plate_number}`, area: s.initial_damage_area, dmg: s.initial_damage_type, sev: s.initial_severity, photos: s.photo_count, status: s.request_status })),
       act: (r) => btn("assess", r.id, "Assess", ["Submitted", "Under Assessment", "Approved"].includes(r.status) && !roOf(r.id) ? "btn-primary" : "btn-ghost") });
   }
-  ACT.assess = (id) => { const s = W.sr.find((x) => x.service_request_id === id); if (s.request_status === "Submitted") s.request_status = "Under Assessment"; state.aid = id; state.av = null; state.view = "w-assessment"; renderShell(); };
+
+  ACT.assess = async (id) => {
+    const s = W.sr.find(
+      (x) => x.service_request_id === id
+    );
+
+    if (!s) {
+      return toast("Service Request tidak ditemukan.");
+    }
+
+    const api = window.SAVERA_API;
+
+    const cv = cvAnalyze(s);
+    const initialSeverity = cv.severity || "Moderate";
+
+    if (s.request_status === "Submitted") {
+      s.request_status = "Under Assessment";
+    }
+
+    state.aid = id;
+    state.av = {
+      action: cv.action || "Repair",
+      sev: initialSeverity,
+      costEstimate: null,
+      costLoading: true,
+      costError: null,
+    };
+
+    state.view = "w-assessment";
+    renderShell();
+
+    try {
+      if (
+        !api ||
+        typeof api.fetchServiceRequestCostEstimate !== "function"
+      ) {
+        throw new Error(
+          "Fungsi API Cost Estimation belum tersedia."
+        );
+      }
+
+      const estimate =
+        await api.fetchServiceRequestCostEstimate(
+          id,
+          initialSeverity
+        );
+
+      if (estimate.success !== true) {
+        throw new Error(
+          "Backend gagal mengambil estimasi biaya."
+        );
+      }
+
+      if (state.aid !== id || state.view !== "w-assessment") {
+        return;
+      }
+
+      state.av.costEstimate = estimate;
+
+    } catch (error) {
+      console.error("Workshop Cost Estimation:", error);
+
+      if (state.aid !== id || state.view !== "w-assessment") {
+        return;
+      }
+
+      state.av.costError = error.message;
+
+    } finally {
+      if (state.aid === id && state.view === "w-assessment") {
+        state.av.costLoading = false;
+        renderContent();
+      }
+    }
+  };
+
+
   function w_assessment() {
-    const s = W.sr.find((x) => x.service_request_id === state.aid);
-    if (!s) return lv("wa", { title: "Assessment", desc: "Select a request to assess (Submitted / Under Assessment / Approved without repair order)", fk: "status", fl: "statuses",
-      cols: [{ k: "id", l: "Request", m: 1 }, { k: "vehicle", l: "Vehicle" }, { k: "area", l: "Area" }, { k: "status", l: "Status", f: (r) => bs(r.status) }],
-      rows: () => W.sr.filter((x) => ["Submitted", "Under Assessment", "Approved"].includes(x.request_status) && !roOf(x.service_request_id)).map((x) => ({ id: x.service_request_id, vehicle: `${x.brand} ${x.model} · ${x.plate_number}`, area: x.initial_damage_area, status: x.request_status })), act: (r) => btn("assess", r.id, "Open", "btn-primary") });
-    const ro = roOf(s.service_request_id), cv = cvAnalyze(s), av = state.av || (state.av = { action: cv.action, sev: cv.severity }), rc = costFor(s.initial_damage_area, s.initial_damage_type, av.sev, s.brand);
-    const part = av.action === "Replace" ? partFor(s, s.initial_damage_area) : null, it = part && invOf(part.part_id), cost = { spare: av.action === "Replace" ? rc.spare_part_cost : 0, labor: rc.labor_cost, paint: av.action === "Repair" ? 0 : rc.painting_cost, add: rc.additional_cost };
-    const total = cost.spare + cost.labor + cost.paint + cost.add, ok = !part || (it && it.current_stock >= 1);
-    return `<div class="card"><div class="card-title" style="display:flex;justify-content:space-between;"><span>Assessment ${s.service_request_id}</span>${bs(s.request_status)}</div>
-    <div class="row-3" style="margin:14px 0;">${[["Vehicle", `${s.brand} ${s.model} ${s.year}`], ["Plate", s.plate_number], ["Customer", (CUST[s.customer_id] || {}).customer_name], ["Complaint", s.customer_complaint], ["Service type", s.service_type], ["Uploaded photos", s.photo_count + " photos"]].map(([l, v]) => `<div><div style="font-size:11px;color:var(--ink-500);">${l}</div><div style="font-weight:600;color:var(--navy-900);">${v}</div></div>`).join("")}</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;">${s.photos && s.photos.length ? s.photos.map((p, i) => `<img class="sv-wsphoto" src="${p}" alt="Foto customer ${i + 1}">`).join("") : Array.from({ length: s.photo_count }, (_, i) => `<div style="width:64px;height:48px;border-radius:8px;background:linear-gradient(135deg,#0B2545,#13A8C4);opacity:.85;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;">IMG ${i + 1}</div>`).join("")}</div>
-    <div class="banner"><div><b>Computer Vision detection:</b> ${cv.type} on ${cv.part} · ${bsev(cv.severity)} · ${cv.pct}% damage · confidence ${(cv.conf * 100).toFixed(0)}%</div></div></div>
-    <div class="card"><div class="card-title">Workshop Verification & Cost Estimation</div>
-    ${ro ? `<div class="banner" style="margin-top:12px;"><div>Repair order <b>${ro.repair_order_id}</b> already exists (${ro.repair_action}, ${fmtIDR(ro.estimated_repair_cost)}).</div></div>` : `
-    <div class="row-2" style="margin-top:14px;"><div class="field"><label>Verified severity</label><select class="select" id="avS">${["Minor", "Moderate", "Severe"].map((x) => `<option ${av.sev === x ? "selected" : ""}>${x}</option>`).join("")}</select></div>
-    <div class="field"><label>Action</label><select class="select" id="avA">${["Repair", "Replace", "Repaint"].map((x) => `<option ${av.action === x ? "selected" : ""}>${x}</option>`).join("")}</select></div></div>
-    <div class="table-wrap"><table><tbody>${[["Spare part", cost.spare], ["Labor", cost.labor], ["Painting", cost.paint], ["Additional", cost.add]].map(([l, v]) => `<tr><td>${l}</td><td style="text-align:right;font-family:var(--font-mono);">${fmtIDR(v)}</td></tr>`).join("")}<tr><td><b>Estimated total</b></td><td style="text-align:right;font-family:var(--font-mono);"><b>${fmtIDR(total)}</b></td></tr></tbody></table></div>
-    <div style="font-size:12px;color:var(--ink-500);margin:8px 0;">Reference range from repair_costs: ${fmtIDR(rc.cost_min)} – ${fmtIDR(rc.cost_max)}</div>
-    ${part ? `<div class="banner ${ok ? "" : "banner-warn"}" style="margin:10px 0;"><div>Part: <b>${part.part_name}</b> (${part.part_id}) · stock ${it ? it.current_stock : 0} · ${ok ? "available — will be reserved on repair start" : "insufficient stock — order goes to Procurement, repair waits for part"}</div></div>` : ""}
-    <div style="display:flex;gap:8px;"><button class="btn btn-primary" id="avOk">${ICONS.check} Verify & Create Repair Order</button><button class="btn btn-danger" id="avNo">Reject</button></div>`}
-    <div style="margin-top:14px;"><button class="btn btn-ghost btn-sm" data-nav="w-requests">â† Back to requests</button></div></div>`;
+    const s = W.sr.find(
+      (x) => x.service_request_id === state.aid
+    );
+
+    if (!s) {
+      return lv("wa", {
+        title: "Assessment",
+        desc: "Select a request to assess (Submitted / Under Assessment / Approved without repair order)",
+        fk: "status",
+        fl: "statuses",
+        cols: [
+          { k: "id", l: "Request", m: 1 },
+          { k: "vehicle", l: "Vehicle" },
+          { k: "area", l: "Area" },
+          { k: "status", l: "Status", f: (r) => bs(r.status) }
+        ],
+        rows: () =>
+          W.sr
+            .filter(
+              (x) =>
+                ["Submitted", "Under Assessment", "Approved"].includes(
+                  x.request_status
+                ) && !roOf(x.service_request_id)
+            )
+            .map((x) => ({
+              id: x.service_request_id,
+              vehicle: `${x.brand} ${x.model} · ${x.plate_number}`,
+              area: x.initial_damage_area,
+              status: x.request_status
+            })),
+        act: (r) => btn("assess", r.id, "Open", "btn-primary")
+      });
+    }
+
+    const ro = roOf(s.service_request_id);
+    const cv = cvAnalyze(s);
+
+    const av = state.av || (state.av = {
+      action: cv.action || "Repair",
+      sev: cv.severity || "Moderate",
+      costEstimate: null,
+      costLoading: false,
+      costError: null
+    });
+
+    const estimate = av.costEstimate;
+
+    const damages = Array.isArray(estimate?.damages)
+      ? estimate.damages
+      : [];
+
+    const matchedDamages = damages.filter(
+      (d) => d.status === "matched"
+    );
+
+    const unresolved = Array.isArray(estimate?.unresolved_detections)
+      ? estimate.unresolved_detections
+      : [];
+
+    const selectedEstimates = matchedDamages.map((damage) => ({
+      damage,
+      estimate: (damage.available_estimates || []).find(
+        (item) => item.repair_action === av.action
+      )
+    }));
+
+    const availableTotals = selectedEstimates
+      .filter((item) => item.estimate)
+      .map((item) => item.estimate);
+
+    const total = availableTotals.reduce(
+      (sum, item) =>
+        sum + Number(item.estimated_total_cost || 0),
+      0
+    );
+
+    const totalSpare = availableTotals.reduce(
+      (sum, item) =>
+        sum + Number(item.breakdown?.spare_part_cost || 0),
+      0
+    );
+
+    const totalLabor = availableTotals.reduce(
+      (sum, item) =>
+        sum + Number(item.breakdown?.labor_cost || 0),
+      0
+    );
+
+    const totalPainting = availableTotals.reduce(
+      (sum, item) =>
+        sum + Number(item.breakdown?.painting_cost || 0),
+      0
+    );
+
+    const totalAdditional = availableTotals.reduce(
+      (sum, item) =>
+        sum + Number(item.breakdown?.additional_cost || 0),
+      0
+    );
+
+    const costContent = av.costLoading
+      ? `<div class="banner" style="margin-top:12px;">
+          <div>Calculating cost estimation from backend...</div>
+        </div>`
+
+      : av.costError
+        ? `<div class="banner banner-warn" style="margin-top:12px;">
+            <div><b>Cost estimation unavailable.</b><br>
+            ${av.costError}</div>
+          </div>`
+
+        : !estimate
+          ? `<div class="banner" style="margin-top:12px;">
+              <div>Cost estimation has not been loaded.</div>
+            </div>`
+
+          : `
+            <div class="banner" style="margin-top:12px;">
+              <div>
+                <b>Backend Cost Estimation:</b>
+                ${estimate.message || estimate.status || "Completed"}
+                <br>
+                Matched damages: ${matchedDamages.length}
+                · Need validation: ${unresolved.length}
+              </div>
+            </div>
+
+            ${
+              matchedDamages.length
+                ? `
+                  <div style="margin-top:14px;">
+                    <b style="font-size:13px;">Damage Cost Details</b>
+                    ${selectedEstimates.map(({ damage, estimate: item }) => `
+                      <div class="table-wrap" style="margin-top:10px;">
+                        <table>
+                          <tbody>
+                            <tr>
+                              <td colspan="2">
+                                <b>${damage.vehicle_part || "Unknown part"} – ${damage.damage_type || "Unknown damage"}</b>
+                                <div style="font-size:11px;color:var(--ink-500);">
+                                  Severity: ${damage.severity || "-"}
+                                  · Quantity: ${damage.quantity || 1}
+                                </div>
+                              </td>
+                            </tr>
+                            ${
+                              item
+                                ? `
+                                  <tr>
+                                    <td>Estimated cost</td>
+                                    <td style="text-align:right;font-family:var(--font-mono);">
+                                      ${fmtIDR(item.estimated_total_cost)}
+                                    </td>
+                                  </tr>
+                                  <tr>
+                                    <td>Reference range</td>
+                                    <td style="text-align:right;font-family:var(--font-mono);">
+                                      ${fmtIDR(item.cost_min)} – ${fmtIDR(item.cost_max)}
+                                    </td>
+                                  </tr>
+                                  <tr>
+                                    <td>Reference data</td>
+                                    <td style="text-align:right;">
+                                      ${item.reference_data_label || "-"}
+                                      ${item.reference_year ? ` · ${item.reference_year}` : ""}
+                                    </td>
+                                  </tr>
+                                `
+                                : `
+                                  <tr>
+                                    <td colspan="2">
+                                      No reference price available for ${av.action}.
+                                    </td>
+                                  </tr>
+                                `
+                            }
+                          </tbody>
+                        </table>
+                      </div>
+                    `).join("")}
+                  </div>
+
+                  <div class="table-wrap" style="margin-top:14px;">
+                    <table>
+                      <tbody>
+                        <tr><td>Spare part</td><td style="text-align:right;font-family:var(--font-mono);">${fmtIDR(totalSpare)}</td></tr>
+                        <tr><td>Labor</td><td style="text-align:right;font-family:var(--font-mono);">${fmtIDR(totalLabor)}</td></tr>
+                        <tr><td>Painting</td><td style="text-align:right;font-family:var(--font-mono);">${fmtIDR(totalPainting)}</td></tr>
+                        <tr><td>Additional</td><td style="text-align:right;font-family:var(--font-mono);">${fmtIDR(totalAdditional)}</td></tr>
+                        <tr>
+                          <td><b>Estimated total (${av.action})</b></td>
+                          <td style="text-align:right;font-family:var(--font-mono);">
+                            <b>${fmtIDR(total)}</b>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                `
+                : `<div class="banner banner-warn" style="margin-top:12px;">
+                    <div>No damage could be matched with the repair cost reference data.</div>
+                  </div>`
+            }
+
+            ${
+              unresolved.length
+                ? `
+                  <div style="margin-top:14px;">
+                    <b style="font-size:13px;">Detections Requiring Validation (${unresolved.length})</b>
+                    ${unresolved.map((item) => `
+                      <div class="banner banner-warn" style="margin-top:8px;">
+                        <div>
+                          <b>${item.damage_type || item.label || "Unknown detection"}</b>
+                          ${item.vehicle_part ? ` · ${item.vehicle_part}` : ""}
+                          <br>
+                          <span style="font-size:12px;">
+                            ${item.reason || item.message || "Reference data unavailable"}
+                          </span>
+                        </div>
+                      </div>
+                    `).join("")}
+                  </div>
+                `
+                : ""
+            }
+
+            ${
+              estimate.pricing_disclaimer
+                ? `<div style="font-size:11px;color:var(--ink-500);margin-top:12px;">
+                    ${estimate.pricing_disclaimer}
+                  </div>`
+                : ""
+            }
+          `;
+
+    return `
+      <div class="card">
+        <div class="card-title" style="display:flex;justify-content:space-between;">
+          <span>Assessment ${s.service_request_id}</span>
+          ${bs(s.request_status)}
+        </div>
+
+        <div class="row-3" style="margin:14px 0;">
+          ${[
+            ["Vehicle", `${s.brand} ${s.model} ${s.year}`],
+            ["Plate", s.plate_number],
+            ["Customer", (CUST[s.customer_id] || {}).customer_name],
+            ["Complaint", s.customer_complaint],
+            ["Service type", s.service_type],
+            ["Uploaded photos", s.photo_count + " photos"]
+          ].map(([label, value]) => `
+            <div>
+              <div style="font-size:11px;color:var(--ink-500);">${label}</div>
+              <div style="font-weight:600;color:var(--navy-900);">${value || "-"}</div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;">
+          ${
+            s.photos && s.photos.length
+              ? s.photos.map((photo, index) => `
+                  <img class="sv-wsphoto" src="${photo}" alt="Foto customer ${index + 1}">
+                `).join("")
+              : Array.from({ length: s.photo_count }, (_, index) => `
+                  <div style="width:64px;height:48px;border-radius:8px;background:linear-gradient(135deg,#0B2545,#13A8C4);opacity:.85;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;">
+                    IMG ${index + 1}
+                  </div>
+                `).join("")
+          }
+        </div>
+
+        <div class="banner">
+          <div>
+            <b>Computer Vision detection:</b>
+            ${cv.type} on ${cv.part}
+            · ${bsev(cv.severity)}
+            · ${cv.pct}% damage
+            · confidence ${(cv.conf * 100).toFixed(0)}%
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Workshop Verification & Cost Estimation</div>
+
+        ${
+          ro
+            ? `<div class="banner" style="margin-top:12px;">
+                <div>
+                  Repair order <b>${ro.repair_order_id}</b> already exists
+                  (${ro.repair_action}, ${fmtIDR(ro.estimated_repair_cost)}).
+                </div>
+              </div>`
+            : `
+              <div class="row-2" style="margin-top:14px;">
+                <div class="field">
+                  <label>Verified severity</label>
+                  <select class="select" id="avS">
+                    ${["Minor", "Moderate", "Severe"].map((value) => `
+                      <option ${av.sev === value ? "selected" : ""}>${value}</option>
+                    `).join("")}
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label>Action</label>
+                  <select class="select" id="avA">
+                    ${["Repair", "Replace", "Repaint"].map((value) => `
+                      <option ${av.action === value ? "selected" : ""}>${value}</option>
+                    `).join("")}
+                  </select>
+                </div>
+              </div>
+
+              ${costContent}
+
+              <div style="display:flex;gap:8px;margin-top:16px;">
+                <button class="btn btn-primary" id="avOk">
+                  ${ICONS.check} Verify & Create Repair Order
+                </button>
+                <button class="btn btn-danger" id="avNo">Reject</button>
+              </div>
+            `
+        }
+
+        <div style="margin-top:14px;">
+          <button class="btn btn-ghost btn-sm" data-nav="w-requests">
+            Back to Service Requests
+          </button>
+        </div>
+      </div>
+    `;
   }
   function after_w_assessment() {
     const s = W.sr.find((x) => x.service_request_id === state.aid); if (!s || !$("avOk")) return;
-    $("avS").onchange = () => { state.av.sev = $("avS").value; renderContent(); };
+
+  $("avS").onchange = async () => {
+    const requestId = s.service_request_id;
+    const selectedSeverity = $("avS").value;
+    const api = window.SAVERA_API;
+
+    state.av.sev = selectedSeverity;
+    state.av.costEstimate = null;
+    state.av.costLoading = true;
+    state.av.costError = null;
+
+    renderContent();
+
+    try {
+      if (
+        !api ||
+        typeof api.fetchServiceRequestCostEstimate !== "function"
+      ) {
+        throw new Error(
+          "Fungsi API Cost Estimation belum tersedia."
+        );
+      }
+
+      const estimate =
+        await api.fetchServiceRequestCostEstimate(
+          requestId,
+          selectedSeverity
+        );
+
+      if (estimate.success !== true) {
+        throw new Error(
+          estimate.message || "Backend gagal menghitung estimasi biaya."
+        );
+      }
+
+      if (
+        state.aid !== requestId ||
+        state.view !== "w-assessment" ||
+        state.av.sev !== selectedSeverity
+      ) {
+        return;
+      }
+
+      state.av.costEstimate = estimate;
+
+    } catch (error) {
+      console.error("Workshop Cost Estimation:", error);
+
+      if (
+        state.aid !== requestId ||
+        state.view !== "w-assessment" ||
+        state.av.sev !== selectedSeverity
+      ) {
+        return;
+      }
+
+      state.av.costError = error.message;
+
+    } finally {
+      if (
+        state.aid === requestId &&
+        state.view === "w-assessment" &&
+        state.av.sev === selectedSeverity
+      ) {
+        state.av.costLoading = false;
+        renderContent();
+      }
+    }
+  };
+
     $("avA").onchange = () => { state.av.action = $("avA").value; renderContent(); };
     $("avNo").onclick = () => { s.request_status = "Cancelled"; state.aid = null; toast("Request rejected."); renderContent(); };
     $("avOk").onclick = () => {

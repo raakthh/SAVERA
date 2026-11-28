@@ -14,10 +14,7 @@ from analytics.services.demand_forecast import forecast_demand
 from analytics.services.response_adapters import (
     adapt_demand_response,
     adapt_revenue_response,
-)
-
-from analytics.services.customer_segmentation import (
-    get_customer_segmentation,
+    adapt_segment_response,
 )
 
 from analytics.services.operations_analytics import (
@@ -26,6 +23,9 @@ from analytics.services.operations_analytics import (
 
 from analytics.services.model_performance import (
     get_model_performance,
+)
+from analytics.services.customer_segmentation import (
+    get_customer_segmentation,
 )
 
 class RevenueForecastView(APIView):
@@ -227,7 +227,8 @@ class CustomerSegmentationView(APIView):
 
     def get(self, request):
         try:
-            response_data = get_customer_segmentation()
+            service_result = get_customer_segmentation()
+            response_data = adapt_segment_response(service_result)
 
             return Response(
                 response_data,

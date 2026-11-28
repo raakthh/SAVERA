@@ -17,6 +17,7 @@ from analytics.services.data_sources import (
     get_repair_orders_data,
     get_inventory_data,
     get_purchase_orders_data,
+    get_revenue_data,
 )
 
 
@@ -135,6 +136,184 @@ def get_operations_analytics():
         _distribution(repair["repair_action"])
         if not repair.empty else []
     )
+
+    # ==================================================
+    # 2B. DATA UNTUK FRONTEND ANALYTICS SUMMARY
+    # ==================================================
+
+    # Order yang dibatalkan tidak dihitung dalam grafik.
+    if not repair.empty:
+        summary_repair = repair.copy()
+
+        summary_status = (
+            summary_repair["status"]
+            .fillna("")
+            .astype(str)
+            .str.strip()
+            .str.lower()
+        )
+
+        summary_repair = summary_repair[
+            summary_status != "cancelled"
+        ].copy()
+
+        # Normalisasi ID agar proses penggabungan konsisten.
+        summary_repair["repair_order_id"] = (
+            summary_repair["repair_order_id"]
+            .astype(str)
+            .str.strip()
+        )
+
+        summary_repair["repair_action"] = (
+            summary_repair["repair_action"]
+            .fillna("Unknown")
+            .astype(str)
+            .str.strip()
+        )
+
+        # Data periode berdasarkan created_date.
+        summary_dates = pd.to_datetime(
+            summary_repair["created_date"],
+            errors="coerce"
+        ).dropna()
+
+        if not summary_dates.empty:
+            operations_range = {
+                "from": summary_dates.min().strftime("%Y-%m-%d"),
+                "to": summary_dates.max().strftime("%Y-%m-%d"),
+            }
+        else:
+            operations_range = None
+
+    else:
+        summary_repair = pd.DataFrame()
+        operations_range = None
+
+    # --------------------------------------------------
+    # A. BY ACTION
+    # --------------------------------------------------
+
+    by_action = []
+
+    if not summary_repair.empty:
+        action_summary = (
+            summary_repair.groupby("repair_action")
+            .agg(
+                n_orders=("repair_order_id", "nunique"),
+                est_cost_rp=("estimated_repair_cost", "sum"),
+            )
+            .reset_index()
+        )
+
+        # Ambil invoice untuk menghitung pendapatan aktual.
+        invoices = get_revenue_data().copy()
+
+        if not invoices.empty:
+            invoices["repair_order_id"] = (
+                invoices["repair_order_id"]
+                .astype(str)
+                .str.strip()
+            )
+
+            invoices["total_amount"] = _numeric(
+                invoices["total_amount"]
+            )
+
+            # Satu invoice dihitung satu kali.
+            if "invoice_id" in invoices.columns:
+                invoices = invoices.drop_duplicates(
+                    subset=["invoice_id"]
+                )
+
+            # Hubungkan invoice dengan tindakan perbaikan.
+            action_mapping = summary_repair[
+                ["repair_order_id", "repair_action"]
+            ].drop_duplicates(subset=["repair_order_id"])
+
+            invoice_action = invoices.merge(
+                action_mapping,
+                on="repair_order_id",
+                how="inner",
+            )
+
+            revenue_summary = (
+                invoice_action.groupby("repair_action")
+                .agg(
+                    revenue_rp=("total_amount", "sum"),
+                    n_invoices=("invoice_id", "nunique"),
+                )
+                .reset_index()
+            )
+
+            action_summary = action_summary.merge(
+                revenue_summary,
+                on="repair_action",
+                how="left",
+            )
+
+        else:
+            action_summary["revenue_rp"] = 0
+            action_summary["n_invoices"] = 0
+
+        action_summary["revenue_rp"] = (
+            _numeric(action_summary["revenue_rp"])
+        )
+
+        action_summary["n_invoices"] = (
+            _numeric(action_summary["n_invoices"]).astype(int)
+        )
+
+        action_summary["est_cost_rp"] = (
+            _numeric(action_summary["est_cost_rp"])
+        )
+
+        by_action = action_summary.to_dict(orient="records")
+
+    # --------------------------------------------------
+    # B. BY SEVERITY
+    # --------------------------------------------------
+
+    by_severity = []
+
+    if not summary_repair.empty:
+        severity_summary = (
+            summary_repair.assign(
+                severity=summary_repair["severity"]
+                .fillna("Unknown")
+                .astype(str)
+                .str.strip()
+            )
+            .groupby("severity")["repair_order_id"]
+            .nunique()
+            .reset_index(name="n")
+        )
+
+        by_severity = severity_summary.to_dict(
+            orient="records"
+        )
+
+    # --------------------------------------------------
+    # C. BY DAMAGE TYPE
+    # --------------------------------------------------
+
+    by_damage = []
+
+    if not summary_repair.empty:
+        damage_summary = (
+            summary_repair.assign(
+                damage_type=summary_repair["damage_type"]
+                .fillna("Unknown")
+                .astype(str)
+                .str.strip()
+            )
+            .groupby("damage_type")["repair_order_id"]
+            .nunique()
+            .reset_index(name="n")
+        )
+
+        by_damage = damage_summary.to_dict(
+            orient="records"
+        )
 
     repair_metrics = {
         "total_orders": total_repair,
@@ -355,13 +534,17 @@ def get_operations_analytics():
             "data_labels": data_labels,
             "is_synthetic": is_synthetic,
         },
+        "range": operations_range,
+        "by_action": by_action,
+        "by_severity": by_severity,
+        "by_damage": by_damage,
         "repair_operations": repair_metrics,
         "inventory": inventory_metrics,
         "procurement": procurement_metrics,
         "warning": (
-            "Data yang digunakan merupakan data demo/sintetis. "
-            "Hasil analisis belum menggambarkan performa "
-            "operasional bengkel aktual."
-            if is_synthetic else None
-        ),
-    }
+                "Data yang digunakan merupakan data demo/sintetis. "
+                "Hasil analisis belum menggambarkan performa "
+                "operasional bengkel aktual."
+                if is_synthetic else None
+            ),
+        }

@@ -541,59 +541,6 @@
     rq.busy = true; renderContent();
     setTimeout(() => { if (state.rq !== rq || rq.tok !== tok) return; rq.result = analyzePhotos({ vehicle: v, complaint: rq.note || "", photos: rq.photos }); rq.busy = false; renderContent(); }, 900);
   }
-  VIEWS["c-request"] = function () {
-    const rq = state.rq || (state.rq = {}), vs = myVehicles();
-    if (rq.done) { const s = W.sr.find((x) => x.service_request_id === rq.done);
-      return `<div class="card"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><div style="color:var(--ok);width:34px;">${ICONS.check}</div><div style="flex:1;min-width:200px;"><div style="font-weight:700;color:var(--navy-900);">Assessment ${rq.done} terkirim — sudah tampil di Workshop › Service Requests</div><div style="font-size:12.5px;color:var(--ink-500);">${esc(s.brand)} ${esc(s.model)} · ${esc(s.plate_number)} — ${esc(s.customer_complaint)}</div></div>${V.bs(s.request_status)}</div></div>
-      <div class="card">${resultHTML("done", s.photos || [], assessmentOf(s), !!s.assessment)}</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-primary" data-nav="c-status">Track Repair Status</button><button class="btn btn-ghost" data-act="viewas" data-id="${rq.done}">Lihat detail</button><button class="btn btn-ghost" data-act="naNew" data-id="">Assessment baru</button></div>`; }
-    if (!vs.length) return `<div class="card" style="text-align:center;padding:36px;"><h3 style="color:var(--navy-900);margin:0 0 6px;">Belum ada kendaraan</h3><p style="color:var(--ink-500);margin:0 0 16px;">Tambahkan kendaraan dulu sebelum membuat assessment.</p><button class="btn btn-primary" data-nav="c-addvehicle">${ICONS.plus} Add Vehicle</button></div>`;
-    const ph = rq.photos || [];
-    return `<div class="card"><div class="card-title">New Assessment</div><div class="card-desc">Pilih kendaraan → tulis keluhan → upload foto. Hasil analisis muncul otomatis setelah foto diupload.</div>
-    <div class="field" style="margin-top:14px;"><label>1. Pilih kendaraan</label><select class="select" id="naV"><option value="">Pilih kendaraan…</option>${vs.map((x) => `<option value="${x.vehicle_id}" ${x.vehicle_id === rq.vid ? "selected" : ""}>${esc(x.brand)} ${esc(x.model)} ${x.year} · ${esc(x.plate_number)}</option>`).join("")}</select></div>
-    <div class="field"><label>2. Keluhan</label><textarea class="input" id="naC" placeholder="Contoh: bumper depan penyok setelah tertabrak, cat baret di sisi kiri">${esc(rq.note || "")}</textarea><div class="hint">Sebutkan bagian dan jenis kerusakan agar analisis lebih akurat.</div></div>
-    <div class="field"><label>3. Upload foto (${ph.length}/${MAXP})</label>
-      <label class="sv-drop" for="naF">${ICONS.upload}<div><b>Klik untuk memilih foto</b> atau tarik ke sini</div><div style="font-size:11.5px;color:var(--ink-500);">JPG / PNG, maksimal ${MAXP} foto</div></label><input type="file" id="naF" accept="image/*" multiple hidden>
-      ${ph.length ? `<div class="sv-thumbs" style="margin-top:10px;">${ph.map((p, k) => `<div class="sv-thumb" style="position:relative;"><img src="${p.data}" alt="${esc(p.name)}"><button type="button" class="sv-rm" data-rm="${k}" aria-label="Hapus foto ${k + 1}">×</button></div>`).join("")}</div>` : ""}</div>
-    ${rq.busy ? `<div class="banner banner-info" style="margin:6px 0 14px;"><span class="sv-spin"></span><div>Menganalisis ${ph.length} foto…</div></div>` : ""}
-    ${!rq.busy && ph.length && !rq.vid ? `<div class="banner banner-warn" style="margin:6px 0 14px;"><div>Pilih kendaraan untuk menampilkan hasil analisis.</div></div>` : ""}
-    ${rq.result ? `<div style="margin:6px 0 16px;">${resultHTML("rq", ph.map((p) => p.data), rq.result, true)}</div>` : ""}
-    <button class="btn btn-primary" id="naSubmit" ${rq.result && !rq.busy ? "" : "disabled"}>${ICONS.check} Submit Assessment</button></div>`;
-  };
-  ACT.naNew = () => { state.rq = {}; renderContent(); };
-  window.after_c_request = function () {
-    const rq = state.rq; if (!$("naV")) return;
-    const drop = document.querySelector(".sv-drop");
-    $("naV").onchange = () => { rq.vid = $("naV").value; runAnalysis(); };
-    $("naC").oninput = () => (rq.note = $("naC").value);
-    $("naC").onchange = () => { rq.note = $("naC").value; if (rq.note !== rq.lastNote && (rq.photos || []).length && rq.vid) setTimeout(() => state.rq === rq && runAnalysis(), 0); };
-    const add = async (files) => {
-      const list = [...files]; if (!list.length) return;
-      rq.note = $("naC").value; rq.vid = $("naV").value;
-      const room = MAXP - (rq.photos || []).length; if (room <= 0) return toast(`Maksimal ${MAXP} foto.`);
-      const ok = []; for (const f of list.slice(0, room)) { try { ok.push(await readPhoto(f)); } catch (e) { toast(e.message); } }
-      if (list.length > room) toast(`Hanya ${room} foto pertama yang diambil.`);
-      if (!ok.length) return;
-      rq.photos = (rq.photos || []).concat(ok); G.rq = 0;
-      if (!rq.vid) toast("Pilih kendaraan untuk melihat hasil analisis.");
-      runAnalysis();
-    };
-    $("naF").onchange = (e) => add(e.target.files);
-    ["dragover", "dragenter"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
-    ["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, () => drop.classList.remove("over")));
-    drop.addEventListener("drop", (e) => { e.preventDefault(); add(e.dataTransfer.files); });
-    document.querySelectorAll("[data-rm]").forEach((b) => (b.onclick = () => { rq.note = $("naC").value; rq.photos.splice(+b.dataset.rm, 1); G.rq = 0; runAnalysis(); }));
-    wireGallery();
-    $("naSubmit").onclick = () => {
-      rq.note = $("naC").value.trim(); const v = D.vehicles.find((x) => x.vehicle_id === rq.vid);
-      if (!v) return toast("Pilih kendaraan terlebih dahulu.");
-      if (rq.note.length < 5) return toast("Tulis keluhan minimal 5 karakter.");
-      if (!rq.photos || !rq.photos.length || !rq.result) return toast("Upload foto kendaraan terlebih dahulu.");
-      const r = rq.result, id = nextSR();
-      W.sr.push({ service_request_id: id, request_date: today(), customer_id: me(), vehicle_id: v.vehicle_id, brand: v.brand, model: v.model, year: v.year, plate_number: v.plate_number, customer_complaint: rq.note, service_type: r.service, photo_count: rq.photos.length, initial_damage_area: r.area, initial_damage_type: r.type, initial_severity: r.severity, initial_estimated_cost: r.cost, request_status: "Submitted", workshop_notes: "", photos: rq.photos.map((p) => p.data), assessment: r, _src: "customer-flow" });
-      persist(); state.rq = { done: id }; G.done = 0; toast(`Assessment ${id} terkirim`); renderContent();
-    };
-  };
 
   /* ================= WORKSHOP: Service Requests (same records as Customer) ================= */
   VIEWS["w-requests"] = function () {

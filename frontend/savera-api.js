@@ -317,6 +317,61 @@
     }
 
 
+    async function fetchServiceRequestCostEstimate(
+      serviceRequestId,
+      severity = null
+    ) {
+      const token = getToken();
+
+      if (!token) {
+        throw new Error(
+          "Sesi login tidak ditemukan. Silakan login kembali."
+        );
+      }
+
+      if (!serviceRequestId) {
+        throw new Error("Service Request ID wajib diisi.");
+      }
+
+      const query = severity
+        ? `?severity=${encodeURIComponent(severity)}`
+        : "";
+
+      let response;
+
+      try {
+        response = await fetch(
+          apiUrl(
+            `/api/service-requests/${encodeURIComponent(serviceRequestId)}/cost-estimate/${query}`
+          ),
+          {
+            method: "GET",
+            headers: {
+              Accept: "application/json",
+              Authorization: `Token ${token}`,
+            },
+          }
+        );
+      } catch (e) {
+        throw new Error(
+          `Gagal mengambil estimasi biaya. (${e.message})`
+        );
+      }
+
+      const data = await readResponse(response);
+
+      if (!data || data.success !== true) {
+        throw new Error(
+          data?.message ||
+          "Format estimasi biaya dari backend tidak sesuai."
+        );
+      }
+
+      return data;
+    }
+
+
+
     async function fetchServiceRequestPhotos(serviceRequestId) {
       const token = getToken();
 
@@ -427,6 +482,41 @@
 
       return await readResponse(response);
     }
+
+
+    async function predictServiceRequestPhoto(serviceRequestId, photoId) {
+      const token = getToken();
+
+      if (!token) {
+        throw new Error("Sesi login tidak ditemukan. Silakan login kembali.");
+      }
+
+      if (!serviceRequestId || !photoId) {
+        throw new Error("Service Request ID dan Photo ID wajib diisi.");
+      }
+
+      let response;
+
+      try {
+        response = await fetch(
+          apiUrl(
+            `/api/service-requests/${encodeURIComponent(serviceRequestId)}/photos/${encodeURIComponent(photoId)}/predict/`
+          ),
+          {
+            method: "POST",
+            headers: {
+              Accept: "application/json",
+              Authorization: `Token ${token}`,
+            },
+          }
+        );
+      } catch (e) {
+        throw new Error(`Gagal menjalankan prediksi foto. (${e.message})`);
+      }
+
+      return await readResponse(response);
+    }
+
 
     function logout() {
       clearSession();
@@ -881,9 +971,11 @@ async function fetchInventory() {
       fetchServiceRequests,
       fetchRepairCostReferences,
       fetchServiceRequestAIAssessments,
+      fetchServiceRequestCostEstimate,
       fetchServiceRequestPhotos,
       createServiceRequest,
       uploadServiceRequestPhoto,
+      predictServiceRequestPhoto,
       logout,
       getToken,
       getAuthUser,

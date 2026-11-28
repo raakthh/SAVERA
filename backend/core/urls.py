@@ -17,6 +17,7 @@ from .views import (
     RepairQueueStartView,
     RepairQueueCompleteView,
     RepairCostReferenceView,
+    ServiceRequestCostEstimateView,
 )
 urlpatterns = [
     path(
@@ -97,5 +98,10 @@ urlpatterns = [
     "repair-costs/references/",
     RepairCostReferenceView.as_view(),
     name="repair-cost-references",
+    ),
+    path(
+    "service-requests/<str:service_request_id>/cost-estimate/",
+    ServiceRequestCostEstimateView.as_view(),
+    name="service-request-cost-estimate",
     ),
 ]

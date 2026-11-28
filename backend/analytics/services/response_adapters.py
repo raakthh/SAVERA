@@ -9,9 +9,11 @@ Tidak mengubah algoritma model atau melakukan training.
 """
 
 import pandas as pd
+import numpy as np
 import json
 import os
 from pathlib import Path
+from datetime import date, datetime
 
 from analytics.services.data_sources import (
     get_demand_history,
@@ -686,4 +688,174 @@ def adapt_revenue_response(raw_revenue):
             "dataset demo/sintetis, bukan catatan pendapatan aktual "
             "operasional bengkel."
         ),
+    }
+
+
+
+def adapt_segment_response(service_result):
+    """
+    Mengubah hasil Customer Segmentation menjadi kontrak frontend.
+    Tidak mengubah perhitungan RFM.
+    """
+
+    if not service_result or not service_result.get("success"):
+        raise ValueError("Hasil Customer Segmentation tidak valid.")
+
+    raw_customers = (
+        service_result.get("customers", {}).get("items", [])
+    )
+
+    if not raw_customers:
+        raise ValueError("Data pelanggan untuk segmentasi kosong.")
+
+    df = pd.DataFrame(raw_customers)
+
+    required = {
+        "customer_id",
+        "customer_name",
+        "customer_type",
+        "city",
+        "segment",
+        "frequency",
+        "monetary",
+        "recency_days",
+    }
+
+    if not required.issubset(df.columns):
+        raise ValueError(
+            "Kolom hasil RFM tidak lengkap untuk adapter segmentasi."
+        )
+
+    # ID numerik yang konsisten untuk setiap nama segmen.
+    segment_order = [
+        "Champions",
+        "Loyal Customers",
+        "Potential Loyalists",
+        "Recent Customers",
+        "Needs Attention",
+        "At Risk",
+        "Can't Lose Them",
+        "Hibernating",
+        "No Transaction",
+    ]
+
+    existing_segments = set(df["segment"].dropna().astype(str))
+
+    ordered_segments = [
+        name for name in segment_order
+        if name in existing_segments
+    ]
+
+    ordered_segments += sorted(
+        existing_segments - set(ordered_segments)
+    )
+
+    segment_ids = {
+        name: index
+        for index, name in enumerate(ordered_segments, start=1)
+    }
+
+    descriptions = {
+        "Champions": "Pelanggan dengan frekuensi dan nilai transaksi tinggi serta transaksi terbaru.",
+        "Loyal Customers": "Pelanggan dengan frekuensi transaksi tinggi dan hubungan yang konsisten.",
+        "Potential Loyalists": "Pelanggan yang relatif baru dan berpotensi menjadi pelanggan loyal.",
+        "Recent Customers": "Pelanggan yang baru melakukan transaksi.",
+        "Needs Attention": "Pelanggan yang perlu diperhatikan agar tetap aktif.",
+        "At Risk": "Pelanggan yang mulai lama tidak melakukan transaksi.",
+        "Can't Lose Them": "Pelanggan bernilai tinggi yang sudah lama tidak bertransaksi.",
+        "Hibernating": "Pelanggan yang sudah lama tidak aktif dengan frekuensi transaksi rendah.",
+        "No Transaction": "Pelanggan yang belum memiliki transaksi berhasil dibayar.",
+    }
+
+    def optional_number(value, integer=False):
+        if pd.isna(value):
+            return None
+
+        number = float(value)
+        return int(number) if integer else round(number, 2)
+
+    def optional_text(value):
+        if value is None or pd.isna(value):
+            return None
+
+        return str(value)
+
+    # Susun daftar pelanggan sesuai kontrak frontend.
+    customers = []
+
+    for row in df.to_dict(orient="records"):
+        segment_name = str(row["segment"])
+
+        customers.append({
+            "customer_id": str(row["customer_id"]),
+            "name": row.get("customer_name"),
+            "city": row.get("city"),
+            "customer_type": row.get("customer_type"),
+            "segment_id": segment_ids[segment_name],
+            "R": optional_number(row.get("recency_days"), integer=True),
+            "F": optional_number(row.get("frequency"), integer=True),
+            "M": optional_number(row.get("monetary")),
+            "last_transaction": optional_text(row.get("last_transaction")),
+            "rfm_score": optional_text(row.get("rfm_score")),
+            "r_score": optional_number(row.get("r_score"), integer=True),
+            "f_score": optional_number(row.get("f_score"), integer=True),
+            "m_score": optional_number(row.get("m_score"), integer=True),
+            "data_label": row.get("data_label"),
+        })
+
+    # Susun profil dan statistik median RFM.
+    profiles = []
+
+    for segment_name in ordered_segments:
+        group = df[df["segment"].astype(str) == segment_name]
+
+        profiles.append({
+            "segment_id": segment_ids[segment_name],
+            "segment_name": segment_name,
+            "count": int(len(group)),
+            "kind": "rule",
+            "R_median": optional_number(
+                pd.to_numeric(group["recency_days"], errors="coerce").median()
+            ),
+            "F_median": optional_number(
+                pd.to_numeric(group["frequency"], errors="coerce").median()
+            ),
+            "M_median": optional_number(
+                pd.to_numeric(group["monetary"], errors="coerce").median()
+            ),
+            "description": descriptions.get(
+                segment_name,
+                "Segmen pelanggan berdasarkan hasil analisis RFM."
+            ),
+        })
+
+    data_info = service_result.get("data_info", {})
+
+    return {
+        "success": True,
+        "method": service_result.get("method", "RFM"),
+        "reference_date": service_result.get("reference_date"),
+        "data_info": data_info,
+        "meta": data_info,
+        "profiles": profiles,
+        "customers": customers,
+
+        # Mempertahankan ringkasan lama untuk kompatibilitas.
+        "segment_summary": service_result.get("segment_summary", {}),
+        "customer_details": {
+            "items": [
+                {
+                    key: (
+                        _date_string(value)
+                        if isinstance(value, (date, datetime))
+                        else optional_text(value)
+                        if isinstance(value, (float, np.floating))
+                        and not np.isfinite(value)
+                        else value
+                    )
+                    for key, value in row.items()
+                }
+                for row in raw_customers
+            ],
+        },
     }

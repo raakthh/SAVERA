@@ -54,6 +54,8 @@ from rest_framework.permissions import AllowAny
 from rest_framework.permissions import BasePermission
 from rest_framework.views import APIView
 
+from .cost_estimation import calculate_service_request_cost
+
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
 def health_check(request):
@@ -446,7 +448,16 @@ class ServiceRequestPhotosView(APIView):
                     "upsert": "false",
                 },
             )
-        except Exception:
+        except Exception as exc:
+            import traceback
+
+            print(
+                "[SUPABASE STORAGE UPLOAD ERROR]",
+                repr(exc),
+                flush=True,
+            )
+            traceback.print_exc()
+
             return Response(
                 {"detail": "Gagal mengunggah foto ke Storage."},
                 status=status.HTTP_502_BAD_GATEWAY,
@@ -654,7 +665,16 @@ class ServiceRequestPhotoPredictView(ServiceRequestPhotosView):
                 },
             )
 
-        except Exception:
+        except Exception as exc:
+            import traceback
+
+            print(
+                "[AIPhotoAssessment] Gagal menyimpan hasil:",
+                repr(exc),
+                flush=True,
+            )
+            traceback.print_exc()
+
             return Response(
                 {
                     "success": False,
@@ -1487,6 +1507,81 @@ class ServiceRequestAIAssessmentsView(ServiceRequestPhotosView):
                 ),
                 "total": len(data),
                 "assessments": data,
+            },
+            status=status.HTTP_200_OK,
+        )
+
+
+
+class ServiceRequestCostEstimateView(ServiceRequestPhotosView):
+    """
+    API untuk menghitung estimasi biaya kerusakan
+    berdasarkan hasil assessment AI dan referensi RepairCost.
+    """
+
+    http_method_names = ["get", "options"]
+
+
+    def get(self, request, service_request_id):
+        service_request = self.get_service_request(
+            request,
+            service_request_id,
+        )
+
+        severity_override = request.query_params.get("severity")
+
+        if severity_override:
+            # Hanya staf bengkel yang boleh mengubah severity.
+            if not (
+                request.user.is_staff
+                or request.user.is_superuser
+            ):
+                return Response(
+                    {
+                        "success": False,
+                        "message": (
+                            "Hanya staf bengkel yang dapat "
+                            "mengubah severity estimasi."
+                        ),
+                    },
+                    status=status.HTTP_403_FORBIDDEN,
+                )
+
+            allowed_severities = {
+                "minor": "Minor",
+                "moderate": "Moderate",
+                "severe": "Severe",
+            }
+
+            normalized_severity = str(
+                severity_override
+            ).strip().lower()
+
+            if normalized_severity not in allowed_severities:
+                return Response(
+                    {
+                        "success": False,
+                        "message": (
+                            "Severity harus Minor, Moderate, "
+                            "atau Severe."
+                        ),
+                    },
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+
+            severity_override = allowed_severities[
+                normalized_severity
+            ]
+
+        result = calculate_service_request_cost(
+            service_request,
+            severity_override=severity_override,
+        )
+
+        return Response(
+            {
+                "success": True,
+                **result,
             },
             status=status.HTTP_200_OK,
         )
