@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 2
+names: ['dent', 'scratch']
+
+roboflow:
+  workspace: car-damage-ymlgz
+  project: car-damage-segmentation-v07lz
+  version: 2
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/car-damage-ymlgz/car-damage-segmentation-v07lz/dataset/2

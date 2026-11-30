@@ -1,0 +1,1474 @@
+split,kelas,file_baru,file_asal
+train,01-minor,00000.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0068.JPEG
+train,01-minor,00001.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images (52).jpeg
+train,01-minor,00002.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0024.JPEG
+train,01-minor,00003.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0096.JPEG
+train,01-minor,00004.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (11).jpeg
+train,01-minor,00005.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (30).jpeg
+train,01-minor,00006.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0024.JPEG
+train,01-minor,00007.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0256.JPEG
+train,01-minor,00008.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0d8d5b6bf50a4e7f9b63d83f3a254b55_thb.jpg
+train,01-minor,00009.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (5).jpeg
+train,01-minor,00010.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0006.JPEG
+train,01-minor,00011.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0119.JPEG
+train,01-minor,00012.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0047.JPEG
+train,01-minor,00013.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images (3).jpeg
+train,01-minor,00014.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/a888f89ee9f04541a06096e7424f08fb_thb.jpg
+train,01-minor,00015.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0017.JPEG
+train,01-minor,00016.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0047.JPEG
+train,01-minor,00017.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images (80).jpeg
+train,01-minor,00018.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0004.JPEG
+train,01-minor,00019.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0032.JPEG
+train,01-minor,00020.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0043.JPEG
+train,01-minor,00021.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0062.JPEG
+train,01-minor,00022.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0113.JPEG
+train,01-minor,00023.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/ef2b325bcc164d6a8e834a57448b9343_thb.jpg
+train,01-minor,00024.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/24ea719faf0f4117888c83c58fa94762_thb.jpg
+train,01-minor,00025.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0030.JPEG
+train,01-minor,00026.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (36).jpeg
+train,01-minor,00027.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0188.JPEG
+train,01-minor,00028.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0027.JPEG
+train,01-minor,00029.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0008.JPEG
+train,01-minor,00030.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0184.JPEG
+train,01-minor,00031.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0046.JPEG
+train,01-minor,00032.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0111.JPEG
+train,01-minor,00033.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0039.JPEG
+train,01-minor,00034.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0160.JPEG
+train,01-minor,00035.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/download.jpeg
+train,01-minor,00036.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0121.JPEG
+train,01-minor,00037.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0117.JPEG
+train,01-minor,00038.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0278.jpeg
+train,01-minor,00039.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0178.JPEG
+train,01-minor,00040.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0213.jpeg
+train,01-minor,00041.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0207.JPEG
+train,01-minor,00042.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0147.JPEG
+train,01-minor,00043.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0198.JPEG
+train,01-minor,00044.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0014.JPEG
+train,01-minor,00045.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (73).jpeg
+train,01-minor,00046.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images - 2022-12-12T151413.771.jpeg
+train,01-minor,00047.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images (2).jpeg
+train,01-minor,00048.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (15).jpeg
+train,01-minor,00049.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images (95).jpeg
+train,01-minor,00050.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0144.JPEG
+train,01-minor,00051.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (53).jpeg
+train,01-minor,00052.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0069.JPEG
+train,01-minor,00053.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/cf1fd966d69f48b89d424463183e8388_thb.jpg
+train,01-minor,00054.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0171.JPEG
+train,01-minor,00055.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0192.JPEG
+train,01-minor,00056.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images (84).jpeg
+train,01-minor,00057.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (65).jpeg
+train,01-minor,00058.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0244.JPEG
+train,01-minor,00059.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0197.JPEG
+train,01-minor,00060.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0083.JPEG
+train,01-minor,00061.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0112.JPEG
+train,01-minor,00062.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0017.JPEG
+train,01-minor,00063.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0148.JPEG
+train,01-minor,00064.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0094.JPEG
+train,01-minor,00065.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0155.JPEG
+train,01-minor,00066.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0251.JPEG
+train,01-minor,00067.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (91).jpeg
+train,01-minor,00068.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images (6).jpeg
+train,01-minor,00069.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0085.JPEG
+train,01-minor,00070.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0105.JPEG
+train,01-minor,00071.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0168.JPEG
+train,01-minor,00072.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0166.JPEG
+train,01-minor,00073.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0203.JPEG
+train,01-minor,00074.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0262.JPEG
+train,01-minor,00075.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0076.JPEG
+train,01-minor,00076.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (37).jpeg
+train,01-minor,00077.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0245.jpeg
+train,01-minor,00078.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images (100).jpeg
+train,01-minor,00079.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0122.JPEG
+train,01-minor,00080.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images (42).jpeg
+train,01-minor,00081.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (28).jpeg
+train,01-minor,00082.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0273.JPEG
+train,01-minor,00083.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (42).jpeg
+train,01-minor,00084.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images - 2022-12-12T151411.669.jpeg
+train,01-minor,00085.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/download (3).jpeg
+train,01-minor,00086.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (21).jpeg
+train,01-minor,00087.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images - 2022-12-12T151420.569.jpeg
+train,01-minor,00088.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images (60).jpeg
+train,01-minor,00089.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (76).jpeg
+train,01-minor,00090.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/f1db84b589e54f898958c912112934c7_thb.jpg
+train,01-minor,00091.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0025.JPEG
+train,01-minor,00092.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0038.JPEG
+train,01-minor,00093.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0200.JPEG
+train,01-minor,00094.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0142.JPEG
+train,01-minor,00095.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (52).jpeg
+train,01-minor,00096.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0269.JPEG
+train,01-minor,00097.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (14).jpeg
+train,01-minor,00098.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (15).jpeg
+train,01-minor,00099.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0061.jpeg
+train,01-minor,00100.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0114.JPEG
+train,01-minor,00101.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/2fd5a7d45a7d4bce8c15f2f6c89a0494_thb.jpg
+train,01-minor,00102.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0275.JPEG
+train,01-minor,00103.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (49).jpeg
+train,01-minor,00104.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0153.JPEG
+train,01-minor,00105.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (74).jpeg
+train,01-minor,00106.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0040.JPEG
+train,01-minor,00107.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (55).jpeg
+train,01-minor,00108.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0202.JPEG
+train,01-minor,00109.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0009.jpeg
+train,01-minor,00110.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0149.JPEG
+train,01-minor,00111.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (9).jpeg
+train,01-minor,00112.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0150.JPEG
+train,01-minor,00113.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0031.JPEG
+train,01-minor,00114.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (16).jpeg
+train,01-minor,00115.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0126.JPEG
+train,01-minor,00116.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (56).jpeg
+train,01-minor,00117.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0098.JPEG
+train,01-minor,00118.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0146.JPEG
+train,01-minor,00119.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0246.JPEG
+train,01-minor,00120.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/a3c01267e2674f488911328012ccb039_thb.jpg
+train,01-minor,00121.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0099.JPEG
+train,01-minor,00122.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (39).jpeg
+train,01-minor,00123.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0125.JPEG
+train,01-minor,00124.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0186.JPEG
+train,01-minor,00125.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0206.JPEG
+train,01-minor,00126.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0253.jpeg
+train,01-minor,00127.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (34).jpeg
+train,01-minor,00128.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (27).jpeg
+train,01-minor,00129.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (98).jpeg
+train,01-minor,00130.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (29).jpeg
+train,01-minor,00131.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (97).jpeg
+train,01-minor,00132.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images - 2022-12-12T151411.784.jpeg
+train,01-minor,00133.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0128.JPEG
+train,01-minor,00134.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0020.JPEG
+train,01-minor,00135.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0229.JPEG
+train,01-minor,00136.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images - 2022-12-12T151419.050.jpeg
+train,01-minor,00137.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0225.JPEG
+train,01-minor,00138.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0132.JPEG
+train,01-minor,00139.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images - 2022-12-13T213955.259.jpeg
+train,01-minor,00140.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (8).jpeg
+train,01-minor,00141.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (16).jpeg
+train,01-minor,00142.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (70).jpeg
+train,01-minor,00143.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (2).jpeg
+train,01-minor,00144.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (43).jpeg
+train,01-minor,00145.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (30).jpeg
+train,01-minor,00146.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (12).jpeg
+train,01-minor,00147.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (54).jpeg
+train,01-minor,00148.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (28).jpeg
+train,01-minor,00149.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0115.JPEG
+train,01-minor,00150.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0182.JPEG
+train,01-minor,00151.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (36).jpeg
+train,01-minor,00152.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (26).jpeg
+train,01-minor,00153.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (75).jpeg
+train,01-minor,00154.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images (69).jpeg
+train,01-minor,00155.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (48).jpeg
+train,01-minor,00156.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0240.JPEG
+train,01-minor,00157.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0029.JPEG
+train,01-minor,00158.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (5).jpeg
+train,01-minor,00159.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0167.JPEG
+train,01-minor,00160.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0139.JPEG
+train,01-minor,00161.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0201.JPEG
+train,01-minor,00162.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0265.JPEG
+train,01-minor,00163.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0239.JPEG
+train,01-minor,00164.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0118.JPEG
+train,01-minor,00165.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0123.JPEG
+train,01-minor,00166.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0034.JPEG
+train,01-minor,00167.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0230.JPEG
+train,01-minor,00168.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images - 2022-12-12T151413.058.jpeg
+train,01-minor,00169.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images - 2022-12-12T151413.832.jpeg
+train,01-minor,00170.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0130.JPEG
+train,01-minor,00171.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/a5dbc724-654f-4886-a744-2dd91f81b697.jpeg
+train,01-minor,00172.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0007.JPEG
+train,01-minor,00173.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0110.JPEG
+train,01-minor,00174.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (58).jpeg
+train,01-minor,00175.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (13).jpeg
+train,01-minor,00176.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0136.JPEG
+train,01-minor,00177.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (88).jpeg
+train,01-minor,00178.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0046.JPEG
+train,01-minor,00179.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0044.JPEG
+train,01-minor,00180.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0067.JPEG
+train,01-minor,00181.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/9b8bc805f7bf4c7ba7ecd1224a99b0c6_thb.jpg
+train,01-minor,00182.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0087.JPEG
+train,01-minor,00183.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0249.JPEG
+train,01-minor,00184.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0189.JPEG
+train,01-minor,00185.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images - 2022-12-12T151417.660.jpeg
+train,01-minor,00186.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0162.JPEG
+train,01-minor,00187.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0013.JPEG
+train,01-minor,00188.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0037.JPEG
+train,01-minor,00189.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0029.JPEG
+train,01-minor,00190.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0173.JPEG
+train,01-minor,00191.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0145.JPEG
+train,01-minor,00192.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images - 2022-12-12T151411.008.jpeg
+train,01-minor,00193.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (3).jpeg
+train,01-minor,00194.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0227.JPEG
+train,01-minor,00195.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0097.JPEG
+train,01-minor,00196.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0053.JPEG
+train,01-minor,00197.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0247.JPEG
+train,01-minor,00198.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (6).jpeg
+train,01-minor,00199.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (25).jpeg
+train,01-minor,00200.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (72).jpeg
+train,01-minor,00201.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0181.JPEG
+train,01-minor,00202.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0043.JPEG
+train,01-minor,00203.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0016.JPEG
+train,01-minor,00204.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (82).jpeg
+train,01-minor,00205.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0210.JPEG
+train,01-minor,00206.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/9b1b6c577d0947ada4a1b792a583f1aa_thb.jpg
+train,01-minor,00207.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (32).jpeg
+train,01-minor,00208.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0261.JPEG
+train,01-minor,00209.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images - 2022-12-12T151416.652.jpeg
+train,01-minor,00210.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0005.JPEG
+train,01-minor,00211.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0263.JPEG
+train,01-minor,00212.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0030.JPEG
+train,01-minor,00213.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0102.JPEG
+train,01-minor,00214.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0232.JPEG
+train,01-minor,00215.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0006.JPEG
+train,01-minor,00216.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0218.JPEG
+train,01-minor,00217.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images.jpeg
+train,01-minor,00218.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0174.JPEG
+train,01-minor,00219.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0100.JPEG
+train,01-minor,00220.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (10).jpeg
+train,01-minor,00221.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0220.JPEG
+train,01-minor,00222.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0063.JPEG
+train,01-minor,00223.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0049.JPEG
+train,01-minor,00224.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0033.JPEG
+train,01-minor,00225.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0274.JPEG
+train,01-minor,00226.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (8).jpeg
+train,01-minor,00227.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0204.JPEG
+train,01-minor,00228.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0028.JPEG
+train,01-minor,00229.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0028.JPEG
+train,01-minor,00230.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (87).jpeg
+train,01-minor,00231.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0236.JPEG
+train,01-minor,00232.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0267.JPEG
+train,01-minor,00233.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (50).jpeg
+train,01-minor,00234.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/b3a8a0c19cfe4546afef689e11de2116_thb.jpg
+train,01-minor,00235.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0165.JPEG
+train,01-minor,00236.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (63).jpeg
+train,01-minor,00237.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0003.JPEG
+train,01-minor,00238.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0141.JPEG
+train,01-minor,00239.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0064.JPEG
+train,01-minor,00240.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0138.JPEG
+train,01-minor,00241.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0131.jpeg
+train,01-minor,00242.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images (59).jpeg
+train,01-minor,00243.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0009.JPEG
+train,01-minor,00244.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (7).jpeg
+train,01-minor,00245.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0048.JPEG
+train,01-minor,00246.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0066.JPEG
+train,01-minor,00247.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (18).jpeg
+train,01-minor,00248.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0015.JPEG
+train,01-minor,00249.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0159.JPEG
+train,01-minor,00250.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0042.JPEG
+train,01-minor,00251.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (51).jpeg
+train,01-minor,00252.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0042.JPEG
+train,01-minor,00253.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images - 2022-12-12T151413.100.jpeg
+train,01-minor,00254.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0222.JPEG
+train,01-minor,00255.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (89).jpeg
+train,01-minor,00256.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/6f6b78efc99646d4bac55c206c25c62f_thb.jpg
+train,01-minor,00257.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0015.JPEG
+train,01-minor,00258.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0011.jpeg
+train,01-minor,00259.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (12).jpeg
+train,01-minor,00260.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0243.JPEG
+train,01-minor,00261.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0212.JPEG
+train,01-minor,00262.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0217.JPEG
+train,01-minor,00263.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (13).jpeg
+train,01-minor,00264.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0039.JPEG
+train,01-minor,00265.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0258.JPEG
+train,01-minor,00266.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images (90).jpeg
+train,01-minor,00267.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0040.JPEG
+train,01-minor,00268.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (20).jpeg
+train,01-minor,00269.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (24).jpeg
+train,01-minor,00270.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0276.JPEG
+train,01-minor,00271.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0205.JPEG
+train,01-minor,00272.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0164.JPEG
+train,01-minor,00273.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0045.JPEG
+train,01-minor,00274.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0223.JPEG
+train,01-minor,00275.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (77).jpeg
+train,01-minor,00276.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0194.JPEG
+train,01-minor,00277.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (26).jpeg
+train,01-minor,00278.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0266.JPEG
+train,01-minor,00279.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0107.JPEG
+train,01-minor,00280.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0055.JPEG
+train,01-minor,00281.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (61).jpeg
+train,01-minor,00282.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0002.JPEG
+train,01-minor,00283.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0022.JPEG
+train,01-minor,00284.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images (74).jpeg
+train,01-minor,00285.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0051.JPEG
+train,01-minor,00286.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images - 2022-12-12T151411.728.jpeg
+train,01-minor,00287.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0082.JPEG
+train,01-minor,00288.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0209.JPEG
+train,01-minor,00289.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0036.JPEG
+train,01-minor,00290.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images - 2022-12-12T151416.541.jpeg
+train,01-minor,00291.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0270.jpeg
+train,01-minor,00292.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images - 2022-12-12T151414.520.jpeg
+train,01-minor,00293.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images (20).jpeg
+train,01-minor,00294.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (4).jpeg
+train,01-minor,00295.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0093.JPEG
+train,01-minor,00296.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (14).jpeg
+train,01-minor,00297.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images (33).jpeg
+train,01-minor,00298.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0054.jpeg
+train,01-minor,00299.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (2).jpeg
+train,01-minor,00300.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0271.JPEG
+train,01-minor,00301.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0248.JPEG
+train,01-minor,00302.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0014.JPEG
+train,01-minor,00303.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (31).jpeg
+train,01-minor,00304.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0090.JPEG
+train,01-minor,00305.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (59).jpeg
+train,01-minor,00306.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/1b449d39f45b45e5b4250f3c54ff9e95_thb.jpg
+train,01-minor,00307.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0169.JPEG
+train,01-minor,00308.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (9).jpeg
+train,01-minor,00309.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images - 2022-12-12T151419.502.jpeg
+train,01-minor,00310.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0137.JPEG
+train,01-minor,00311.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (23).jpeg
+train,01-minor,00312.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images (68).jpeg
+train,01-minor,00313.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (35).jpeg
+train,01-minor,00314.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0250.JPEG
+train,01-minor,00315.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0056.JPEG
+train,01-minor,00316.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (37).jpeg
+train,01-minor,00317.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0052.JPEG
+train,01-minor,00318.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0038.JPEG
+train,01-minor,00319.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0177.JPEG
+train,01-minor,00320.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0005.JPEG
+train,01-minor,00321.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0193.JPEG
+train,01-minor,00322.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images - 2022-12-13T213955.048.jpeg
+train,01-minor,00323.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0023.JPEG
+train,01-minor,00324.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0191.JPEG
+train,01-minor,00325.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0036.JPEG
+train,01-minor,00326.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0172.JPEG
+train,01-minor,00327.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0060.JPEG
+train,01-minor,00328.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0035.JPEG
+train,01-minor,00329.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0050.JPEG
+train,01-minor,00330.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (19).jpeg
+train,01-minor,00331.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0242.JPEG
+train,01-minor,00332.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0259.JPEG
+train,01-minor,00333.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0022.JPEG
+train,01-minor,00334.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (3).jpeg
+train,01-minor,00335.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0019.JPEG
+train,01-minor,00336.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0163.JPEG
+train,01-minor,00337.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/4875af79812244aca89fcef6e9d0dd9e_thb.jpg
+train,01-minor,00338.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0002.JPEG
+train,01-minor,00339.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0195.JPEG
+train,01-minor,00340.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (57).jpeg
+train,01-minor,00341.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (11).jpeg
+train,01-minor,00342.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (93).jpeg
+train,01-minor,00343.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/e9e9890e7b514e51a49442c72f463430_thb.jpg
+train,01-minor,00344.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (18).jpeg
+train,01-minor,00345.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0264.JPEG
+train,01-minor,00346.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (25).jpeg
+train,01-minor,00347.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0152.JPEG
+train,01-minor,00348.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0133.JPEG
+train,01-minor,00349.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0154.JPEG
+train,01-minor,00350.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (33).jpeg
+train,01-minor,00351.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0101.JPEG
+train,01-minor,00352.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (45).jpeg
+train,01-minor,00353.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0089.JPEG
+train,01-minor,00354.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0018.JPEG
+train,01-minor,00355.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/e6fc41f1d1c84530b623c6cb180b2afb_thb.jpg
+train,01-minor,00356.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0219.JPEG
+train,01-minor,00357.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0026.JPEG
+train,01-minor,00358.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0124.JPEG
+train,01-minor,00359.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0021.JPEG
+train,01-minor,00360.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0073.JPEG
+train,01-minor,00361.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0108.JPEG
+train,01-minor,00362.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0277.JPEG
+train,01-minor,00363.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images - 2022-12-12T151418.172.jpeg
+train,01-minor,00364.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0104.JPEG
+train,02-moderate,00000.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0004.JPEG
+train,02-moderate,00001.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (8).jpeg
+train,02-moderate,00002.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0176.JPEG
+train,02-moderate,00003.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0062.JPEG
+train,02-moderate,00004.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0113.JPEG
+train,02-moderate,00005.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/1b8f18c3429f44d4a712f655443fc5ec_thb.jpg
+train,02-moderate,00006.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0012.jpeg
+train,02-moderate,00007.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0031.JPEG
+train,02-moderate,00008.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images - 2022-12-12T151413.301.jpeg
+train,02-moderate,00009.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0183.JPEG
+train,02-moderate,00010.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0028.JPEG
+train,02-moderate,00011.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0008.JPEG
+train,02-moderate,00012.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0021.JPEG
+train,02-moderate,00013.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0111.JPEG
+train,02-moderate,00014.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0039.JPEG
+train,02-moderate,00015.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0160.JPEG
+train,02-moderate,00016.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0002.JPEG
+train,02-moderate,00017.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0121.JPEG
+train,02-moderate,00018.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0117.JPEG
+train,02-moderate,00019.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0179.JPEG
+train,02-moderate,00020.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (61).jpeg
+train,02-moderate,00021.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0147.JPEG
+train,02-moderate,00022.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (114).jpeg
+train,02-moderate,00023.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (34).jpeg
+train,02-moderate,00024.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0233.JPEG
+train,02-moderate,00025.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0270.JPEG
+train,02-moderate,00026.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0209.JPEG
+train,02-moderate,00027.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0036.JPEG
+train,02-moderate,00028.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0144.JPEG
+train,02-moderate,00029.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (109).jpeg
+train,02-moderate,00030.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0070.JPEG
+train,02-moderate,00031.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/d5b47650-0a70-46b0-95d8-2dd27de62574.jpeg
+train,02-moderate,00032.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0171.JPEG
+train,02-moderate,00033.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (29).jpeg
+train,02-moderate,00034.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (87).jpeg
+train,02-moderate,00035.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (58).jpeg
+train,02-moderate,00036.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0112.JPEG
+train,02-moderate,00037.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images - 2022-12-13T215956.191.jpeg
+train,02-moderate,00038.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0148.JPEG
+train,02-moderate,00039.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (49).jpeg
+train,02-moderate,00040.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0155.JPEG
+train,02-moderate,00041.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/download (25).jpeg
+train,02-moderate,00042.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (64).jpeg
+train,02-moderate,00043.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0086.JPEG
+train,02-moderate,00044.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0243.JPEG
+train,02-moderate,00045.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0168.JPEG
+train,02-moderate,00046.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0252.JPEG
+train,02-moderate,00047.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (106).jpeg
+train,02-moderate,00048.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0077.jpeg
+train,02-moderate,00049.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0308.JPEG
+train,02-moderate,00050.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (69).jpeg
+train,02-moderate,00051.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0242.JPEG
+train,02-moderate,00052.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0122.JPEG
+train,02-moderate,00053.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0005.JPEG
+train,02-moderate,00054.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0009.JPEG
+train,02-moderate,00055.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/598d5b29cf964e9b96e6d6af1e2857db_thb.jpg
+train,02-moderate,00056.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/f80ae199fffc4d21b8d330152795ec8a_thb.jpg
+train,02-moderate,00057.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (57).jpeg
+train,02-moderate,00058.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images - 2022-12-12T151411.576.jpeg
+train,02-moderate,00059.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0280.JPEG
+train,02-moderate,00060.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (38).jpeg
+train,02-moderate,00061.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0273.JPEG
+train,02-moderate,00062.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0038.JPEG
+train,02-moderate,00063.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0200.JPEG
+train,02-moderate,00064.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0142.JPEG
+train,02-moderate,00065.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (108).jpeg
+train,02-moderate,00066.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0236.JPEG
+train,02-moderate,00067.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (50).jpeg
+train,02-moderate,00068.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0285.JPEG
+train,02-moderate,00069.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0061.jpeg
+train,02-moderate,00070.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0114.JPEG
+train,02-moderate,00071.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0250.JPEG
+train,02-moderate,00072.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (41).jpeg
+train,02-moderate,00073.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0007.JPEG
+train,02-moderate,00074.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (104).jpeg
+train,02-moderate,00075.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/download (12).jpeg
+train,02-moderate,00076.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/aa2538583c724e36b724554e9945e9f7_thb.jpg
+train,02-moderate,00077.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0161.JPEG
+train,02-moderate,00078.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0153.JPEG
+train,02-moderate,00079.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0180.JPEG
+train,02-moderate,00080.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (85).jpeg
+train,02-moderate,00081.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0187.JPEG
+train,02-moderate,00082.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0282.JPEG
+train,02-moderate,00083.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0012.JPEG
+train,02-moderate,00084.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0019.JPEG
+train,02-moderate,00085.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0106.JPEG
+train,02-moderate,00086.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0084.jpeg
+train,02-moderate,00087.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0040.JPEG
+train,02-moderate,00088.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0013.JPEG
+train,02-moderate,00089.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0170.JPEG
+train,02-moderate,00090.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0004.JPEG
+train,02-moderate,00091.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0295.JPEG
+train,02-moderate,00092.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0292.JPEG
+train,02-moderate,00093.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0202.JPEG
+train,02-moderate,00094.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0296.JPEG
+train,02-moderate,00095.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0254.JPEG
+train,02-moderate,00096.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0271.JPEG
+train,02-moderate,00097.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0197.JPEG
+train,02-moderate,00098.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0092.JPEG
+train,02-moderate,00099.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0149.JPEG
+train,02-moderate,00100.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0166.JPEG
+train,02-moderate,00101.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0267.jpeg
+train,02-moderate,00102.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0150.JPEG
+train,02-moderate,00103.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0003.JPEG
+train,02-moderate,00104.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0095.jpeg
+train,02-moderate,00105.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (56).jpeg
+train,02-moderate,00106.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0072.jpeg
+train,02-moderate,00107.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0286.JPEG
+train,02-moderate,00108.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0126.JPEG
+train,02-moderate,00109.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (113).jpeg
+train,02-moderate,00110.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0099.JPEG
+train,02-moderate,00111.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0146.JPEG
+train,02-moderate,00112.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0244.JPEG
+train,02-moderate,00113.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0291.JPEG
+train,02-moderate,00114.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0100.JPEG
+train,02-moderate,00115.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/download (9).jpeg
+train,02-moderate,00116.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0125.JPEG
+train,02-moderate,00117.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0186.JPEG
+train,02-moderate,00118.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0207.JPEG
+train,02-moderate,00119.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0251.jpeg
+train,02-moderate,00120.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0305.JPEG
+train,02-moderate,00121.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (105).jpeg
+train,02-moderate,00122.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (37).jpeg
+train,02-moderate,00123.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0300.JPEG
+train,02-moderate,00124.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0010.JPEG
+train,02-moderate,00125.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0283.JPEG
+train,02-moderate,00126.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0128.jpeg
+train,02-moderate,00127.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0302.JPEG
+train,02-moderate,00128.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0228.JPEG
+train,02-moderate,00129.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (73).jpeg
+train,02-moderate,00130.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0224.JPEG
+train,02-moderate,00131.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0132.JPEG
+train,02-moderate,00132.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (75).jpeg
+train,02-moderate,00133.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0003.JPEG
+train,02-moderate,00134.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/5e958bd0-f875-4855-af2c-31c5b0ac2ab5.jpeg
+train,02-moderate,00135.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (3).jpeg
+train,02-moderate,00136.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (70).jpeg
+train,02-moderate,00137.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (1).jpeg
+train,02-moderate,00138.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (53).jpeg
+train,02-moderate,00139.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (110).jpeg
+train,02-moderate,00140.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/c93652b2ded3483ebc823ffd2b3eb402_thb.jpg
+train,02-moderate,00141.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0115.JPEG
+train,02-moderate,00142.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0182.JPEG
+train,02-moderate,00143.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0307.JPEG
+train,02-moderate,00144.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/acbea92ddc494768bd7117cecfe93400_thb.jpg
+train,02-moderate,00145.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/632bbda7c6314b97a49ba3af3712366f_thb.jpg
+train,02-moderate,00146.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0016.JPEG
+train,02-moderate,00147.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (103).jpeg
+train,02-moderate,00148.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0238.JPEG
+train,02-moderate,00149.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0312.JPEG
+train,02-moderate,00150.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0167.JPEG
+train,02-moderate,00151.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0139.JPEG
+train,02-moderate,00152.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0201.JPEG
+train,02-moderate,00153.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0263.JPEG
+train,02-moderate,00154.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0237.JPEG
+train,02-moderate,00155.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0118.JPEG
+train,02-moderate,00156.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0123.JPEG
+train,02-moderate,00157.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/download (3).jpeg
+train,02-moderate,00158.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0229.JPEG
+train,02-moderate,00159.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (59).jpeg
+train,02-moderate,00160.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0022.JPEG
+train,02-moderate,00161.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0130.JPEG
+train,02-moderate,00162.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0290.JPEG
+train,02-moderate,00163.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (67).jpeg
+train,02-moderate,00164.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0110.JPEG
+train,02-moderate,00165.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (2).jpeg
+train,02-moderate,00166.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images - 2022-12-12T151411.371.jpeg
+train,02-moderate,00167.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0136.JPEG
+train,02-moderate,00168.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (107).jpeg
+train,02-moderate,00169.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0046.JPEG
+train,02-moderate,00170.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images - 2022-12-12T151420.224.jpeg
+train,02-moderate,00171.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0068.JPEG
+train,02-moderate,00172.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0288.JPEG
+train,02-moderate,00173.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0088.JPEG
+train,02-moderate,00174.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0247.JPEG
+train,02-moderate,00175.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0189.JPEG
+train,02-moderate,00176.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0162.JPEG
+train,02-moderate,00177.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0014.JPEG
+train,02-moderate,00178.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0037.JPEG
+train,02-moderate,00179.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0030.JPEG
+train,02-moderate,00180.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0173.JPEG
+train,02-moderate,00181.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0145.JPEG
+train,02-moderate,00182.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (55).jpeg
+train,02-moderate,00183.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/dbd9de5e80a340c6a775a647ab32b27f_thb.jpg
+train,02-moderate,00184.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0226.JPEG
+train,02-moderate,00185.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0098.JPEG
+train,02-moderate,00186.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0053.JPEG
+train,02-moderate,00187.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0245.JPEG
+train,02-moderate,00188.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (25).jpeg
+train,02-moderate,00189.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (31).jpeg
+train,02-moderate,00190.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0181.JPEG
+train,02-moderate,00191.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0043.JPEG
+train,02-moderate,00192.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (47).jpeg
+train,02-moderate,00193.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0211.JPEG
+train,02-moderate,00194.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0287.JPEG
+train,02-moderate,00195.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0259.JPEG
+train,02-moderate,00196.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (68).jpeg
+train,02-moderate,00197.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0005.JPEG
+train,02-moderate,00198.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0261.JPEG
+train,02-moderate,00199.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (99).jpeg
+train,02-moderate,00200.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0103.JPEG
+train,02-moderate,00201.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0231.JPEG
+train,02-moderate,00202.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (80).jpeg
+train,02-moderate,00203.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0218.JPEG
+train,02-moderate,00204.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0174.JPEG
+train,02-moderate,00205.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0101.JPEG
+train,02-moderate,00206.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0297.JPEG
+train,02-moderate,00207.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0220.JPEG
+train,02-moderate,00208.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0063.JPEG
+train,02-moderate,00209.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0049.JPEG
+train,02-moderate,00210.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0034.JPEG
+train,02-moderate,00211.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0272.JPEG
+train,02-moderate,00212.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/9b0e806d486540c0ad3d16ab567e044b_thb.jpg
+train,02-moderate,00213.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0205.JPEG
+train,02-moderate,00214.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (97).jpeg
+train,02-moderate,00215.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0029.JPEG
+train,02-moderate,00216.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (46).jpeg
+train,02-moderate,00217.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0235.JPEG
+train,02-moderate,00218.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0265.JPEG
+train,02-moderate,00219.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0293.JPEG
+train,02-moderate,00220.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0165.JPEG
+train,02-moderate,00221.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (79).jpeg
+train,02-moderate,00222.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0141.JPEG
+train,02-moderate,00223.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0064.jpeg
+train,02-moderate,00224.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0138.JPEG
+train,02-moderate,00225.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0131.JPEG
+train,02-moderate,00226.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0011.jpeg
+train,02-moderate,00227.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0010.JPEG
+train,02-moderate,00228.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/8bfbee9445b040468ea596d7ffff7f04_thb.jpg
+train,02-moderate,00229.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images - 2022-12-13T213955.147.jpeg
+train,02-moderate,00230.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0066.JPEG
+train,02-moderate,00231.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0306.JPEG
+train,02-moderate,00232.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0016.JPEG
+train,02-moderate,00233.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0159.JPEG
+train,02-moderate,00234.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0042.JPEG
+train,02-moderate,00235.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (44).jpeg
+train,02-moderate,00236.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images - 2022-12-12T151420.112.jpeg
+train,02-moderate,00237.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (6).jpeg
+train,02-moderate,00238.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0221.JPEG
+train,02-moderate,00239.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0284.JPEG
+train,02-moderate,00240.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (86).jpeg
+train,02-moderate,00241.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (82).jpeg
+train,02-moderate,00242.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/download (11).jpeg
+train,02-moderate,00243.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0241.jpeg
+train,02-moderate,00244.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0212.JPEG
+train,02-moderate,00245.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0217.JPEG
+train,02-moderate,00246.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0301.JPEG
+train,02-moderate,00247.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images - 2022-12-12T151414.228.jpeg
+train,02-moderate,00248.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0256.JPEG
+train,02-moderate,00249.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0023.JPEG
+train,02-moderate,00250.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images - 2022-12-12T151414.507.jpeg
+train,02-moderate,00251.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0309.JPEG
+train,02-moderate,00252.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (102).jpeg
+train,02-moderate,00253.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0274.JPEG
+train,02-moderate,00254.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0206.JPEG
+train,02-moderate,00255.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0164.JPEG
+train,02-moderate,00256.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0045.JPEG
+train,02-moderate,00257.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0222.JPEG
+train,02-moderate,00258.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (65).jpeg
+train,02-moderate,00259.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0193.JPEG
+train,02-moderate,00260.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/038ac5f01d694b8180fc6f0e2cc71976_thb.jpg
+train,02-moderate,00261.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0264.JPEG
+train,02-moderate,00262.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0108.JPEG
+train,02-moderate,00263.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0055.JPEG
+train,02-moderate,00264.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (54).jpeg
+train,02-moderate,00265.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0002.JPEG
+train,02-moderate,00266.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (92).jpeg
+train,02-moderate,00267.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0017.JPEG
+train,02-moderate,00268.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0051.JPEG
+train,02-moderate,00269.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0083.JPEG
+train,02-moderate,00270.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0210.JPEG
+train,02-moderate,00271.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0036.JPEG
+train,02-moderate,00272.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0268.JPEG
+train,02-moderate,00273.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (28).jpeg
+train,02-moderate,00274.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0094.JPEG
+train,02-moderate,00275.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/download (20).jpeg
+train,02-moderate,00276.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0008.JPEG
+train,02-moderate,00277.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0054.JPEG
+train,02-moderate,00278.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/f600a5058cd94fbf8c5a1b2600199022_thb.jpg
+train,02-moderate,00279.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0269.JPEG
+train,02-moderate,00280.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0246.JPEG
+train,02-moderate,00281.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0015.JPEG
+train,02-moderate,00282.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/34b12abd905f4f8cb6385f45551cb994_thb.jpg
+train,02-moderate,00283.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0091.JPEG
+train,02-moderate,00284.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (52).jpeg
+train,02-moderate,00285.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0278.jpeg
+train,02-moderate,00286.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0169.JPEG
+train,02-moderate,00287.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/9da25ae9e03d4726aec50985c77a9730_thb.jpg
+train,02-moderate,00288.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0027.JPEG
+train,02-moderate,00289.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0137.JPEG
+train,02-moderate,00290.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0313.JPEG
+train,02-moderate,00291.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0015.jpeg
+train,02-moderate,00292.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/4ac6b3f4fbb0418cb365fecb849b5ddf_thb.jpg
+train,02-moderate,00293.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0248.JPEG
+train,02-moderate,00294.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0056.JPEG
+train,02-moderate,00295.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (24).jpeg
+train,02-moderate,00296.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0052.JPEG
+train,02-moderate,00297.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0177.JPEG
+train,02-moderate,00298.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0192.JPEG
+train,02-moderate,00299.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0032.JPEG
+train,02-moderate,00300.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0190.JPEG
+train,02-moderate,00301.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0172.JPEG
+train,02-moderate,00302.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0060.JPEG
+train,02-moderate,00303.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0050.JPEG
+train,02-moderate,00304.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/e4ee5ca6a91c45a583aec23c0e7f2b3e_thb.jpg
+train,02-moderate,00305.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0240.JPEG
+train,02-moderate,00306.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0257.JPEG
+train,02-moderate,00307.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0023.JPEG
+train,02-moderate,00308.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/1dbc1bd213e74c8598e6874de9b55c53_thb.jpg
+train,02-moderate,00309.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0163.JPEG
+train,02-moderate,00310.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0281.JPEG
+train,02-moderate,00311.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images - 2022-12-12T151413.195.jpeg
+train,02-moderate,00312.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0194.JPEG
+train,02-moderate,00313.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (5).jpeg
+train,02-moderate,00314.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0298.JPEG
+train,02-moderate,00315.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (76).jpeg
+train,02-moderate,00316.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/download.jpeg
+train,02-moderate,00317.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0262.jpeg
+train,02-moderate,00318.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0315.jpeg
+train,02-moderate,00319.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0152.JPEG
+train,02-moderate,00320.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0133.JPEG
+train,02-moderate,00321.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0154.JPEG
+train,02-moderate,00322.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (111).jpeg
+train,02-moderate,00323.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0102.JPEG
+train,02-moderate,00324.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (36).jpeg
+train,02-moderate,00325.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0090.JPEG
+train,02-moderate,00326.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0006.JPEG
+train,02-moderate,00327.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/a93df47478d8427ebdae3c34fd99faa2_thb.jpg
+train,02-moderate,00328.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0219.JPEG
+train,02-moderate,00329.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0014.JPEG
+train,02-moderate,00330.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0124.JPEG
+train,02-moderate,00331.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0040.JPEG
+train,02-moderate,00332.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0022.JPEG
+train,02-moderate,00333.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0191.JPEG
+train,02-moderate,00334.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0074.JPEG
+train,02-moderate,00335.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0109.JPEG
+train,02-moderate,00336.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0275.JPEG
+train,02-moderate,00337.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (10).jpeg
+train,02-moderate,00338.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (96).jpeg
+train,02-moderate,00339.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0105.JPEG
+train,03-severe,00000.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0008.JPEG
+train,03-severe,00001.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (38).jpeg
+train,03-severe,00002.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0109.JPEG
+train,03-severe,00003.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0241.JPEG
+train,03-severe,00004.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (87).jpeg
+train,03-severe,00005.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0119.JPEG
+train,03-severe,00006.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0115.JPEG
+train,03-severe,00007.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0159.JPEG
+train,03-severe,00008.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/download (15).jpeg
+train,03-severe,00009.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0318.JPEG
+train,03-severe,00010.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0358.JPEG
+train,03-severe,00011.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0356.JPEG
+train,03-severe,00012.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0352.JPEG
+train,03-severe,00013.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0182.JPEG
+train,03-severe,00014.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0246.JPEG
+train,03-severe,00015.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (28).jpeg
+train,03-severe,00016.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0143.JPEG
+train,03-severe,00017.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (14).jpeg
+train,03-severe,00018.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0247.JPEG
+train,03-severe,00019.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (32).jpeg
+train,03-severe,00020.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0227.JPEG
+train,03-severe,00021.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0110.JPEG
+train,03-severe,00022.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0211.JPEG
+train,03-severe,00023.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0147.JPEG
+train,03-severe,00024.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0344.JPEG
+train,03-severe,00025.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0154.JPEG
+train,03-severe,00026.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0205.JPEG
+train,03-severe,00027.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0250.JPEG
+train,03-severe,00028.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0084.JPEG
+train,03-severe,00029.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0324.JPEG
+train,03-severe,00030.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0167.JPEG
+train,03-severe,00031.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0222.JPEG
+train,03-severe,00032.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0194.jpeg
+train,03-severe,00033.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0075.JPEG
+train,03-severe,00034.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0313.jpeg
+train,03-severe,00035.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0272.JPEG
+train,03-severe,00036.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0213.JPEG
+train,03-severe,00037.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0120.JPEG
+train,03-severe,00038.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0287.JPEG
+train,03-severe,00039.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0276.JPEG
+train,03-severe,00040.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0338.JPEG
+train,03-severe,00041.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (27).jpeg
+train,03-severe,00042.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images - 2022-12-13T215957.532.jpeg
+train,03-severe,00043.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0372.JPEG
+train,03-severe,00044.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0278.JPEG
+train,03-severe,00045.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0359.JPEG
+train,03-severe,00046.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0248.jpeg
+train,03-severe,00047.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0037.JPEG
+train,03-severe,00048.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0141.JPEG
+train,03-severe,00049.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0341.JPEG
+train,03-severe,00050.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/download (8).jpeg
+train,03-severe,00051.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0262.JPEG
+train,03-severe,00052.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0263.JPEG
+train,03-severe,00053.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0060.JPEG
+train,03-severe,00054.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0112.JPEG
+train,03-severe,00055.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0220.JPEG
+train,03-severe,00056.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0233.JPEG
+train,03-severe,00057.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0007.JPEG
+train,03-severe,00058.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0336.JPEG
+train,03-severe,00059.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0322.JPEG
+train,03-severe,00060.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0160.JPEG
+train,03-severe,00061.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0152.JPEG
+train,03-severe,00062.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0179.jpeg
+train,03-severe,00063.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0186.jpeg
+train,03-severe,00064.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0011.JPEG
+train,03-severe,00065.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0256.JPEG
+train,03-severe,00066.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0104.JPEG
+train,03-severe,00067.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0082.JPEG
+train,03-severe,00068.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0039.JPEG
+train,03-severe,00069.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0291.JPEG
+train,03-severe,00070.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0169.JPEG
+train,03-severe,00071.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (89).jpeg
+train,03-severe,00072.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0384.JPEG
+train,03-severe,00073.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0200.jpeg
+train,03-severe,00074.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (24).jpeg
+train,03-severe,00075.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0224.JPEG
+train,03-severe,00076.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/7ab26f4613e644e2a19884774ea42ab4_thb.jpg
+train,03-severe,00077.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0196.JPEG
+train,03-severe,00078.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0090.JPEG
+train,03-severe,00079.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0326.JPEG
+train,03-severe,00080.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0165.JPEG
+train,03-severe,00081.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0229.JPEG
+train,03-severe,00082.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0149.jpeg
+train,03-severe,00083.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0003.JPEG
+train,03-severe,00084.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0093.JPEG
+train,03-severe,00085.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images - 2022-12-13T215956.652.jpeg
+train,03-severe,00086.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0070.JPEG
+train,03-severe,00087.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/f805107b874f40d3a3da7d25cfa524de_thb.jpg
+train,03-severe,00088.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0124.JPEG
+train,03-severe,00089.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0345.JPEG
+train,03-severe,00090.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0097.JPEG
+train,03-severe,00091.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0145.JPEG
+train,03-severe,00092.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0354.JPEG
+train,03-severe,00093.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0334.JPEG
+train,03-severe,00094.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0249.JPEG
+train,03-severe,00095.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0098.JPEG
+train,03-severe,00096.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0285.JPEG
+train,03-severe,00097.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0069.JPEG
+train,03-severe,00098.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0024.JPEG
+train,03-severe,00099.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0038.JPEG
+train,03-severe,00100.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0146.JPEG
+train,03-severe,00101.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0123.JPEG
+train,03-severe,00102.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0185.JPEG
+train,03-severe,00103.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0204.JPEG
+train,03-severe,00104.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0184.JPEG
+train,03-severe,00105.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0068.JPEG
+train,03-severe,00106.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/024909e6f1af4f00be4ef420354291a3_thb.jpg
+train,03-severe,00107.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0282.JPEG
+train,03-severe,00108.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0275.JPEG
+train,03-severe,00109.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0327.JPEG
+train,03-severe,00110.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (90).jpeg
+train,03-severe,00111.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0371.JPEG
+train,03-severe,00112.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0350.JPEG
+train,03-severe,00113.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0126.JPEG
+train,03-severe,00114.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0148.JPEG
+train,03-severe,00115.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0357.JPEG
+train,03-severe,00116.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0279.JPEG
+train,03-severe,00117.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0225.JPEG
+train,03-severe,00118.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/cb08b40c4556456482bef99093fa7e29_thb.jpg
+train,03-severe,00119.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0221.JPEG
+train,03-severe,00120.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0130.JPEG
+train,03-severe,00121.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/download (14).jpeg
+train,03-severe,00122.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0266.JPEG
+train,03-severe,00123.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0306.JPEG
+train,03-severe,00124.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0383.JPEG
+train,03-severe,00125.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0269.JPEG
+train,03-severe,00126.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0331.JPEG
+train,03-severe,00127.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0381.JPEG
+train,03-severe,00128.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0343.JPEG
+train,03-severe,00129.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (21).jpeg
+train,03-severe,00130.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0113.JPEG
+train,03-severe,00131.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0181.JPEG
+train,03-severe,00132.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0377.JPEG
+train,03-severe,00133.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0316.JPEG
+train,03-severe,00134.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0307.JPEG
+train,03-severe,00135.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images - 2022-12-13T215956.441.jpeg
+train,03-severe,00136.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0335.JPEG
+train,03-severe,00137.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0235.JPEG
+train,03-severe,00138.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0288.JPEG
+train,03-severe,00139.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0166.JPEG
+train,03-severe,00140.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0138.JPEG
+train,03-severe,00141.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0199.JPEG
+train,03-severe,00142.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0259.JPEG
+train,03-severe,00143.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0234.JPEG
+train,03-severe,00144.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0116.JPEG
+train,03-severe,00145.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0121.JPEG
+train,03-severe,00146.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0325.JPEG
+train,03-severe,00147.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0226.JPEG
+train,03-severe,00148.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0378.JPEG
+train,03-severe,00149.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0314.JPEG
+train,03-severe,00150.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0128.JPEG
+train,03-severe,00151.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0286.JPEG
+train,03-severe,00152.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/1383ec11b2a14fae9f3f37e7684b9f65_thb.jpg
+train,03-severe,00153.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0108.jpeg
+train,03-severe,00154.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0361.JPEG
+train,03-severe,00155.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0303.JPEG
+train,03-severe,00156.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0135.JPEG
+train,03-severe,00157.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0373.JPEG
+train,03-severe,00158.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0045.JPEG
+train,03-severe,00159.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (51).jpeg
+train,03-severe,00160.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0066.JPEG
+train,03-severe,00161.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0284.JPEG
+train,03-severe,00162.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0086.JPEG
+train,03-severe,00163.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0244.JPEG
+train,03-severe,00164.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0188.JPEG
+train,03-severe,00165.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0161.JPEG
+train,03-severe,00166.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0013.JPEG
+train,03-severe,00167.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0036.JPEG
+train,03-severe,00168.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0029.JPEG
+train,03-severe,00169.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0172.JPEG
+train,03-severe,00170.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0144.JPEG
+train,03-severe,00171.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0374.JPEG
+train,03-severe,00172.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0319.JPEG
+train,03-severe,00173.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0223.JPEG
+train,03-severe,00174.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0096.JPEG
+train,03-severe,00175.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0052.JPEG
+train,03-severe,00176.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0242.JPEG
+train,03-severe,00177.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0349.JPEG
+train,03-severe,00178.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0355.JPEG
+train,03-severe,00179.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0180.JPEG
+train,03-severe,00180.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0042.JPEG
+train,03-severe,00181.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0364.JPEG
+train,03-severe,00182.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0208.JPEG
+train,03-severe,00183.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0283.JPEG
+train,03-severe,00184.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0255.JPEG
+train,03-severe,00185.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (15).jpeg
+train,03-severe,00186.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0005.JPEG
+train,03-severe,00187.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0257.JPEG
+train,03-severe,00188.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (31).jpeg
+train,03-severe,00189.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0101.JPEG
+train,03-severe,00190.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0228.JPEG
+train,03-severe,00191.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/f5cd0b1161fd43a6bef6f80971e6689c_thb.jpg
+train,03-severe,00192.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0215.JPEG
+train,03-severe,00193.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0173.JPEG
+train,03-severe,00194.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0099.JPEG
+train,03-severe,00195.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0293.JPEG
+train,03-severe,00196.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0217.jpeg
+train,03-severe,00197.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0062.JPEG
+train,03-severe,00198.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0048.JPEG
+train,03-severe,00199.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0033.jpeg
+train,03-severe,00200.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0268.JPEG
+train,03-severe,00201.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0329.JPEG
+train,03-severe,00202.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0202.JPEG
+train,03-severe,00203.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (29).jpeg
+train,03-severe,00204.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0028.JPEG
+train,03-severe,00205.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (36).jpeg
+train,03-severe,00206.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0232.JPEG
+train,03-severe,00207.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0261.JPEG
+train,03-severe,00208.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0289.JPEG
+train,03-severe,00209.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0164.JPEG
+train,03-severe,00210.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/download (7).jpeg
+train,03-severe,00211.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0140.JPEG
+train,03-severe,00212.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0063.JPEG
+train,03-severe,00213.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0137.JPEG
+train,03-severe,00214.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0129.JPEG
+train,03-severe,00215.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (95).jpeg
+train,03-severe,00216.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0009.JPEG
+train,03-severe,00217.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0328.JPEG
+train,03-severe,00218.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (58).jpeg
+train,03-severe,00219.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0065.JPEG
+train,03-severe,00220.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0302.JPEG
+train,03-severe,00221.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0015.JPEG
+train,03-severe,00222.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0158.JPEG
+train,03-severe,00223.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0041.JPEG
+train,03-severe,00224.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (50).jpeg
+train,03-severe,00225.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0379.JPEG
+train,03-severe,00226.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0218.JPEG
+train,03-severe,00227.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0280.JPEG
+train,03-severe,00228.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (16).jpeg
+train,03-severe,00229.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/f81d1d37a9e44bc88828f8a6f323b6a8_thb.jpg
+train,03-severe,00230.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0340.JPEG
+train,03-severe,00231.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0238.JPEG
+train,03-severe,00232.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0209.JPEG
+train,03-severe,00233.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0214.JPEG
+train,03-severe,00234.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0296.JPEG
+train,03-severe,00235.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (42).jpeg
+train,03-severe,00236.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0252.JPEG
+train,03-severe,00237.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images - 2022-12-13T215956.943.jpeg
+train,03-severe,00238.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (43).jpeg
+train,03-severe,00239.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0305.JPEG
+train,03-severe,00240.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0353.JPEG
+train,03-severe,00241.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0270.JPEG
+train,03-severe,00242.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0203.JPEG
+train,03-severe,00243.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0163.JPEG
+train,03-severe,00244.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0044.JPEG
+train,03-severe,00245.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0219.JPEG
+train,03-severe,00246.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0192.jpeg
+train,03-severe,00247.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0311.JPEG
+train,03-severe,00248.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0260.JPEG
+train,03-severe,00249.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0106.JPEG
+train,03-severe,00250.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0054.jpeg
+train,03-severe,00251.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/b20c00472d7d4254bd9ed326eec94587_thb.jpg
+train,03-severe,00252.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0002.JPEG
+train,03-severe,00253.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (23).jpeg
+train,03-severe,00254.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images - 2022-12-13T215956.524.jpeg
+train,03-severe,00255.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0050.JPEG
+train,03-severe,00256.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0081.JPEG
+train,03-severe,00257.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0207.JPEG
+train,03-severe,00258.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0035.JPEG
+train,03-severe,00259.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0264.jpeg
+train,03-severe,00260.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0369.JPEG
+train,03-severe,00261.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0092.JPEG
+train,03-severe,00262.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0342.JPEG
+train,03-severe,00263.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (92).jpeg
+train,03-severe,00264.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0053.JPEG
+train,03-severe,00265.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0348.JPEG
+train,03-severe,00266.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0265.JPEG
+train,03-severe,00267.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0243.JPEG
+train,03-severe,00268.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0014.JPEG
+train,03-severe,00269.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0317.JPEG
+train,03-severe,00270.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0089.JPEG
+train,03-severe,00271.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/616576435732408489aa3b5c24e17de6_thb.jpg
+train,03-severe,00272.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0274.JPEG
+train,03-severe,00273.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0168.JPEG
+train,03-severe,00274.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0330.JPEG
+train,03-severe,00275.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images - 2022-12-13T215957.222.jpeg
+train,03-severe,00276.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0136.JPEG
+train,03-severe,00277.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0308.jpeg
+train,03-severe,00278.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images - 2022-12-13T215956.300.jpeg
+train,03-severe,00279.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0321.JPEG
+train,03-severe,00280.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0245.JPEG
+train,03-severe,00281.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0055.JPEG
+train,03-severe,00282.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0366.JPEG
+train,03-severe,00283.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0051.JPEG
+train,03-severe,00284.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0176.JPEG
+train,03-severe,00285.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0191.JPEG
+train,03-severe,00286.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images - 2022-12-13T215957.493.jpeg
+train,03-severe,00287.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0189.JPEG
+train,03-severe,00288.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0171.jpeg
+train,03-severe,00289.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0059.JPEG
+train,03-severe,00290.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0049.jpeg
+train,03-severe,00291.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0347.JPEG
+train,03-severe,00292.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0237.JPEG
+train,03-severe,00293.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0253.JPEG
+train,03-severe,00294.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0022.JPEG
+train,03-severe,00295.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0315.JPEG
+train,03-severe,00296.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0162.JPEG
+train,03-severe,00297.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0277.JPEG
+train,03-severe,00298.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0193.JPEG
+train,03-severe,00299.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/26618925bc5941c2bfd60423d024777a_thb.jpg
+train,03-severe,00300.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0294.JPEG
+train,03-severe,00301.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (25).jpeg
+train,03-severe,00302.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0346.JPEG
+train,03-severe,00303.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0258.JPEG
+train,03-severe,00304.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0310.JPEG
+train,03-severe,00305.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0151.JPEG
+train,03-severe,00306.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0132.JPEG
+train,03-severe,00307.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0153.JPEG
+train,03-severe,00308.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0362.JPEG
+train,03-severe,00309.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0100.JPEG
+train,03-severe,00310.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0375.JPEG
+train,03-severe,00311.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0088.JPEG
+train,03-severe,00312.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0332.JPEG
+train,03-severe,00313.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0216.JPEG
+train,03-severe,00314.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0122.JPEG
+train,03-severe,00315.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images - 2022-12-13T215957.811.jpeg
+train,03-severe,00316.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0021.JPEG
+train,03-severe,00317.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0190.JPEG
+train,03-severe,00318.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0072.JPEG
+train,03-severe,00319.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0107.JPEG
+train,03-severe,00320.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0271.JPEG
+train,03-severe,00321.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0351.JPEG
+train,03-severe,00322.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (88).jpeg
+train,03-severe,00323.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0103.JPEG
+val,01-minor,00000.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images - 2022-12-12T151413.666.jpeg
+val,01-minor,00001.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (99).jpeg
+val,01-minor,00002.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0059.JPEG
+val,01-minor,00003.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0020.JPEG
+val,01-minor,00004.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0234.JPEG
+val,01-minor,00005.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0196.JPEG
+val,01-minor,00006.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0241.JPEG
+val,01-minor,00007.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0034.JPEG
+val,01-minor,00008.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (10).jpeg
+val,01-minor,00009.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0156.JPEG
+val,01-minor,00010.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0157.JPEG
+val,01-minor,00011.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (32).jpeg
+val,01-minor,00012.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0048.JPEG
+val,01-minor,00013.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0214.JPEG
+val,01-minor,00014.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images (81).jpeg
+val,01-minor,00015.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (17).jpeg
+val,01-minor,00016.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0176.JPEG
+val,01-minor,00017.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0013.JPEG
+val,01-minor,00018.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0079.JPEG
+val,01-minor,00019.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0075.JPEG
+val,01-minor,00020.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0260.JPEG
+val,01-minor,00021.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0012.JPEG
+val,01-minor,00022.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0031.JPEG
+val,01-minor,00023.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0074.JPEG
+val,01-minor,00024.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0045.JPEG
+val,01-minor,00025.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0135.JPEG
+val,01-minor,00026.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0091.JPEG
+val,01-minor,00027.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (1).jpeg
+val,01-minor,00028.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0041.JPEG
+val,01-minor,00029.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images - 2022-12-12T151412.407.jpeg
+val,01-minor,00030.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (33).jpeg
+val,01-minor,00031.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0268.JPEG
+val,01-minor,00032.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0016.JPEG
+val,01-minor,00033.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0120.JPEG
+val,01-minor,00034.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images - 2022-12-12T151418.705.jpeg
+val,01-minor,00035.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (20).jpeg
+val,01-minor,00036.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (41).jpeg
+val,01-minor,00037.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0187.JPEG
+val,01-minor,00038.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0158.JPEG
+val,01-minor,00039.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0010.JPEG
+val,01-minor,00040.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0180.JPEG
+val,01-minor,00041.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0255.JPEG
+val,01-minor,00042.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images.jpeg
+val,01-minor,00043.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0175.JPEG
+val,01-minor,00044.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (17).jpeg
+val,01-minor,00045.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0007.JPEG
+val,01-minor,00046.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (31).jpeg
+val,01-minor,00047.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (1).jpeg
+val,01-minor,00048.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (38).jpeg
+val,01-minor,00049.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0224.JPEG
+val,01-minor,00050.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (47).jpeg
+val,01-minor,00051.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images - 2022-12-13T213954.983.jpeg
+val,01-minor,00052.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0025.JPEG
+val,01-minor,00053.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images (1).jpeg
+val,01-minor,00054.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (29).jpeg
+val,01-minor,00055.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (4).jpeg
+val,01-minor,00056.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images (43).jpeg
+val,01-minor,00057.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0183.JPEG
+val,01-minor,00058.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (21).jpeg
+val,01-minor,00059.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0199.JPEG
+val,01-minor,00060.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0070.JPEG
+val,01-minor,00061.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0032.JPEG
+val,01-minor,00062.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images - 2022-12-13T213955.297.jpeg
+val,01-minor,00063.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images - 2022-12-12T151416.035.jpeg
+val,01-minor,00064.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (79).jpeg
+val,01-minor,00065.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images - 2022-12-12T151415.502.jpeg
+val,01-minor,00066.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (7).jpeg
+val,01-minor,00067.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0228.JPEG
+val,01-minor,00068.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0185.JPEG
+val,01-minor,00069.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0078.JPEG
+val,01-minor,00070.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (83).jpeg
+val,01-minor,00071.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0272.JPEG
+val,01-minor,00072.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (24).jpeg
+val,01-minor,00073.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0252.JPEG
+val,01-minor,00074.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0071.JPEG
+val,01-minor,00075.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0037.JPEG
+val,01-minor,00076.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0033.JPEG
+val,01-minor,00077.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (19).jpeg
+val,02-moderate,00000.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0266.JPEG
+val,02-moderate,00001.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0157.JPEG
+val,02-moderate,00002.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0026.JPEG
+val,02-moderate,00003.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0140.JPEG
+val,02-moderate,00004.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (63).jpeg
+val,02-moderate,00005.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0089.jpeg
+val,02-moderate,00006.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0001.JPEG
+val,02-moderate,00007.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/download (10).jpeg
+val,02-moderate,00008.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0127.JPEG
+val,02-moderate,00009.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (83).jpeg
+val,02-moderate,00010.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (60).jpeg
+val,02-moderate,00011.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0065.JPEG
+val,02-moderate,00012.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0025.JPEG
+val,02-moderate,00013.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (71).jpeg
+val,02-moderate,00014.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/722fc0bf-7493-4e6e-b101-67a0047b9b26.jpeg
+val,02-moderate,00015.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (84).jpeg
+val,02-moderate,00016.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0069.JPEG
+val,02-moderate,00017.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0215.JPEG
+val,02-moderate,00018.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0021.JPEG
+val,02-moderate,00019.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0087.jpeg
+val,02-moderate,00020.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (39).jpeg
+val,02-moderate,00021.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0253.jpeg
+val,02-moderate,00022.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0007.JPEG
+val,02-moderate,00023.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0082.JPEG
+val,02-moderate,00024.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0032.JPEG
+val,02-moderate,00025.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0135.JPEG
+val,02-moderate,00026.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0076.JPEG
+val,02-moderate,00027.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0026.JPEG
+val,02-moderate,00028.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0203.JPEG
+val,02-moderate,00029.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0294.JPEG
+val,02-moderate,00030.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0027.JPEG
+val,02-moderate,00031.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (98).jpeg
+val,02-moderate,00032.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0216.JPEG
+val,02-moderate,00033.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0073.JPEG
+val,02-moderate,00034.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0134.JPEG
+val,02-moderate,00035.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0041.JPEG
+val,02-moderate,00036.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0208.JPEG
+val,02-moderate,00037.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0035.JPEG
+val,02-moderate,00038.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (45).jpeg
+val,02-moderate,00039.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0079.JPEG
+val,02-moderate,00040.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0018.JPEG
+val,02-moderate,00041.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0213.JPEG
+val,02-moderate,00042.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (74).jpeg
+val,02-moderate,00043.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/7a566f2a54cd4f228ec73698d19b6d42_thb.jpg
+val,02-moderate,00044.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0289.JPEG
+val,02-moderate,00045.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0175.JPEG
+val,02-moderate,00046.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/467fbd6dd7b148c1950833b4a472eef6_thb.jpg
+val,02-moderate,00047.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (89).jpeg
+val,02-moderate,00048.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (40).jpeg
+val,02-moderate,00049.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (94).jpeg
+val,02-moderate,00050.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0230.JPEG
+val,02-moderate,00051.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0178.JPEG
+val,02-moderate,00052.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (90).jpeg
+val,02-moderate,00053.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0057.JPEG
+val,02-moderate,00054.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0006.JPEG
+val,02-moderate,00055.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0030.JPEG
+val,02-moderate,00056.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0025.JPEG
+val,02-moderate,00057.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0249.jpeg
+val,02-moderate,00058.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0120.JPEG
+val,02-moderate,00059.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/a38b006aacb1497e8df20e103e3028d3_thb.jpg
+val,02-moderate,00060.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0239.JPEG
+val,02-moderate,00061.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/2497b894c0514209a2310265d5946c9f_thb.jpg
+val,02-moderate,00062.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/563c8da63e1b4b4dbcc0fe6581b224a1_thb.jpg
+val,02-moderate,00063.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0279.JPEG
+val,02-moderate,00064.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0196.JPEG
+val,02-moderate,00065.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (77).jpeg
+val,02-moderate,00066.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (100).jpeg
+val,02-moderate,00067.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0255.JPEG
+val,02-moderate,00068.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0188.JPEG
+val,02-moderate,00069.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0001.JPEG
+val,02-moderate,00070.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0277.JPEG
+val,02-moderate,00071.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0058.JPEG
+val,02-moderate,00072.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0304.JPEG
+val,03-severe,00000.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0210.JPEG
+val,03-severe,00001.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0127.JPEG
+val,03-severe,00002.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/316a46d0d3c346acbeae81ff604abe86_thb.jpg
+val,03-severe,00003.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (86).jpeg
+val,03-severe,00004.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (22).jpeg
+val,03-severe,00005.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images - 2022-12-13T215957.643.jpeg
+val,03-severe,00006.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0254.JPEG
+val,03-severe,00007.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/download (13).jpeg
+val,03-severe,00008.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0309.JPEG
+val,03-severe,00009.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images - 2022-12-13T215957.142.jpeg
+val,03-severe,00010.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0105.JPEG
+val,03-severe,00011.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0281.JPEG
+val,03-severe,00012.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0073.JPEG
+val,03-severe,00013.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (17).jpeg
+val,03-severe,00014.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0111.JPEG
+val,03-severe,00015.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (96).jpeg
+val,03-severe,00016.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0125.JPEG
+val,03-severe,00017.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0178.JPEG
+val,03-severe,00018.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0236.jpeg
+val,03-severe,00019.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (19).jpeg
+val,03-severe,00020.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (52).jpeg
+val,03-severe,00021.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0102.JPEG
+val,03-severe,00022.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0337.JPEG
+val,03-severe,00023.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0333.JPEG
+val,03-severe,00024.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images - 2022-12-12T151411.618.jpeg
+val,03-severe,00025.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0376.JPEG
+val,03-severe,00026.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0297.JPEG
+val,03-severe,00027.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0134.JPEG
+val,03-severe,00028.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (53).jpeg
+val,03-severe,00029.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0197.jpeg
+val,03-severe,00030.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0157.JPEG
+val,03-severe,00031.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0201.JPEG
+val,03-severe,00032.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0240.JPEG
+val,03-severe,00033.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0047.JPEG
+val,03-severe,00034.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0360.JPEG
+val,03-severe,00035.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0034.JPEG
+val,03-severe,00036.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0304.JPEG
+val,03-severe,00037.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0080.JPEG
+val,03-severe,00038.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0363.JPEG
+val,03-severe,00039.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0117.JPEG
+val,03-severe,00040.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (11).jpeg
+val,03-severe,00041.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0301.JPEG
+val,03-severe,00042.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0094.JPEG
+val,03-severe,00043.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images - 2022-12-13T215956.873.jpeg
+val,03-severe,00044.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0295.JPEG
+val,03-severe,00045.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0385.JPEG
+val,03-severe,00046.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0012.JPEG
+val,03-severe,00047.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0370.JPEG
+val,03-severe,00048.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images - 2022-12-13T215957.376.jpeg
+val,03-severe,00049.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0076.JPEG
+val,03-severe,00050.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0177.JPEG
+val,03-severe,00051.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0004.JPEG
+val,03-severe,00052.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0031.JPEG
+val,03-severe,00053.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0077.JPEG
+val,03-severe,00054.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0170.JPEG
+val,03-severe,00055.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0040.JPEG
+val,03-severe,00056.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0139.JPEG
+val,03-severe,00057.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0087.JPEG
+val,03-severe,00058.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0025.JPEG
+val,03-severe,00059.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0367.JPEG
+val,03-severe,00060.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0273.JPEG
+val,03-severe,00061.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (3).jpeg
+val,03-severe,00062.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0046.JPEG
+val,03-severe,00063.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0027.JPEG
+val,03-severe,00064.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0064.JPEG
+val,03-severe,00065.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0057.JPEG
+val,03-severe,00066.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0320.JPEG
+val,03-severe,00067.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0231.JPEG
+val,03-severe,00068.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0118.JPEG
+val,03-severe,00069.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0155.JPEG
+test,01-minor,00000.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (35).jpeg
+test,01-minor,00001.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/980e7f8c0c61405ca31db96964a1f273_thb.jpg
+test,01-minor,00002.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0058.JPEG
+test,01-minor,00003.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0026.JPEG
+test,01-minor,00004.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0238.JPEG
+test,01-minor,00005.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images (65).jpeg
+test,01-minor,00006.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0170.JPEG
+test,01-minor,00007.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (40).jpeg
+test,01-minor,00008.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0095.JPEG
+test,01-minor,00009.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0008.jpeg
+test,01-minor,00010.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0134.jpeg
+test,01-minor,00011.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0127.JPEG
+test,01-minor,00012.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0143.JPEG
+test,01-minor,00013.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (38).jpeg
+test,01-minor,00014.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images (89).jpeg
+test,01-minor,00015.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images - 2022-12-13T213954.926.jpeg
+test,01-minor,00016.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0012.JPEG
+test,01-minor,00017.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (22).jpeg
+test,01-minor,00018.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0018.JPEG
+test,01-minor,00019.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (71).jpeg
+test,01-minor,00020.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0179.JPEG
+test,01-minor,00021.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (46).jpeg
+test,01-minor,00022.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0077.JPEG
+test,01-minor,00023.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0140.JPEG
+test,01-minor,00024.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0057.JPEG
+test,01-minor,00025.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images - 2022-12-12T151413.251.jpeg
+test,01-minor,00026.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0092.JPEG
+test,01-minor,00027.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0041.JPEG
+test,01-minor,00028.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0129.JPEG
+test,01-minor,00029.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (22).jpeg
+test,01-minor,00030.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0233.JPEG
+test,01-minor,00031.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0084.JPEG
+test,01-minor,00032.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0001.JPEG
+test,01-minor,00033.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0215.jpeg
+test,01-minor,00034.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/53d79ee77e3e4a1ba50a0a5bcd06e2ae_thb.jpg
+test,01-minor,00035.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0161.JPEG
+test,01-minor,00036.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0226.JPEG
+test,01-minor,00037.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/528a4004455e447c9014fddc82cf6a9c_thb.jpg
+test,01-minor,00038.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0086.JPEG
+test,01-minor,00039.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0088.JPEG
+test,01-minor,00040.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0257.JPEG
+test,01-minor,00041.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (78).jpeg
+test,01-minor,00042.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0254.JPEG
+test,01-minor,00043.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0116.JPEG
+test,01-minor,00044.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download.jpeg
+test,01-minor,00045.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0001.JPEG
+test,01-minor,00046.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/d7b5bbc55c644166809a7230b098c301_thb.jpg
+test,01-minor,00047.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (34).jpeg
+test,01-minor,00048.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0044.JPEG
+test,01-minor,00049.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images (75).jpeg
+test,01-minor,00050.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0023.JPEG
+test,01-minor,00051.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0065.JPEG
+test,01-minor,00052.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0235.JPEG
+test,01-minor,00053.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0021.JPEG
+test,01-minor,00054.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0019.JPEG
+test,01-minor,00055.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/0010.JPEG
+test,01-minor,00056.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0106.JPEG
+test,01-minor,00057.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0080.JPEG
+test,01-minor,00058.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (44).jpeg
+test,01-minor,00059.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/fcce1fb1731b4c2e9db32075d48a4200_thb.jpg
+test,01-minor,00060.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (92).jpeg
+test,01-minor,00061.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0151.JPEG
+test,01-minor,00062.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0003.JPEG
+test,01-minor,00063.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0208.JPEG
+test,01-minor,00064.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0011.JPEG
+test,01-minor,00065.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/download (6).jpeg
+test,01-minor,00066.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/d3ab4d0329d34c95bf09369aac45b599_thb.jpg
+test,01-minor,00067.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images - 2022-12-12T151418.125.jpeg
+test,01-minor,00068.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0216.JPEG
+test,01-minor,00069.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0072.JPEG
+test,01-minor,00070.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/01-minor/images - 2022-12-13T213955.333.jpeg
+test,01-minor,00071.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0231.JPEG
+test,01-minor,00072.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images - 2022-12-12T151418.111.jpeg
+test,01-minor,00073.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0103.JPEG
+test,01-minor,00074.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (62).jpeg
+test,01-minor,00075.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/a64194eb0f4042698385780d79172bb2_thb.jpg
+test,01-minor,00076.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/93a450440c804961b2d6960af17bf605_thb.jpg
+test,01-minor,00077.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/images (23).jpeg
+test,01-minor,00078.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/01-minor/0081.JPEG
+test,02-moderate,00000.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0184.JPEG
+test,02-moderate,00001.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0151.JPEG
+test,02-moderate,00002.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0214.JPEG
+test,02-moderate,00003.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images - 2022-12-12T151412.931.jpeg
+test,02-moderate,00004.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0024.jpeg
+test,02-moderate,00005.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images - 2022-12-12T151420.761.jpeg
+test,02-moderate,00006.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0311.jpeg
+test,02-moderate,00007.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (91).jpeg
+test,02-moderate,00008.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0303.JPEG
+test,02-moderate,00009.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0314.JPEG
+test,02-moderate,00010.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0029.JPEG
+test,02-moderate,00011.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (62).jpeg
+test,02-moderate,00012.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0047.JPEG
+test,02-moderate,00013.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (93).jpeg
+test,02-moderate,00014.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0097.JPEG
+test,02-moderate,00015.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0129.JPEG
+test,02-moderate,00016.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0156.JPEG
+test,02-moderate,00017.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0104.JPEG
+test,02-moderate,00018.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0059.JPEG
+test,02-moderate,00019.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0199.JPEG
+test,02-moderate,00020.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0018.JPEG
+test,02-moderate,00021.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0044.JPEG
+test,02-moderate,00022.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0013.JPEG
+test,02-moderate,00023.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0033.JPEG
+test,02-moderate,00024.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0185.jpeg
+test,02-moderate,00025.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0096.JPEG
+test,02-moderate,00026.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0276.JPEG
+test,02-moderate,00027.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0143.jpeg
+test,02-moderate,00028.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0195.JPEG
+test,02-moderate,00029.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0071.JPEG
+test,02-moderate,00030.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0234.JPEG
+test,02-moderate,00031.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0020.JPEG
+test,02-moderate,00032.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0116.JPEG
+test,02-moderate,00033.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0085.jpeg
+test,02-moderate,00034.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (66).jpeg
+test,02-moderate,00035.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (72).jpeg
+test,02-moderate,00036.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0019.JPEG
+test,02-moderate,00037.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images - 2022-12-13T213955.098.jpeg
+test,02-moderate,00038.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (48).jpeg
+test,02-moderate,00039.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (95).jpeg
+test,02-moderate,00040.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0011.JPEG
+test,02-moderate,00041.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0024.JPEG
+test,02-moderate,00042.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (9).jpeg
+test,02-moderate,00043.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0260.jpeg
+test,02-moderate,00044.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0093.JPEG
+test,02-moderate,00045.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0225.JPEG
+test,02-moderate,00046.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0028.JPEG
+test,02-moderate,00047.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (81).jpeg
+test,02-moderate,00048.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0075.JPEG
+test,02-moderate,00049.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0080.jpeg
+test,02-moderate,00050.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/validation/02-moderate/0020.JPEG
+test,02-moderate,00051.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0081.JPEG
+test,02-moderate,00052.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (30).jpeg
+test,02-moderate,00053.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (4).jpeg
+test,02-moderate,00054.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images - 2022-12-12T151412.846.jpeg
+test,02-moderate,00055.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0158.JPEG
+test,02-moderate,00056.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/18d42df6c365413bb3e9d3c7a79fdf61_thb.jpg
+test,02-moderate,00057.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0048.JPEG
+test,02-moderate,00058.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0078.JPEG
+test,02-moderate,00059.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0119.JPEG
+test,02-moderate,00060.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (88).jpeg
+test,02-moderate,00061.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (26).jpeg
+test,02-moderate,00062.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0227.JPEG
+test,02-moderate,00063.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0107.JPEG
+test,02-moderate,00064.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (7).jpeg
+test,02-moderate,00065.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/4a6b5f174a914cd393dbd11f32902c7e_thb.jpg
+test,02-moderate,00066.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0258.JPEG
+test,02-moderate,00067.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0232.JPEG
+test,02-moderate,00068.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0223.JPEG
+test,02-moderate,00069.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0035.JPEG
+test,02-moderate,00070.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/0017.JPEG
+test,02-moderate,00071.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/images (78).jpeg
+test,02-moderate,00072.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/06069fefa2294ca9a4bd4e3c146ede53_thb.jpg
+test,02-moderate,00073.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/02-moderate/494249b9484e4704878d24027d565259_thb.jpg
+test,03-severe,00000.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0195.JPEG
+test,03-severe,00001.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/download (26).jpeg
+test,03-severe,00002.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0019.JPEG
+test,03-severe,00003.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0006.JPEG
+test,03-severe,00004.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0380.JPEG
+test,03-severe,00005.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (75).jpeg
+test,03-severe,00006.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0133.JPEG
+test,03-severe,00007.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0300.JPEG
+test,03-severe,00008.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0032.jpeg
+test,03-severe,00009.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0251.JPEG
+test,03-severe,00010.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0174.JPEG
+test,03-severe,00011.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0382.JPEG
+test,03-severe,00012.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0142.JPEG
+test,03-severe,00013.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0001.JPEG
+test,03-severe,00014.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0061.JPEG
+test,03-severe,00015.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0026.JPEG
+test,03-severe,00016.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0386.JPEG
+test,03-severe,00017.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0074.JPEG
+test,03-severe,00018.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0150.JPEG
+test,03-severe,00019.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0095.JPEG
+test,03-severe,00020.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0230.JPEG
+test,03-severe,00021.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (94).jpeg
+test,03-severe,00022.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0323.JPEG
+test,03-severe,00023.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0267.JPEG
+test,03-severe,00024.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0156.JPEG
+test,03-severe,00025.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0079.JPEG
+test,03-severe,00026.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images - 2022-12-13T215957.318.jpeg
+test,03-severe,00027.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0058.JPEG
+test,03-severe,00028.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (93).jpeg
+test,03-severe,00029.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0239.JPEG
+test,03-severe,00030.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0212.JPEG
+test,03-severe,00031.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0368.jpeg
+test,03-severe,00032.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0067.JPEG
+test,03-severe,00033.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0114.JPEG
+test,03-severe,00034.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (35).jpeg
+test,03-severe,00035.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0083.JPEG
+test,03-severe,00036.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0043.JPEG
+test,03-severe,00037.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0030.JPEG
+test,03-severe,00038.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0016.JPEG
+test,03-severe,00039.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0010.JPEG
+test,03-severe,00040.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0298.JPEG
+test,03-severe,00041.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0198.JPEG
+test,03-severe,00042.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (18).jpeg
+test,03-severe,00043.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0078.JPEG
+test,03-severe,00044.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (39).jpeg
+test,03-severe,00045.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0017.JPEG
+test,03-severe,00046.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images - 2022-12-13T215957.069.jpeg
+test,03-severe,00047.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (20).jpeg
+test,03-severe,00048.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0292.JPEG
+test,03-severe,00049.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0071.JPEG
+test,03-severe,00050.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0023.jpeg
+test,03-severe,00051.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0183.JPEG
+test,03-severe,00052.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images - 2022-12-13T215956.808.jpeg
+test,03-severe,00053.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0085.JPEG
+test,03-severe,00054.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images - 2022-12-13T215956.583.jpeg
+test,03-severe,00055.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0018.JPEG
+test,03-severe,00056.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (33).jpeg
+test,03-severe,00057.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0091.JPEG
+test,03-severe,00058.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0187.JPEG
+test,03-severe,00059.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0312.JPEG
+test,03-severe,00060.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (97).jpeg
+test,03-severe,00061.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0175.JPEG
+test,03-severe,00062.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/download (4).jpeg
+test,03-severe,00063.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0056.JPEG
+test,03-severe,00064.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images (91).jpeg
+test,03-severe,00065.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0365.JPEG
+test,03-severe,00066.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0020.JPEG
+test,03-severe,00067.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0290.JPEG
+test,03-severe,00068.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/images - 2022-12-13T215957.415.jpeg
+test,03-severe,00069.jpg,/content/drive/MyDrive/diagnocar_data/raw/severity/data3a/training/03-severe/0206.JPEG
